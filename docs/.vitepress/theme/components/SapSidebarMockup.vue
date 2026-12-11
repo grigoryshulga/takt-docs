@@ -166,7 +166,7 @@ const callouts: CalloutItem[] = [
     tag: 'Контроль разработчика · На доработку',
     summary: 'Наглядное сравнение строк с раскрытием всего файла и замечаниями агенту.',
     detail:
-      'Режим «Строкой» и кнопка «Полный контекст» показывают окружение правки целиком. При замечаниях правки одним кликом возвращаются агенту в чат, а нижняя строка напоминает о порядке проверки зависимых шагов.',
+      'В окне сравнения можно раскрыть «Полный контекст» файла, переключить вид «Строкой / Сплит» и при замечаниях одним кликом вернуть правки агенту в чат. Нижняя строка напоминает о порядке проверки зависимых шагов.',
   },
   {
     id: 'c-dumps-screen',
@@ -334,7 +334,7 @@ function toggleSummaryChain(key: string) {
           :class="{ 'is-active': screen === 'diff' }"
           @click="openDiffPreview"
         >
-          Diff «Строкой»
+          Предпросмотр Diff
         </button>
         <button
           type="button"
@@ -1055,7 +1055,7 @@ function toggleSummaryChain(key: string) {
                   type="button"
                   class="ade-pin"
                   :class="{ 'is-active': activeZone === 'diff-view' }"
-                  aria-label="Подпись 8: Diff Строкой и Полный контекст"
+                  aria-label="Подпись 8: Предпросмотр Diff и Полный контекст"
                   @click.stop="selectZone('diff-view', 'diff')"
                 >
                   8

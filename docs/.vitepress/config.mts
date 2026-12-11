@@ -29,7 +29,7 @@ export default defineConfig({
       {
         property: 'og:description',
         content:
-          'Агентная среда разработки для SAP ERP и EWM: Human-in-the-loop, предпросмотр Diff «Строкой», пакетные публикации и встроенные инспекторы SAP.',
+          'Агентная среда разработки для SAP ERP и EWM: Human-in-the-loop, предпросмотр Diff, пакетные публикации и встроенные инспекторы SAP.',
       },
     ],
   ],
