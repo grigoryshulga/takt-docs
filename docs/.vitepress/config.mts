@@ -49,7 +49,7 @@ export default defineConfig({
       { text: 'MCP и навыки', link: '/guide/mcp-and-skills' },
       { text: 'Архитектура', link: '/guide/architecture' },
       {
-        text: 'v0.12.1',
+        text: 'v0.13.0',
         items: [
           { text: 'История релизов', link: '/changelog' },
           { text: 'Частые вопросы (FAQ)', link: '/faq' },
@@ -73,7 +73,7 @@ export default defineConfig({
       {
         text: 'Справочник',
         items: [
-          { text: 'История релизов (v0.9–v0.12.1)', link: '/changelog' },
+          { text: 'История релизов (v0.9–v0.13.0)', link: '/changelog' },
           { text: 'Частые вопросы (FAQ)', link: '/faq' },
         ],
       },
@@ -134,7 +134,7 @@ export default defineConfig({
     },
 
     footer: {
-      message: 'Takt · Среда разработки для SAP · v0.12.1',
+      message: 'Takt · Среда разработки для SAP · v0.13.0',
     },
   },
 })

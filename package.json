@@ -1,9 +1,9 @@
 {
-  "name": "sap-ade-docs",
-  "version": "0.12.1",
+  "name": "takt-docs",
+  "version": "0.13.0",
   "private": true,
   "type": "module",
-  "description": "Public documentation site for SAP ADE (Agentic Development Environment for SAP ERP / EWM)",
+  "description": "Public documentation site for Takt (Agentic Workbench for SAP ERP / EWM)",
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
