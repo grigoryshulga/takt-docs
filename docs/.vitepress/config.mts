@@ -67,6 +67,7 @@ export default defineConfig({
           { text: 'Панель SAP и инспекторы', link: '/guide/sap-panel' },
           { text: 'MCP, форматтер и навыки', link: '/guide/mcp-and-skills' },
           { text: 'Архитектура и безопасность', link: '/guide/architecture' },
+          { text: 'Возможности T3 Code', link: '/guide/t3code' },
         ],
       },
       {

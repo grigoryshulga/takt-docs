@@ -581,6 +581,20 @@ body {
   color: var(--vp-c-text-2);
 }
 
+.takt-inline-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 600;
+  color: var(--takt-accent-text) !important;
+  text-decoration: none;
+  border-bottom: 1px solid var(--takt-accent-text);
+}
+
+.takt-inline-link:hover {
+  color: var(--vp-c-text-1) !important;
+  border-bottom-color: var(--vp-c-text-1);
+}
+
 /* ==========================================================================
    SAP Landscape Status Markers — 0px Tonal Tags + 6×6px Datum Square
    ========================================================================== */

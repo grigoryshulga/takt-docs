@@ -111,9 +111,10 @@ features:
 
 <section class="ade-home-section ade-home-section--ruled">
   <div class="ade-section-head">
-    <h2 class="ade-section-title">Основа платформы: форк T3Code</h2>
+    <h2 class="ade-section-title">Основа платформы: форк T3 Code</h2>
     <p class="ade-section-lead">
-      <strong>Takt</strong> развивается как специализированный форк <strong>T3Code</strong>. От базовой платформы он наследует десктопный интерфейс, работу с изолированными Git worktree и подключение любых ИИ-провайдеров, а поверх добавляет нативный контур для SAP ERP / EWM: боковую панель публикаций, встроенные инспекторы репозитория, таблиц и дампов ST22, а также обязательное подтверждение перед активацией в системе.
+      <strong>Takt</strong> развивается как специализированный форк открытой платформы <strong>T3 Code</strong>. От неё наследуются работа с любыми ИИ-агентами по вашим подпискам, изолированные Git worktree, встроенный терминал, браузер и удалённый доступ, а поверх добавлен нативный контур для SAP ERP / EWM.
+      <a href="/sap-ade-docs/guide/t3code" class="takt-inline-link">Подробнее о возможностях T3 Code →</a>
     </p>
   </div>
 </section>
