@@ -81,9 +81,9 @@ const callouts: CalloutItem[] = [
     zone: 'header-env',
     title: 'Индикатор среды и быстрые утилиты',
     tag: 'DEV/100 · Поиск · Дампы',
-    summary: 'Всегда видна целевая система, статус Bridge и мгновенный вход в Поиск и ST22.',
+    summary: 'Всегда видна целевая система, статус подключения и быстрый вход в Поиск и ST22.',
     detail:
-      'Зелёный маркер подтверждает доступность SAP и модулей Bridge. Кнопка «Поиск» открывает инспекцию объектов репозитория, «Дампы» — свежие дампы ST22, а бейдж DEV/100 подсвечивает контур (изумрудный для DEV, янтарный для TEST, красный для PRD).',
+      'Индикатор подтверждает связь с SAP и шлюзом подключения. Кнопка «Поиск» открывает поиск по объектам репозитория, «Дампы» — свежие ошибки ST22, а метка DEV/100 показывает контур (DEV, TEST или PRD).',
   },
   {
     id: 'c-tabs',
@@ -93,9 +93,9 @@ const callouts: CalloutItem[] = [
     zone: 'header-tabs',
     title: 'Ровно 3 рабочие вкладки',
     tag: 'Ожидающие · Подтверждённые · Сводка',
-    summary: 'Единый контур контроля публикаций без лишних экранов и дублирующих вкладок.',
+    summary: 'Единое рабочее пространство контроля публикаций без лишних экранов.',
     detail:
-      '«Ожидающие» держит батчи, требующие вашего ревью; «Подтверждённые» хранит историю публикаций и восстановления; «Сводка» агрегирует все изменённые объекты треда, STMS-пролив и временные снапшоты.',
+      '«Ожидающие» держит пакеты на вашем согласовании; «Подтверждённые» хранит историю публикаций и продолжения после сбоев; «Сводка» собирает все изменённые объекты задачи, статус переноса и версии.',
   },
   {
     id: 'c-batch-pipeline',
@@ -103,11 +103,11 @@ const callouts: CalloutItem[] = [
     screen: 'panel',
     tab: 'pending',
     zone: 'batch-card',
-    title: 'Единый батч и схема шагов DDIC → INTF → CLAS',
-    tag: 'DEVK900141 · $NEW_TRANSPORT',
-    summary: 'Все взаимозависимые объекты публикуются одним согласованным планом.',
+    title: 'Общий пакет и порядок шагов DDIC → INTF → CLAS',
+    tag: 'DEVK900141 · Единый запрос',
+    summary: 'Все связанные объекты публикуются одним согласованным пакетом.',
     detail:
-      'Цепочка этапов показывает порядок активации в SAP: сначала структура DDIC, затем интерфейс, затем класс. Поддержка $NEW_TRANSPORT позволяет создать запрос и опубликовать все шаги в одном батче без ручной склейки.',
+      'Цепочка этапов показывает порядок активации в SAP: сначала структура словаря данных, затем интерфейс, затем класс. При необходимости новый транспортный запрос создаётся автоматически в том же пакете.',
   },
   {
     id: 'c-deferred',
@@ -116,10 +116,10 @@ const callouts: CalloutItem[] = [
     tab: 'pending',
     zone: 'deferred-steps',
     title: 'Отложенная проверка зависимых шагов',
-    tag: 'deferred_upstream',
-    summary: 'Зависимые объекты не валят preflight до активации базовой DDIC-структуры.',
+    tag: 'Умный порядок проверки',
+    summary: 'Зависимые объекты не выдают ложных ошибок до активации базовой структуры.',
     detail:
-      'Когда ZIF_TASK_DOCUMENT и ZCL_ORDER_SERVICE ссылаются на новую структуру ZTASK_DOCUMENT_ITEM_S, Takt помечает их как deferred_upstream: полная проверка синтаксиса выполнится сразу после активации предшествующего шага.',
+      'Когда ZIF_TASK_DOCUMENT и ZCL_ORDER_SERVICE используют новое поле структуры ZTASK_DOCUMENT_ITEM_S, Takt переносит проверку их синтаксиса на момент сразу после активации предшествующего шага.',
   },
   {
     id: 'c-confirmed',
@@ -127,11 +127,11 @@ const callouts: CalloutItem[] = [
     screen: 'panel',
     tab: 'confirmed',
     zone: 'confirmed-list',
-    title: 'История публикаций и дозапуск с шага K+1',
-    tag: 'Опубликовано / Ошибка · Восстановление',
-    summary: 'Полные имена объектов без обрезки, раскрываемые шаги и восстановление батча.',
+    title: 'История публикаций и продолжение с прерванного шага',
+    tag: 'Опубликовано / Ошибка · Сверка',
+    summary: 'Полные имена объектов без обрезки, раскрываемые шаги и восстановление.',
     detail:
-      'После сбоя или разрыва сети достаточно сверить состояние с SAP и CTS и нажать «Продолжить батч с шага K+1» — уже созданный транспорт DEVK900141 и выполненные шаги не дублируются.',
+      'После сбоя или обрыва связи достаточно сверить состояние с SAP и нажать «Продолжить пакет с шага 3» — уже созданный запрос DEVK900141 и выполненные шаги не дублируются.',
   },
   {
     id: 'c-summary-stms',
@@ -139,11 +139,11 @@ const callouts: CalloutItem[] = [
     screen: 'panel',
     tab: 'summary',
     zone: 'summary-stms',
-    title: 'STMS-трекинг DEV → TEST → PRD и Markdown-сводка',
+    title: 'Статус переноса DEV → TEST → PRD и готовый отчёт',
     tag: 'STMS · Скопировать сводку',
-    summary: 'Виден реальный статус пролива запроса по ландшафту и готов отчёт для задачи.',
+    summary: 'Виден реальный статус переноса запроса по ландшафту и готов отчёт для задачи.',
     detail:
-      'Клик по бейджу STMS раскрывает коды возврата RC по системам (DEV, TEST, PRD) и время импорта. Кнопка «Скопировать сводку» формирует готовый Markdown для комментария в трекере.',
+      'Клик по статусу STMS раскрывает коды возврата по системам (DEV, TEST, PRD) и время переноса. Кнопка «Скопировать сводку» формирует аккуратный список изменений для комментария в задаче.',
   },
   {
     id: 'c-summary-chain',
@@ -151,33 +151,33 @@ const callouts: CalloutItem[] = [
     screen: 'panel',
     tab: 'summary',
     zone: 'summary-chain',
-    title: 'Шкала промежуточных снапшотов объекта',
+    title: 'Шкала промежуточных версий объекта',
     tag: 'Исходная версия → #1 → #2 → Текущие правки',
-    summary: 'Сравнение любого шага или суммарного Diff относительно исходной версии.',
+    summary: 'Сравнение любого шага или итоговых отличий от исходной версии.',
     detail:
-      'Снапшоты хранятся контент-адресуемо в .git/sap-ade-publications/<sha256>, не засоряя git status. Можно открыть «Diff шага» между итерациями или «Суммарный Diff» от исходного состояния.',
+      'Промежуточные версии сохраняются автоматически, не засоряя рабочий репозиторий. Можно открыть отличия конкретного шага между публикациями или суммарное сравнение от исходного состояния.',
   },
   {
     id: 'c-diff-screen',
     num: 8,
     screen: 'diff',
     zone: 'diff-view',
-    title: 'Diff «Строкой», «Полный контекст» и баннер зависимостей',
-    tag: 'Human-in-the-loop · На доработку агенту',
-    summary: 'Точный построчный Diff с раскрытием контекста и комментариями агенту.',
+    title: 'Построчное сравнение, полный контекст и возврат агенту',
+    tag: 'Контроль разработчика · На доработку',
+    summary: 'Наглядное сравнение строк с раскрытием всего файла и замечаниями агенту.',
     detail:
-      'Режим «Строкой» (по умолчанию) и кнопка «Полный контекст» позволяют увидеть окружение правки целиком. При замечаниях можно отправить правки обратно в чат агенту, а нижний баннер напоминает о deferred_upstream-шагах.',
+      'Режим «Строкой» и кнопка «Полный контекст» показывают окружение правки целиком. При замечаниях правки одним кликом возвращаются агенту в чат, а нижняя строка напоминает о порядке проверки зависимых шагов.',
   },
   {
     id: 'c-dumps-screen',
     num: 9,
     screen: 'dumps',
     zone: 'dumps-view',
-    title: 'Встроенный инспектор «Дампы ST22»',
+    title: 'Встроенный журнал ошибок «Дампы ST22»',
     tag: 'Все / Мои · Фильтр по программе',
-    summary: 'Диагностика runtime-ошибок прямо в панели без переключения в SAP GUI.',
+    summary: 'Разбор ошибок выполнения прямо в панели без переключения в SAP GUI.',
     detail:
-      'Быстрый переключатель «Все / Мои» фильтрует дампы текущего пользователя (DEVUSER) или всех пользователей системы, включая фоновые задания (BATCHUSER), с прямым переходом к стек-трейсу.',
+      'Быстрый переключатель «Все / Мои» фильтрует дампы текущего пользователя (DEVUSER) или всех пользователей системы, включая фоновые задания (BATCHUSER), с прямым переходом к стеку вызовов.',
   },
 ]
 
@@ -527,7 +527,7 @@ function toggleSummaryChain(key: string) {
                     <Package :size="11" />
                     DEVK900141
                   </span>
-                  <span class="ade-chip ade-chip--subtle">Единый батч · $NEW_TRANSPORT</span>
+                  <span class="ade-chip ade-chip--subtle">Единый пакет · новый запрос</span>
                 </div>
 
                 <!-- Batch Pipeline Chain: DDIC -> INTF -> CLAS -->
@@ -555,7 +555,7 @@ function toggleSummaryChain(key: string) {
                   @click.stop="selectZone('deferred-steps')"
                 >
                   <div class="ade-deferred-head">
-                    <span class="ade-deferred-heading">Зависимые шаги (deferred_upstream)</span>
+                    <span class="ade-deferred-heading">Зависимые шаги · отложенная проверка</span>
                     <button
                       v-if="showPins"
                       type="button"
@@ -1265,7 +1265,7 @@ function toggleSummaryChain(key: string) {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 20px;
   margin: 8px 0 12px;
 }
 
@@ -1274,29 +1274,32 @@ function toggleSummaryChain(key: string) {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--vp-c-divider);
 }
 
 .ade-screen-pills {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 4px;
-  padding: 3px;
-  border-radius: 10px;
-  border: 1px solid var(--vp-c-border);
-  background: var(--vp-c-bg-alt);
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
 }
 
 .ade-screen-pill {
   border: 0;
-  border-radius: 7px;
-  padding: 6px 12px;
-  font-size: 12.5px;
-  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--vp-c-text-2);
   background: transparent;
   cursor: pointer;
-  transition: background 140ms ease, color 140ms ease;
+  transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
 }
 
 .ade-screen-pill:hover {
@@ -1306,58 +1309,61 @@ function toggleSummaryChain(key: string) {
 .ade-screen-pill.is-active {
   background: var(--vp-c-bg-elv);
   color: var(--vp-c-text-1);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  font-weight: 600;
+  border-bottom-color: var(--takt-accent);
 }
 
 .ade-pins-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 11px;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-border);
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 0;
+  border: 0;
   background: var(--vp-c-bg-elv);
   color: var(--vp-c-text-2);
-  font-size: 12px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 140ms ease, color 140ms ease;
+  transition: color 140ms ease, background 140ms ease;
 }
 
 .ade-pins-toggle:hover {
-  border-color: var(--ade-dev-border);
   color: var(--vp-c-text-1);
+  background: var(--vp-c-bg-alt);
 }
 
 .ade-pins-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
+  width: 7px;
+  height: 7px;
+  border-radius: 0;
   background: var(--vp-c-text-3);
-  transition: background 140ms ease, box-shadow 140ms ease;
+  transition: background 140ms ease;
 }
 
 .ade-pins-dot.is-on {
-  background: var(--ade-dev);
-  box-shadow: 0 0 0 3px var(--ade-dev-bg);
+  background: var(--takt-accent);
 }
 
 /* Main two-column showcase layout */
 .ade-showcase-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 36px;
   align-items: start;
 }
 
 .ade-showcase--compact .ade-showcase-grid {
   grid-template-columns: 1fr;
+  gap: 28px;
 }
 
 .ade-showcase--compact .ade-callout-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  column-gap: 24px;
+  row-gap: 0;
 }
 
 @container (max-width: 840px) {
@@ -1369,6 +1375,7 @@ function toggleSummaryChain(key: string) {
 @media (max-width: 960px) {
   .ade-showcase-grid {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
 
   .ade-showcase--compact .ade-callout-list {
@@ -1376,18 +1383,19 @@ function toggleSummaryChain(key: string) {
   }
 }
 
-/* Realistic Takt SAP Panel shell */
+/* Takt Classic SAP Panel — tonal slab, 0px radius, zero shadow clouds */
 .ade-panel-frame {
   position: sticky;
   top: 84px;
-  border-radius: 14px;
-  border: 1px solid var(--ade-panel-border-strong);
+  border-radius: 0;
+  border: 0;
+  border-top: 2px solid var(--takt-rule-strong);
   background: var(--ade-panel-bg);
   color: var(--ade-panel-text);
-  box-shadow: var(--ade-panel-shadow);
+  box-shadow: none;
   overflow: hidden;
   font-size: 12.5px;
-  line-height: 1.45;
+  line-height: 1.48;
 }
 
 .ade-showcase--compact .ade-panel-frame {
@@ -1403,10 +1411,10 @@ function toggleSummaryChain(key: string) {
 .ade-panel-header {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: 10px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--ade-panel-border);
-  background: var(--ade-panel-surface);
+  background: var(--ade-panel-bg);
 }
 
 .ade-header-top {
@@ -1421,20 +1429,19 @@ function toggleSummaryChain(key: string) {
 .ade-env-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .ade-health-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--ade-dev);
-  box-shadow: 0 0 0 3px var(--ade-dev-bg);
+  width: 7px;
+  height: 7px;
+  border-radius: 0;
+  background: var(--ade-dev-fg);
   flex-shrink: 0;
 }
 
 .ade-env-name {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--ade-panel-text);
@@ -1443,10 +1450,11 @@ function toggleSummaryChain(key: string) {
 .ade-target-badge {
   display: inline-flex;
   align-items: center;
-  padding: 1px 6px;
-  border-radius: 4px;
+  padding: 2px 7px;
+  border-radius: 0;
+  border: 0;
   font-family: var(--vp-font-family-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -1454,7 +1462,6 @@ function toggleSummaryChain(key: string) {
 .ade-target-badge--dev {
   color: var(--ade-dev-fg);
   background: var(--ade-dev-bg);
-  border: 1px solid var(--ade-dev-border);
 }
 
 .ade-header-tools {
@@ -1466,33 +1473,32 @@ function toggleSummaryChain(key: string) {
 .ade-tool-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 24px;
-  padding: 0 7px;
-  border-radius: 6px;
-  border: 1px solid transparent;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 0;
+  border: 0;
   background: transparent;
   color: var(--ade-panel-muted);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  transition: background 120ms ease, color 120ms ease;
 }
 
 .ade-tool-btn:hover,
 .ade-tool-btn.is-pressed {
   background: var(--ade-panel-subtle);
   color: var(--ade-panel-text);
-  border-color: var(--ade-panel-border);
 }
 
 .ade-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 0;
   border: 0;
   background: transparent;
   color: var(--ade-panel-muted);
@@ -1507,7 +1513,7 @@ function toggleSummaryChain(key: string) {
 .ade-header-tabs-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .ade-tabs {
@@ -1516,19 +1522,19 @@ function toggleSummaryChain(key: string) {
   align-items: center;
   gap: 2px;
   padding: 2px;
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--ade-panel-subtle);
-  border: 1px solid var(--ade-panel-border);
+  border: 0;
 }
 
 .ade-tab {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 25px;
-  padding: 0 9px;
+  gap: 6px;
+  height: 27px;
+  padding: 0 11px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 0;
   background: transparent;
   color: var(--ade-panel-muted);
   font-size: 12px;
@@ -1542,20 +1548,20 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-tab.is-selected {
-  background: var(--ade-panel-surface);
+  background: var(--ade-panel-bg);
   color: var(--ade-panel-text);
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
 }
 
 .ade-tab-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  border-radius: 999px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 0;
+  font-family: var(--vp-font-family-mono);
   font-size: 10px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -1571,36 +1577,34 @@ function toggleSummaryChain(key: string) {
 .ade-inline-hint {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 12px;
-  font-size: 11.5px;
-  color: var(--ade-cyan-fg);
-  background: var(--ade-cyan-bg);
-  border-bottom: 1px solid var(--ade-cyan-border);
+  gap: 8px;
+  padding: 9px 18px;
+  font-size: 12px;
+  color: var(--ade-dev-fg);
+  background: var(--ade-dev-bg);
 }
 
 .ade-panel-body {
-  padding: 12px;
+  padding: 18px;
   min-height: 360px;
 }
 
 .ade-tab-content {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
-/* Cards inside panel */
+/* Tonal content slabs inside panel (no nested border cages) */
 .ade-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 11px;
-  border: 1px solid var(--ade-panel-border);
+  gap: 12px;
+  padding: 16px;
+  border-radius: 0;
+  border: 0;
   background: var(--ade-panel-surface);
   cursor: pointer;
-  transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
 .ade-card-head {
@@ -1613,12 +1617,12 @@ function toggleSummaryChain(key: string) {
 .ade-card-title-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
 }
 
 .ade-card-title {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ade-panel-text);
 }
@@ -1626,16 +1630,17 @@ function toggleSummaryChain(key: string) {
 .ade-card-meta-right {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   flex-shrink: 0;
 }
 
 .ade-diff-stat {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   font-family: var(--vp-font-family-mono);
   font-size: 11px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1648,6 +1653,7 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-age {
+  font-family: var(--vp-font-family-mono);
   font-size: 11px;
   color: var(--ade-panel-muted);
   font-variant-numeric: tabular-nums;
@@ -1655,8 +1661,8 @@ function toggleSummaryChain(key: string) {
 
 .ade-card-desc {
   margin: 0 !important;
-  font-size: 11.5px;
-  line-height: 1.5;
+  font-size: 12.5px;
+  line-height: 1.55;
   color: var(--ade-panel-muted);
 }
 
@@ -1664,17 +1670,17 @@ function toggleSummaryChain(key: string) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .ade-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
-  border-radius: 5px;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 0;
   font-size: 11px;
-  border: 1px solid var(--ade-panel-border);
+  border: 0;
   background: var(--ade-panel-subtle);
   color: var(--ade-panel-text);
 }
@@ -1693,23 +1699,22 @@ function toggleSummaryChain(key: string) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
 .ade-pipe-stage {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
-  border-radius: 6px;
-  border: 1px solid var(--ade-panel-border);
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 0;
+  border: 0;
   font-family: var(--vp-font-family-mono);
   font-size: 11px;
   font-weight: 600;
 }
 
 .ade-pipe-stage--ok {
-  border-color: var(--ade-dev-border);
   background: var(--ade-dev-bg);
   color: var(--ade-dev-fg);
 }
@@ -1720,9 +1725,9 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-pipe-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
+  width: 5px;
+  height: 5px;
+  border-radius: 0;
   background: var(--ade-panel-muted);
 }
 
@@ -1731,16 +1736,16 @@ function toggleSummaryChain(key: string) {
   flex-shrink: 0;
 }
 
-/* Deferred upstream box */
+/* Deferred upstream block — calm ochre/amber left-accent slab */
 .ade-deferred-box {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--ade-test-border);
+  gap: 8px;
+  padding: 11px 13px;
+  border-radius: 0;
+  border: 0;
+  border-left: 3px solid var(--ade-test);
   background: var(--ade-test-bg);
-  transition: box-shadow 140ms ease;
 }
 
 .ade-deferred-head {
@@ -1751,6 +1756,7 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-deferred-heading {
+  font-family: var(--vp-font-family-mono);
   font-size: 11px;
   font-weight: 700;
   color: var(--ade-test-fg);
@@ -1762,7 +1768,7 @@ function toggleSummaryChain(key: string) {
   padding: 0 !important;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .ade-deferred-item {
@@ -1782,7 +1788,7 @@ function toggleSummaryChain(key: string) {
 .ade-deferred-obj {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
 .ade-step-num {
@@ -1802,11 +1808,12 @@ function toggleSummaryChain(key: string) {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 1px 6px;
-  border-radius: 4px;
-  border: 1px solid var(--ade-test-border);
-  background: var(--ade-panel-surface);
+  padding: 2px 7px;
+  border-radius: 0;
+  border: 0;
+  background: var(--ade-panel-bg);
   color: var(--ade-test-fg);
+  font-family: var(--vp-font-family-mono);
   font-size: 10px;
   font-weight: 600;
 }
@@ -1814,7 +1821,7 @@ function toggleSummaryChain(key: string) {
 .ade-deferred-dep {
   padding-left: 18px;
   font-family: var(--vp-font-family-mono);
-  font-size: 10px;
+  font-size: 10.5px;
   color: var(--ade-panel-muted);
 }
 
@@ -1825,33 +1832,33 @@ function toggleSummaryChain(key: string) {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 9px;
+  padding-top: 12px;
   border-top: 1px solid var(--ade-panel-border);
 }
 
 .ade-card-actions-right {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .ade-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 28px;
-  padding: 0 11px;
-  border-radius: 7px;
+  gap: 6px;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 0;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid transparent;
-  transition: opacity 120ms ease, background 120ms ease, border-color 120ms ease;
+  border: 0;
+  transition: background 120ms ease, color 120ms ease;
 }
 
 .ade-btn--sm {
-  height: 26px;
-  padding: 0 9px;
+  height: 28px;
+  padding: 0 11px;
   font-size: 11.5px;
 }
 
@@ -1866,35 +1873,37 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-btn--outline {
-  background: var(--ade-panel-surface);
-  border-color: var(--ade-panel-border-strong);
+  background: var(--ade-panel-subtle);
   color: var(--ade-panel-text);
 }
 
 .ade-btn--outline:hover {
-  background: var(--ade-panel-subtle);
+  background: var(--ade-panel-border);
 }
 
+/* Primary action inside panel uses Takt Classic ochre/petrol + 45° chamfer */
 .ade-btn--primary {
-  background: var(--ade-dev);
-  color: var(--ade-panel-primary-fg);
+  background: var(--takt-accent);
+  color: var(--takt-accent-ink);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  padding-right: 16px;
 }
 
 .ade-btn--primary:hover {
-  opacity: 0.92;
+  background: var(--takt-accent-hover);
 }
 
 .ade-btn-xs {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: 22px;
-  padding: 0 7px;
-  border-radius: 5px;
+  height: 23px;
+  padding: 0 8px;
+  border-radius: 0;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid transparent;
+  border: 0;
 }
 
 .ade-btn-xs--ghost {
@@ -1908,21 +1917,19 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-btn-xs--outline {
-  background: var(--ade-panel-surface);
-  border-color: var(--ade-panel-border-strong);
+  background: var(--ade-panel-subtle);
   color: var(--ade-panel-text);
 }
 
 .ade-btn-xs--outline:hover {
-  background: var(--ade-panel-subtle);
+  background: var(--ade-panel-border);
 }
 
 /* Confirmed tab */
 .ade-confirmed-wrap {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  border-radius: 10px;
+  gap: 12px;
 }
 
 .ade-subbar {
@@ -1933,6 +1940,7 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-subbar-text {
+  font-family: var(--vp-font-family-mono);
   font-size: 11.5px;
   color: var(--ade-panel-muted);
 }
@@ -1940,12 +1948,13 @@ function toggleSummaryChain(key: string) {
 .ade-subbar-right {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .ade-subbar-pill {
-  padding: 2px 7px;
-  border-radius: 5px;
+  padding: 2px 8px;
+  border-radius: 0;
+  font-family: var(--vp-font-family-mono);
   font-size: 11px;
   font-weight: 600;
   color: var(--ade-prd-fg);
@@ -1955,15 +1964,15 @@ function toggleSummaryChain(key: string) {
 .ade-pub-entry {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 11px;
-  border-radius: 10px;
-  border: 1px solid var(--ade-panel-border);
+  gap: 9px;
+  padding: 14px;
+  border-radius: 0;
+  border: 0;
   background: var(--ade-panel-surface);
 }
 
 .ade-pub-entry--err {
-  border-left: 2px solid var(--ade-prd);
+  border-left: 3px solid var(--ade-prd-fg);
 }
 
 .ade-pub-head {
@@ -1977,18 +1986,18 @@ function toggleSummaryChain(key: string) {
 .ade-pub-head-left {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
 }
 
 .ade-pub-head-right {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 
 .ade-pub-title {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--ade-panel-text);
 }
@@ -1996,8 +2005,9 @@ function toggleSummaryChain(key: string) {
 .ade-status-badge {
   display: inline-flex;
   align-items: center;
-  padding: 1px 6px;
-  border-radius: 4px;
+  padding: 2px 7px;
+  border-radius: 0;
+  font-family: var(--vp-font-family-mono);
   font-size: 10.5px;
   font-weight: 600;
   white-space: nowrap;
@@ -2023,7 +2033,7 @@ function toggleSummaryChain(key: string) {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 7px;
+  padding-top: 8px;
   border-top: 1px solid var(--ade-panel-border);
 }
 
@@ -2031,9 +2041,9 @@ function toggleSummaryChain(key: string) {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 5px;
+  padding: 2px 6px;
   border: 0;
-  border-radius: 5px;
+  border-radius: 0;
   background: transparent;
   color: var(--ade-panel-muted);
   font-size: 11.5px;
@@ -2049,16 +2059,16 @@ function toggleSummaryChain(key: string) {
 .ade-pub-steps {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding-top: 6px;
-  border-top: 1px dashed var(--ade-panel-border);
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ade-panel-border);
 }
 
 .ade-pub-step {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 .ade-full-obj {
@@ -2070,10 +2080,10 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-error-quote {
-  padding: 4px 0 4px 9px;
-  border-left: 2px solid var(--ade-prd);
-  font-size: 11px;
-  line-height: 1.45;
+  padding: 6px 10px;
+  background: var(--ade-prd-bg);
+  font-size: 11.5px;
+  line-height: 1.5;
   color: var(--ade-prd-fg);
 }
 
@@ -2090,22 +2100,21 @@ function toggleSummaryChain(key: string) {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 8px;
-  border-radius: 7px;
-  font-size: 11px;
+  padding: 7px 10px;
+  border-radius: 0;
+  font-size: 11.5px;
   color: var(--ade-dev-fg);
   background: var(--ade-dev-bg);
-  border: 1px solid var(--ade-dev-border);
 }
 
 /* Summary tab */
 .ade-summary-top {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 11px;
-  border-radius: 10px;
-  border: 1px solid var(--ade-panel-border);
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 0;
+  border: 0;
   background: var(--ade-panel-surface);
   cursor: pointer;
 }
@@ -2119,23 +2128,23 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-ok-icon {
-  color: var(--ade-dev);
+  color: var(--ade-dev-fg);
 }
 
 .ade-stms-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .ade-stms-badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
-  border-radius: 6px;
-  border: 1px solid var(--ade-panel-border-strong);
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 0;
+  border: 0;
   background: var(--ade-panel-bg);
   color: var(--ade-panel-text);
   font-family: var(--vp-font-family-mono);
@@ -2144,7 +2153,7 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-stms-badge:hover {
-  border-color: var(--ade-dev-border);
+  background: var(--ade-panel-subtle);
 }
 
 .ade-stms-label {
@@ -2153,8 +2162,9 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-stms-pill {
-  padding: 1px 4px;
-  border-radius: 3px;
+  padding: 1px 5px;
+  border-radius: 0;
+  border: 0;
   font-weight: 700;
   font-size: 10px;
 }
@@ -2162,23 +2172,21 @@ function toggleSummaryChain(key: string) {
 .ade-stms-pill--ok {
   background: var(--ade-dev-bg);
   color: var(--ade-dev-fg);
-  border: 1px solid var(--ade-dev-border);
 }
 
 .ade-stms-pill--pending {
   background: var(--ade-panel-subtle);
   color: var(--ade-panel-muted);
-  border: 1px solid var(--ade-panel-border);
 }
 
 .ade-stms-drawer {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 8px;
-  border-radius: 8px;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 0;
   background: var(--ade-panel-bg);
-  border: 1px solid var(--ade-panel-border);
+  border-top: 1px solid var(--ade-panel-border);
 }
 
 .ade-stms-drawer-row {
@@ -2189,8 +2197,8 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-objects-box {
-  border-radius: 10px;
-  border: 1px solid var(--ade-panel-border);
+  border-radius: 0;
+  border: 0;
   background: var(--ade-panel-surface);
   overflow: hidden;
   cursor: pointer;
@@ -2199,8 +2207,8 @@ function toggleSummaryChain(key: string) {
 .ade-obj-row {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 9px 11px;
+  gap: 7px;
+  padding: 12px 14px;
   border-bottom: 1px solid var(--ade-panel-border);
 }
 
@@ -2212,7 +2220,7 @@ function toggleSummaryChain(key: string) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 .ade-ml-auto {
@@ -2220,8 +2228,8 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-obj-kind {
-  padding: 1px 5px;
-  border-radius: 4px;
+  padding: 2px 6px;
+  border-radius: 0;
   font-family: var(--vp-font-family-mono);
   font-size: 10px;
   font-weight: 700;
@@ -2233,13 +2241,13 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-obj-kind--intf {
-  color: var(--ade-cyan-fg);
-  background: var(--ade-cyan-bg);
+  color: var(--ade-dev-fg);
+  background: var(--ade-dev-bg);
 }
 
 .ade-obj-kind--clas {
-  color: var(--ade-dev-fg);
-  background: var(--ade-dev-bg);
+  color: var(--ade-panel-text);
+  background: var(--ade-panel-subtle);
 }
 
 .ade-obj-line2 {
@@ -2262,12 +2270,13 @@ function toggleSummaryChain(key: string) {
 .ade-obj-badges {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
 .ade-mini-badge {
-  padding: 1px 5px;
-  border-radius: 4px;
+  padding: 2px 6px;
+  border-radius: 0;
+  font-family: var(--vp-font-family-mono);
   font-size: 10px;
   font-weight: 600;
   background: var(--ade-panel-subtle);
@@ -2275,8 +2284,8 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-mini-badge--info {
-  background: var(--ade-cyan-bg);
-  color: var(--ade-cyan-fg);
+  background: var(--ade-dev-bg);
+  color: var(--ade-dev-fg);
 }
 
 .ade-mini-badge--warn {
@@ -2298,7 +2307,7 @@ function toggleSummaryChain(key: string) {
   width: 18px;
   height: 18px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 0;
   background: transparent;
   color: var(--ade-panel-muted);
   cursor: pointer;
@@ -2311,12 +2320,12 @@ function toggleSummaryChain(key: string) {
 
 /* Snapshot timeline */
 .ade-timeline {
-  margin: 4px 0 2px 8px;
-  padding-left: 12px;
-  border-left: 1.5px solid var(--ade-panel-border-strong);
+  margin: 6px 0 2px 8px;
+  padding-left: 14px;
+  border-left: 1px solid var(--ade-panel-border-strong);
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
 }
 
 .ade-tl-node {
@@ -2333,25 +2342,24 @@ function toggleSummaryChain(key: string) {
 
 .ade-tl-dot {
   position: absolute;
-  left: -17px;
-  top: 4px;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
+  left: -18px;
+  top: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 0;
   background: var(--ade-panel-muted);
-  border: 2px solid var(--ade-panel-surface);
 }
 
 .ade-tl-dot--pub {
-  background: var(--ade-dev);
+  background: var(--ade-dev-fg);
 }
 
 .ade-tl-dot--local {
-  background: var(--ade-cyan);
+  background: var(--takt-accent);
 }
 
 .ade-tl-label {
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--ade-panel-muted);
 }
 
@@ -2360,7 +2368,7 @@ function toggleSummaryChain(key: string) {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .ade-tl-row {
@@ -2391,9 +2399,9 @@ function toggleSummaryChain(key: string) {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 9px 11px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--ade-panel-border);
-  background: var(--ade-panel-surface);
+  background: var(--ade-panel-bg);
 }
 
 .ade-diff-tb-left,
@@ -2401,14 +2409,14 @@ function toggleSummaryChain(key: string) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
 }
 
 .ade-tb-sep {
   width: 1px;
   height: 14px;
-  background: var(--ade-panel-border-strong);
+  background: var(--ade-panel-border);
 }
 
 .ade-truncate {
@@ -2420,16 +2428,16 @@ function toggleSummaryChain(key: string) {
 .ade-segmented {
   display: inline-flex;
   padding: 2px;
-  border-radius: 7px;
+  border-radius: 0;
   background: var(--ade-panel-subtle);
-  border: 1px solid var(--ade-panel-border);
+  border: 0;
 }
 
 .ade-seg-btn {
-  height: 22px;
-  padding: 0 8px;
+  height: 23px;
+  padding: 0 9px;
   border: 0;
-  border-radius: 5px;
+  border-radius: 0;
   background: transparent;
   color: var(--ade-panel-muted);
   font-size: 11px;
@@ -2438,27 +2446,27 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-seg-btn.is-active {
-  background: var(--ade-panel-surface);
+  background: var(--ade-panel-bg);
   color: var(--ade-panel-text);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
 }
 
 .ade-diff-code {
   flex: 1;
-  padding: 8px 0;
+  padding: 12px 0;
   font-family: var(--vp-font-family-mono);
   font-variant-ligatures: none;
   font-size: 11.5px;
-  line-height: 1.6;
-  overflow-x: auto;
-  background: var(--ade-panel-bg);
+  line-height: 1.65;
+  overflow-x: hidden;
+  background: var(--ade-panel-subtle);
 }
 
 .ade-code-line {
   display: grid;
-  grid-template-columns: 34px 16px minmax(0, 1fr);
-  padding: 0 10px;
-  white-space: pre;
+  grid-template-columns: 36px 18px minmax(0, 1fr);
+  padding: 0 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .ade-code-line code {
@@ -2473,12 +2481,12 @@ function toggleSummaryChain(key: string) {
 }
 
 .ade-code-line--add {
-  background: rgba(16, 185, 129, 0.14);
+  background: var(--ade-dev-bg);
   color: var(--ade-dev-fg);
 }
 
 .ade-code-line--del {
-  background: rgba(244, 63, 94, 0.14);
+  background: var(--ade-prd-bg);
   color: var(--ade-prd-fg);
 }
 
@@ -2486,22 +2494,23 @@ function toggleSummaryChain(key: string) {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 4px 10px 8px;
-  padding: 5px 9px;
-  border-radius: 6px;
-  border: 1px dashed var(--ade-panel-border-strong);
-  background: var(--ade-panel-surface);
-  color: var(--ade-cyan-fg);
+  margin: 4px 14px 8px;
+  padding: 6px 10px;
+  border-radius: 0;
+  border: 0;
+  border-left: 2px solid var(--takt-accent);
+  background: var(--ade-panel-bg);
+  color: var(--takt-accent-text);
   font-family: var(--vp-font-family-base);
-  font-size: 11px;
+  font-size: 11.5px;
   cursor: pointer;
 }
 
 .ade-ln {
   color: var(--ade-panel-muted);
-  opacity: 0.65;
+  opacity: 0.7;
   text-align: right;
-  padding-right: 8px;
+  padding-right: 10px;
   user-select: none;
 }
 
@@ -2513,23 +2522,24 @@ function toggleSummaryChain(key: string) {
 .ade-diff-footer {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: 10px;
+  padding: 13px 16px;
   border-top: 1px solid var(--ade-panel-border);
-  background: var(--ade-panel-surface);
+  background: var(--ade-panel-bg);
 }
 
 .ade-deferred-banner {
   display: flex;
   align-items: flex-start;
-  gap: 7px;
-  padding: 7px 9px;
-  border-radius: 7px;
-  border: 1px solid var(--ade-cyan-border);
-  background: var(--ade-cyan-bg);
-  color: var(--ade-cyan-fg);
-  font-size: 11px;
-  line-height: 1.45;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 0;
+  border: 0;
+  border-left: 3px solid var(--ade-test);
+  background: var(--ade-test-bg);
+  color: var(--ade-test-fg);
+  font-size: 11.5px;
+  line-height: 1.5;
 }
 
 .ade-deferred-banner svg {
@@ -2550,7 +2560,7 @@ function toggleSummaryChain(key: string) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 /* Dumps ST22 Screen */
@@ -2562,20 +2572,20 @@ function toggleSummaryChain(key: string) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  padding: 8px 11px;
+  gap: 8px;
+  padding: 10px 16px;
   border-bottom: 1px solid var(--ade-panel-border);
-  background: var(--ade-panel-bg);
+  background: var(--ade-panel-surface);
 }
 
 .ade-fake-input {
   display: inline-flex;
   align-items: center;
-  height: 26px;
-  padding: 0 8px;
-  border-radius: 6px;
-  border: 1px solid var(--ade-panel-border-strong);
-  background: var(--ade-panel-surface);
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 0;
+  border: 0;
+  background: var(--ade-panel-bg);
   font-family: var(--vp-font-family-mono);
   font-size: 11px;
   color: var(--ade-panel-text);
@@ -2589,17 +2599,18 @@ function toggleSummaryChain(key: string) {
 .ade-dumps-list {
   display: flex;
   flex-direction: column;
-  padding: 10px 11px;
-  gap: 8px;
+  padding: 14px 16px;
+  gap: 10px;
 }
 
 .ade-dump-row {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 9px 10px;
-  border-radius: 9px;
-  border: 1px solid var(--ade-panel-border);
+  gap: 5px;
+  padding: 11px 13px;
+  border-radius: 0;
+  border: 0;
+  border-left: 2px solid var(--ade-prd-fg);
   background: var(--ade-panel-surface);
 }
 
@@ -2625,62 +2636,61 @@ function toggleSummaryChain(key: string) {
 
 .ade-dump-summary {
   margin: 0 !important;
-  font-size: 11.5px;
-  line-height: 1.45;
+  font-size: 12px;
+  line-height: 1.5;
   color: var(--ade-panel-muted);
 }
 
-/* Hotspot pins & active ring */
+/* Square architectural hotspot pins & clean zone marker */
 .ade-pin {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 20px;
   height: 20px;
-  border-radius: 999px;
-  border: 1.5px solid var(--ade-dev);
+  border-radius: 0;
+  border: 1px solid var(--takt-accent);
   background: var(--ade-panel-bg);
-  color: var(--ade-dev-fg);
+  color: var(--takt-accent-text);
   font-family: var(--vp-font-family-mono);
   font-size: 10.5px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
-  transition: transform 140ms ease, background 140ms ease, color 140ms ease;
+  transition: background 120ms ease, color 120ms ease;
 }
 
 .ade-pin:hover,
 .ade-pin.is-active {
-  background: var(--ade-dev);
-  color: var(--ade-panel-primary-fg);
-  transform: scale(1.08);
-  box-shadow: 0 0 0 3px var(--ade-dev-bg);
+  background: var(--takt-accent);
+  color: var(--takt-accent-ink);
 }
 
 .is-zone-ring {
-  outline: 2px solid var(--ade-dev);
-  outline-offset: 1px;
+  outline: 2px solid var(--takt-accent);
+  outline-offset: 2px;
 }
 
-/* Right Column: Annotated Callouts Panel */
+/* Right Column: Borderless Swiss Index + Tonal Spotlight Slab */
 .ade-callouts {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 20px;
 }
 
 .ade-callout-spotlight {
-  padding: 14px 16px;
-  border-radius: 12px;
-  border: 1px solid var(--ade-dev-border);
-  background: linear-gradient(155deg, var(--ade-dev-bg) 0%, var(--vp-c-bg-elv) 62%);
+  padding: 20px 22px;
+  border-radius: 0;
+  border: 0;
+  border-left: 3px solid var(--takt-accent);
+  background: var(--vp-c-bg-elv);
 }
 
 .ade-spotlight-top {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
 .ade-spotlight-num {
@@ -2689,24 +2699,24 @@ function toggleSummaryChain(key: string) {
   justify-content: center;
   width: 22px;
   height: 22px;
-  border-radius: 999px;
-  background: var(--ade-dev);
-  color: var(--ade-panel-primary-fg);
+  border-radius: 0;
+  background: var(--takt-accent);
+  color: var(--takt-accent-ink);
   font-family: var(--vp-font-family-mono);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .ade-spotlight-tag {
   font-family: var(--vp-font-family-mono);
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--ade-dev-fg);
+  color: var(--takt-accent-text);
 }
 
 .ade-spotlight-title {
-  margin: 0 0 6px !important;
-  font-size: 15px !important;
+  margin: 0 0 8px !important;
+  font-size: 16px !important;
   font-weight: 700 !important;
   line-height: 1.3 !important;
   color: var(--vp-c-text-1);
@@ -2714,38 +2724,39 @@ function toggleSummaryChain(key: string) {
 
 .ade-spotlight-detail {
   margin: 0 !important;
-  font-size: 13px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.58;
   color: var(--vp-c-text-2);
 }
 
 .ade-callout-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0;
+  border-top: 1px solid var(--vp-c-divider);
 }
 
 .ade-callout-item {
   display: flex;
-  align-items: center;
-  gap: 9px;
+  align-items: baseline;
+  gap: 12px;
   width: 100%;
-  padding: 6px 10px;
-  border-radius: 9px;
-  border: 1px solid var(--vp-c-border);
-  background: var(--vp-c-bg-elv);
+  padding: 10px 8px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: transparent;
   text-align: left;
   cursor: pointer;
-  transition: border-color 140ms ease, background 140ms ease;
+  transition: background 120ms ease;
 }
 
 .ade-callout-item:hover {
-  border-color: var(--ade-dev-border);
+  background: var(--vp-c-bg-elv);
 }
 
 .ade-callout-item.is-selected {
-  border-color: var(--ade-dev);
-  background: var(--ade-dev-bg);
+  background: var(--vp-c-bg-elv);
 }
 
 .ade-callout-num {
@@ -2754,37 +2765,37 @@ function toggleSummaryChain(key: string) {
   justify-content: center;
   width: 20px;
   height: 20px;
-  border-radius: 999px;
+  border-radius: 0;
   font-family: var(--vp-font-family-mono);
   font-size: 10.5px;
   font-weight: 700;
   flex-shrink: 0;
-  background: var(--vp-c-bg-soft);
+  background: var(--vp-c-bg-alt);
   color: var(--vp-c-text-2);
 }
 
 .ade-callout-item.is-selected .ade-callout-num {
-  background: var(--ade-dev);
-  color: var(--ade-panel-primary-fg);
+  background: var(--takt-accent);
+  color: var(--takt-accent-ink);
 }
 
 .ade-callout-copy {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
   min-width: 0;
 }
 
 .ade-callout-item-title {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.35;
   color: var(--vp-c-text-1);
 }
 
 .ade-callout-item-sub {
-  font-size: 11px;
-  line-height: 1.35;
+  font-size: 11.5px;
+  line-height: 1.4;
   color: var(--vp-c-text-2);
   display: -webkit-box;
   -webkit-line-clamp: 1;

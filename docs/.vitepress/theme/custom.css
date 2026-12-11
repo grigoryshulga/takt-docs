@@ -1,380 +1,859 @@
+/* ==========================================================================
+   Takt Classic — German Architectural Brutalism (WCAG 2.1 Audited)
+   Light (Default): A · Sichtbeton & Signalocker (RAL 1003)
+   Dark:            D · Basalt & Maschinenpetrol (RAL 6026)
+   Geometry:        0px radius everywhere + 45° chamfer on primary CTA only
+   ========================================================================== */
+
 :root {
-  /* Brand palette: Emerald (DEV) + Cyan + Amber — light theme */
-  --vp-c-brand-1: #047857;
-  --vp-c-brand-2: #059669;
-  --vp-c-brand-3: #10b981;
-  --vp-c-brand-soft: rgba(16, 185, 129, 0.12);
-
-  --vp-c-bg: #fafbfc;
-  --vp-c-bg-alt: #f2f4f7;
-  --vp-c-bg-elv: #ffffff;
-  --vp-c-bg-soft: #eef2f6;
-
-  --vp-c-border: #dce2ea;
-  --vp-c-divider: #e4e9f0;
-  --vp-c-gutter: #e4e9f0;
-
-  --vp-c-text-1: #0f172a;
-  --vp-c-text-2: #334155;
-  --vp-c-text-3: #64748b;
-
-  /* Semantic SAP environment tokens (Light) */
-  --ade-dev: #059669;
-  --ade-dev-fg: #065f46;
-  --ade-dev-bg: rgba(16, 185, 129, 0.11);
-  --ade-dev-border: rgba(5, 150, 105, 0.32);
-
-  --ade-test: #d97706;
-  --ade-test-fg: #92400e;
-  --ade-test-bg: rgba(245, 158, 11, 0.12);
-  --ade-test-border: rgba(217, 119, 6, 0.34);
-
-  --ade-prd: #e11d48;
-  --ade-prd-fg: #9f1239;
-  --ade-prd-bg: rgba(244, 63, 94, 0.1);
-  --ade-prd-border: rgba(225, 29, 72, 0.32);
-
-  --ade-cyan: #0284c7;
-  --ade-cyan-fg: #075985;
-  --ade-cyan-bg: rgba(6, 182, 212, 0.1);
-  --ade-cyan-border: rgba(2, 132, 199, 0.3);
-
-  /* Embedded SAP panel mockup tokens (Light) */
-  --ade-panel-bg: #f8f9fb;
-  --ade-panel-surface: #ffffff;
-  --ade-panel-subtle: #f1f3f6;
-  --ade-panel-border: #dde2ea;
-  --ade-panel-border-strong: #cbd3df;
-  --ade-panel-text: #0f172a;
-  --ade-panel-muted: #526071;
-  --ade-panel-primary-fg: #ffffff;
-  --ade-panel-shadow: 0 18px 42px -18px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.05);
-
-  /* Hero aesthetics */
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(120deg, #047857 10%, #0284c7 92%);
-  --vp-home-hero-image-background-image: radial-gradient(
-    circle at 50% 50%,
-    rgba(16, 185, 129, 0.22) 0%,
-    rgba(6, 182, 212, 0.12) 48%,
-    transparent 74%
-  );
-  --vp-home-hero-image-filter: blur(44px);
-
-  --vp-button-brand-border: transparent;
-  --vp-button-brand-text: #ffffff;
-  --vp-button-brand-bg: #059669;
-  --vp-button-brand-hover-border: transparent;
-  --vp-button-brand-hover-text: #ffffff;
-  --vp-button-brand-hover-bg: #047857;
-  --vp-button-brand-active-bg: #065f46;
-
+  /* Typography */
+  --vp-font-family-base: 'Host Grotesk', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Light Mode (Default) — A · Sichtbeton & Signalocker */
+  --vp-c-bg: #ECEBE7;
+  --vp-c-bg-alt: #E2E0D9;
+  --vp-c-bg-elv: #F4F3EF;
+  --vp-c-bg-soft: #E2E0D9;
+
+  --vp-c-text-1: #141412;
+  --vp-c-text-2: #52514B;
+  --vp-c-text-3: #6E6C64;
+
+  --vp-c-border: #C8C5BC;
+  --vp-c-divider: #C8C5BC;
+  --vp-c-gutter: #C8C5BC;
+
+  --vp-c-brand-1: #805500;
+  --vp-c-brand-2: #AD7600;
+  --vp-c-brand-3: #AD7600;
+  --vp-c-brand-soft: rgba(173, 118, 0, 0.14);
+
+  /* Custom Takt structural tokens (Light) */
+  --takt-rule-strong: #141412;
+  --takt-accent: #AD7600;
+  --takt-accent-hover: #956400;
+  --takt-accent-ink: #141412;
+  --takt-accent-text: #805500;
+
+  /* Inverted architectural band (Light -> Charcoal-iron + Signalgelb) */
+  --takt-inv-bg: #161614;
+  --takt-inv-surface: #20201D;
+  --takt-inv-ink: #ECEBE7;
+  --takt-inv-muted: #9E9C94;
+  --takt-inv-rule: #2F2E2A;
+  --takt-inv-accent: #E6A800;
+
+  /* SAP Landscape semantics (Light) */
+  --ade-dev: #2B536E;
+  --ade-dev-fg: #2B536E;
+  --ade-dev-bg: #DDE6EC;
+  --ade-dev-border: #9CB4C4;
+
+  --ade-test: #AD7600;
+  --ade-test-fg: #805500;
+  --ade-test-bg: #EDE2C8;
+  --ade-test-border: #C8A962;
+
+  --ade-prd: #9B2E20;
+  --ade-prd-fg: #9B2E20;
+  --ade-prd-bg: #EEDAD6;
+  --ade-prd-border: #C98D84;
+
+  --ade-cyan: #2B536E;
+  --ade-cyan-fg: #2B536E;
+  --ade-cyan-bg: #DDE6EC;
+  --ade-cyan-border: #9CB4C4;
+
+  /* Embedded SAP Panel tonal tokens (Light) */
+  --ade-panel-bg: #F4F3EF;
+  --ade-panel-surface: #ECEBE7;
+  --ade-panel-subtle: #E2E0D9;
+  --ade-panel-border: #C8C5BC;
+  --ade-panel-border-strong: #B2AFA4;
+  --ade-panel-text: #141412;
+  --ade-panel-muted: #52514B;
+  --ade-panel-primary-fg: #141412;
+
+  /* Hero overrides: solid cast-iron typography, zero gradients, zero glow */
+  --vp-home-hero-name-color: #141412;
+  --vp-home-hero-name-background: none;
+  --vp-home-hero-image-background-image: none;
+  --vp-home-hero-image-filter: none;
+
+  /* Primary CTA button (Light) */
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #141412;
+  --vp-button-brand-bg: #AD7600;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #141412;
+  --vp-button-brand-hover-bg: #956400;
+  --vp-button-brand-active-bg: #805500;
+
+  /* Alt button */
+  --vp-button-alt-border: transparent;
+  --vp-button-alt-text: #141412;
+  --vp-button-alt-bg: transparent;
+  --vp-button-alt-hover-border: transparent;
+  --vp-button-alt-hover-text: #805500;
+  --vp-button-alt-hover-bg: transparent;
+
+  /* Code blocks */
+  --vp-code-block-bg: #E2E0D9;
+  --vp-code-tab-bg: #E2E0D9;
+  --vp-code-line-highlight-color: rgba(173, 118, 0, 0.12);
+  --vp-code-color: #141412;
+  --vp-code-bg: #E2E0D9;
 }
 
 .dark {
-  /* Brand palette: Deep Graphite + Emerald (DEV) + Cyan + Amber — dark theme */
-  --vp-c-brand-1: #34d399;
-  --vp-c-brand-2: #10b981;
-  --vp-c-brand-3: #059669;
-  --vp-c-brand-soft: rgba(16, 185, 129, 0.16);
+  /* Dark Mode — D · Basalt & Maschinenpetrol (RAL 6026) */
+  --vp-c-bg: #101313;
+  --vp-c-bg-alt: #161B1B;
+  --vp-c-bg-elv: #161B1B;
+  --vp-c-bg-soft: #1D2424;
 
-  --vp-c-bg: #090b0f;
-  --vp-c-bg-alt: #0d1016;
-  --vp-c-bg-elv: #131822;
-  --vp-c-bg-soft: #121720;
+  --vp-c-text-1: #EDF0EE;
+  --vp-c-text-2: #98A3A1;
+  --vp-c-text-3: #6E7977;
 
-  --vp-c-border: #222938;
-  --vp-c-divider: #1b2230;
-  --vp-c-gutter: #151b26;
+  --vp-c-border: #283231;
+  --vp-c-divider: #283231;
+  --vp-c-gutter: #283231;
 
-  --vp-c-text-1: #eef2f6;
-  --vp-c-text-2: #aeb8c7;
-  --vp-c-text-3: #7d899d;
+  --vp-c-brand-1: #55BDB1;
+  --vp-c-brand-2: #238F83;
+  --vp-c-brand-3: #238F83;
+  --vp-c-brand-soft: rgba(35, 143, 131, 0.16);
 
-  /* Semantic SAP environment tokens (Dark) */
-  --ade-dev: #10b981;
-  --ade-dev-fg: #6ee7b7;
-  --ade-dev-bg: rgba(16, 185, 129, 0.15);
-  --ade-dev-border: rgba(52, 211, 153, 0.34);
+  /* Custom Takt structural tokens (Dark) */
+  --takt-rule-strong: #E3E8E6;
+  --takt-accent: #238F83;
+  --takt-accent-hover: #2CA396;
+  --takt-accent-ink: #0B0E0E;
+  --takt-accent-text: #55BDB1;
 
-  --ade-test: #f59e0b;
-  --ade-test-fg: #fcd34d;
-  --ade-test-bg: rgba(245, 158, 11, 0.16);
-  --ade-test-border: rgba(251, 191, 36, 0.34);
+  /* Inverted architectural band (Dark -> Pale workshop-chart sheet) */
+  --takt-inv-bg: #EAEFED;
+  --takt-inv-surface: #DEE6E3;
+  --takt-inv-ink: #101313;
+  --takt-inv-muted: #495452;
+  --takt-inv-rule: #C1CCC9;
+  --takt-inv-accent: #0A645A;
 
-  --ade-prd: #f43f5e;
-  --ade-prd-fg: #fda4af;
-  --ade-prd-bg: rgba(244, 63, 94, 0.16);
-  --ade-prd-border: rgba(251, 113, 133, 0.36);
+  /* SAP Landscape semantics (Dark) */
+  --ade-dev: #238F83;
+  --ade-dev-fg: #55BDB1;
+  --ade-dev-bg: #122624;
+  --ade-dev-border: #295C56;
 
-  --ade-cyan: #22d3ee;
-  --ade-cyan-fg: #67e8f9;
-  --ade-cyan-bg: rgba(34, 211, 238, 0.14);
-  --ade-cyan-border: rgba(34, 211, 238, 0.32);
+  --ade-test: #D2A348;
+  --ade-test-fg: #D2A348;
+  --ade-test-bg: #262014;
+  --ade-test-border: #6B5424;
 
-  /* Embedded SAP panel mockup tokens — matching T3Code true obsidian/graphite */
-  --ade-panel-bg: #0a0c10;
-  --ade-panel-surface: #11151d;
-  --ade-panel-subtle: #171c26;
-  --ade-panel-border: rgba(148, 163, 184, 0.16);
-  --ade-panel-border-strong: rgba(148, 163, 184, 0.28);
-  --ade-panel-text: #f1f5f9;
-  --ade-panel-muted: #94a3b8;
-  --ade-panel-primary-fg: #03150e;
-  --ade-panel-shadow: 0 24px 56px -20px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(148, 163, 184, 0.12);
+  --ade-prd: #DC6B5C;
+  --ade-prd-fg: #DC6B5C;
+  --ade-prd-bg: #2A1816;
+  --ade-prd-border: #753A32;
 
-  --vp-home-hero-name-background: linear-gradient(115deg, #34d399 8%, #22d3ee 62%, #fbbf24 100%);
-  --vp-home-hero-image-background-image: radial-gradient(
-    circle at 50% 50%,
-    rgba(16, 185, 129, 0.24) 0%,
-    rgba(34, 211, 238, 0.14) 50%,
-    transparent 74%
-  );
+  --ade-cyan: #55BDB1;
+  --ade-cyan-fg: #55BDB1;
+  --ade-cyan-bg: #122624;
+  --ade-cyan-border: #295C56;
 
-  --vp-button-brand-text: #04130d;
-  --vp-button-brand-bg: #34d399;
-  --vp-button-brand-hover-text: #04130d;
-  --vp-button-brand-hover-bg: #10b981;
-  --vp-button-brand-active-bg: #059669;
+  /* Embedded SAP Panel tonal tokens (Dark) */
+  --ade-panel-bg: #161B1B;
+  --ade-panel-surface: #101313;
+  --ade-panel-subtle: #1D2424;
+  --ade-panel-border: #283231;
+  --ade-panel-border-strong: #344140;
+  --ade-panel-text: #EDF0EE;
+  --ade-panel-muted: #98A3A1;
+  --ade-panel-primary-fg: #0B0E0E;
+
+  /* Hero overrides */
+  --vp-home-hero-name-color: #EDF0EE;
+  --vp-home-hero-name-background: none;
+  --vp-home-hero-image-background-image: none;
+  --vp-home-hero-image-filter: none;
+
+  /* Primary CTA button (Dark) */
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #0B0E0E;
+  --vp-button-brand-bg: #238F83;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #0B0E0E;
+  --vp-button-brand-hover-bg: #2CA396;
+  --vp-button-brand-active-bg: #1B756B;
+
+  /* Alt button */
+  --vp-button-alt-border: transparent;
+  --vp-button-alt-text: #EDF0EE;
+  --vp-button-alt-bg: transparent;
+  --vp-button-alt-hover-border: transparent;
+  --vp-button-alt-hover-text: #55BDB1;
+  --vp-button-alt-hover-bg: transparent;
+
+  /* Code blocks */
+  --vp-code-block-bg: #161B1B;
+  --vp-code-tab-bg: #161B1B;
+  --vp-code-line-highlight-color: rgba(35, 143, 131, 0.16);
+  --vp-code-color: #EDF0EE;
+  --vp-code-bg: #1D2424;
 }
 
+/* ==========================================================================
+   Global 0px Brutalist Geometry & Cleanliness
+   ========================================================================== */
 html,
 body {
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Navbar crisp styling */
+.VPButton,
+.VPFeature,
+.VPSearch,
+.DocSearch-Button,
+.VPLocalSearchBox .shell,
+.VPLocalSearchBox .search-bar,
+.VPLocalSearchBox .result,
+.vp-doc div[class*='language-'],
+.vp-doc .custom-block,
+.vp-doc :not(pre) > code,
+.VPDocFooter .pager-link,
+.VPSidebarItem .link,
+.VPMenu,
+.VPNavBarSearchButton {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Navbar: crisp, airy, single hairline bottom seam */
 .VPNavBar {
-  backdrop-filter: blur(12px);
+  background: var(--vp-c-bg) !important;
+  border-bottom: 1px solid var(--vp-c-divider) !important;
 }
 
-.VPNavBarTitle .title {
-  font-weight: 700;
-  letter-spacing: -0.02em;
+.VPNavBar .divider {
+  display: none;
 }
 
 .VPNavBarTitle .logo {
-  height: 26px;
+  height: 28px;
+  width: auto;
 }
 
-/* Tighten home hero spacing so the interactive SAP sidebar mockup shines immediately */
+.VPNavBarSearchButton {
+  border: 1px solid var(--vp-c-divider) !important;
+  background: var(--vp-c-bg-elv) !important;
+}
+
+/* ==========================================================================
+   Hero — Monumental, Airy, Zero Borders & Zero Glow
+   ========================================================================== */
 .VPHome .VPHero {
-  padding-top: calc(var(--vp-nav-height) + 40px) !important;
-  padding-bottom: 36px !important;
-}
-
-@media (max-width: 768px) {
-  .VPHome .VPHero {
-    padding-top: calc(var(--vp-nav-height) + 24px) !important;
-    padding-bottom: 24px !important;
-  }
-}
-
-.VPHome .VPHero .name {
-  letter-spacing: -0.03em;
-}
-
-.VPHome .VPHero .text {
-  letter-spacing: -0.025em;
-  line-height: 1.16;
-}
-
-.VPHome .VPHero .tagline {
-  max-width: 580px;
-}
-
-.VPHome .VPHero .image-src {
-  border-radius: 22px;
-  border: 1px solid var(--ade-dev-border);
-  box-shadow:
-    0 24px 54px -22px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(52, 211, 153, 0.14);
-  max-width: 300px;
-  max-height: 300px;
-  object-fit: cover;
+  padding-top: calc(var(--vp-nav-height) + 80px) !important;
+  padding-bottom: 84px !important;
 }
 
 @media (max-width: 959px) {
+  .VPHome .VPHero {
+    padding-top: calc(var(--vp-nav-height) + 40px) !important;
+    padding-bottom: 52px !important;
+  }
+}
+
+.VPHome .VPHero .container {
+  max-width: 1200px;
+  align-items: start;
+}
+
+.VPHome .VPHero .name {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+  line-height: 1.4 !important;
+  color: var(--takt-accent-text) !important;
+  -webkit-text-fill-color: var(--takt-accent-text) !important;
+  background: none !important;
+  margin-bottom: 14px;
+}
+
+.VPHome .VPHero .text {
+  font-family: 'Host Grotesk', 'IBM Plex Sans', sans-serif;
+  font-size: clamp(36px, 4.4vw, 54px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.038em !important;
+  line-height: 1.04 !important;
+  color: var(--vp-c-text-1) !important;
+  max-width: 600px;
+}
+
+.VPHome .VPHero .tagline {
+  font-size: 17.5px !important;
+  line-height: 1.62 !important;
+  color: var(--vp-c-text-2) !important;
+  max-width: 530px;
+  padding-top: 22px !important;
+}
+
+.VPHome .VPHero .actions {
+  padding-top: 36px !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px !important;
+}
+
+.VPHome .VPHero .action {
+  padding: 0 !important;
+}
+
+/* Signature 45° corner chamfer ONLY on primary CTA */
+.VPButton.brand {
+  border-radius: 0 !important;
+  border: 0 !important;
+  height: 48px;
+  line-height: 48px !important;
+  padding: 0 28px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  background: var(--takt-accent) !important;
+  color: var(--takt-accent-ink) !important;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  transition: background 140ms ease;
+}
+
+.VPButton.brand:hover {
+  background: var(--takt-accent-hover) !important;
+  color: var(--takt-accent-ink) !important;
+}
+
+/* Secondary Hero CTA — clean underlined architectural link */
+.VPHome .VPHero .VPButton.alt {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid var(--vp-c-text-1) !important;
+  padding: 0 2px 3px !important;
+  line-height: 1.3 !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: var(--vp-c-text-1) !important;
+}
+
+.VPHome .VPHero .VPButton.alt:hover {
+  color: var(--takt-accent-text) !important;
+  border-bottom-color: var(--takt-accent-text) !important;
+}
+
+.VPHome .VPHero .image-bg {
+  display: none !important;
+}
+
+.VPHome .VPHero .image {
+  margin: 0 !important;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.VPHome .VPHero .image-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  transform: none !important;
+  display: block !important;
+}
+
+@media (max-width: 959px) {
+  .VPHome .VPHero .container {
+    display: flex !important;
+    flex-direction: column !important;
+    text-align: left !important;
+  }
+
+  .VPHome .VPHero .main {
+    order: 1 !important;
+    text-align: left !important;
+    max-width: 100% !important;
+  }
+
+  .VPHome .VPHero .name,
+  .VPHome .VPHero .text,
+  .VPHome .VPHero .tagline {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .VPHome .VPHero .actions {
+    justify-content: flex-start !important;
+  }
+
+  .VPHome .VPHero .image {
+    order: 2 !important;
+    width: 100% !important;
+    margin-top: 36px !important;
+  }
+
   .VPHome .VPHero .image-container {
-    margin-bottom: 20px;
-  }
-
-  .VPHome .VPHero .image-src {
-    max-width: 220px;
-    max-height: 220px;
+    margin-bottom: 0 !important;
   }
 }
 
-/* Homepage feature cards */
-.VPFeatures .VPFeature {
-  border: 1px solid var(--vp-c-border);
-  background: var(--vp-c-bg-elv);
-  transition: border-color 180ms ease, transform 180ms ease;
+/* ==========================================================================
+   Features — Borderless 3×2 German Brutalist Columns (Zero Boxes)
+   ========================================================================== */
+.VPHome .VPFeatures {
+  padding: 0 24px !important;
 }
 
-.VPFeatures .VPFeature:hover {
-  border-color: var(--ade-dev-border);
-  transform: translateY(-2px);
+.VPHome .VPFeatures .container {
+  max-width: 1200px;
+  border-top: 2px solid var(--takt-rule-strong);
+  padding-top: 64px;
+  padding-bottom: 84px;
 }
 
-.VPFeatures .VPFeature .icon {
-  background: var(--ade-dev-bg);
-  border: 1px solid var(--ade-dev-border);
-  color: var(--ade-dev-fg);
+.VPHome .VPFeatures .items {
+  margin: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 52px;
+  row-gap: 44px;
 }
 
-.VPFeatures .VPFeature .icon svg {
-  width: 22px;
-  height: 22px;
-  stroke: var(--ade-dev-fg);
+@media (max-width: 959px) {
+  .VPHome .VPFeatures .items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 36px;
+  }
 }
 
-/* Custom container for homepage sections below features */
-.ade-home-section {
-  max-width: 1152px;
+@media (max-width: 639px) {
+  .VPHome .VPFeatures .items {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+  }
+}
+
+.VPHome .VPFeatures .item {
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+.VPHome .VPFeatures .VPFeature {
+  border: 0 !important;
+  border-top: 1px solid var(--vp-c-divider) !important;
+  background: transparent !important;
+  padding: 18px 0 0 !important;
+  height: 100%;
+  transition: none !important;
+}
+
+.VPHome .VPFeatures .VPFeature:hover {
+  transform: none !important;
+  border-top-color: var(--takt-rule-strong) !important;
+}
+
+.VPHome .VPFeatures .VPFeature .box {
+  padding: 0 !important;
+}
+
+.VPHome .VPFeatures .VPFeature .icon {
+  display: none !important;
+}
+
+.VPHome .VPFeatures .VPFeature .title {
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em;
+  line-height: 1.3 !important;
+  color: var(--vp-c-text-1) !important;
+  margin-bottom: 10px;
+}
+
+.VPHome .VPFeatures .VPFeature .details {
+  padding-top: 0 !important;
+  font-size: 14.5px !important;
+  line-height: 1.62 !important;
+  color: var(--vp-c-text-2) !important;
+}
+
+/* ==========================================================================
+   Homepage Sections & Inverted Architectural Band
+   ========================================================================== */
+.takt-band-inverted {
+  background: var(--takt-inv-bg);
+  color: var(--takt-inv-ink);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 76px 24px 88px;
+}
+
+.takt-band-inner {
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 28px 24px 48px;
+}
+
+.takt-band-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.takt-band-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: clamp(26px, 3.2vw, 34px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em;
+  line-height: 1.12 !important;
+  color: var(--takt-inv-ink) !important;
+  max-width: 560px;
+}
+
+.takt-band-envs {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12.5px;
+  color: var(--takt-inv-muted);
+}
+
+.takt-band-envs strong {
+  color: var(--takt-inv-accent);
+  font-weight: 600;
+}
+
+.ade-home-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 24px 84px;
+}
+
+.ade-home-section--ruled {
+  border-top: 2px solid var(--takt-rule-strong);
 }
 
 @media (max-width: 640px) {
   .ade-home-section {
-    padding: 20px 16px 36px;
+    padding: 48px 16px 60px;
+  }
+
+  .takt-band-inverted {
+    padding: 56px 16px 64px;
   }
 }
 
 .ade-section-head {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 0.44fr 0.56fr;
+  gap: 40px;
+  align-items: baseline;
+  margin-bottom: 40px;
 }
 
+@media (max-width: 820px) {
+  .ade-section-head {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+}
+
+.ade-section-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Borderless monospace architectural index (zero pill borders) */
 .ade-section-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  width: fit-content;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-family: var(--vp-font-family-mono);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--ade-dev-fg);
-  background: var(--ade-dev-bg);
-  border: 1px solid var(--ade-dev-border);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--takt-accent-text);
+  background: transparent;
+  border: 0;
+  padding: 0;
 }
 
 .ade-section-title {
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
-  font-size: clamp(22px, 3vw, 30px) !important;
+  font-size: clamp(24px, 3vw, 32px) !important;
   font-weight: 700 !important;
-  letter-spacing: -0.025em;
-  line-height: 1.2 !important;
+  letter-spacing: -0.03em;
+  line-height: 1.15 !important;
   color: var(--vp-c-text-1);
 }
 
 .ade-section-lead {
   margin: 0 !important;
-  max-width: 720px;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 15.5px;
+  line-height: 1.62;
   color: var(--vp-c-text-2);
 }
 
-/* Semantic inline badges for markdown docs */
+/* ==========================================================================
+   SAP Landscape Status Markers — 0px Tonal Tags + 6×6px Datum Square
+   ========================================================================== */
 .ade-badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 1px 7px;
-  border-radius: 5px;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 0;
+  border: 0;
   font-family: var(--vp-font-family-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.4;
   vertical-align: baseline;
   white-space: nowrap;
+}
+
+.ade-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  flex-shrink: 0;
 }
 
 .ade-badge--dev {
   color: var(--ade-dev-fg);
   background: var(--ade-dev-bg);
-  border: 1px solid var(--ade-dev-border);
 }
 
 .ade-badge--test {
   color: var(--ade-test-fg);
   background: var(--ade-test-bg);
-  border: 1px solid var(--ade-test-border);
 }
 
 .ade-badge--prd {
   color: var(--ade-prd-fg);
   background: var(--ade-prd-bg);
-  border: 1px solid var(--ade-prd-border);
 }
 
 .ade-badge--cyan {
   color: var(--ade-cyan-fg);
   background: var(--ade-cyan-bg);
-  border: 1px solid var(--ade-cyan-border);
 }
 
-/* Tables in docs: crisp responsive scroll without breaking page width */
+/* ==========================================================================
+   Borderless Swiss Monograph Comparison Table (Zero Outer Box / Vertical Lines)
+   ========================================================================== */
+.ade-compare-wrap {
+  width: 100%;
+  overflow-x: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ade-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.ade-compare-table thead th {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--vp-c-text-2);
+  padding: 0 28px 16px 0;
+  border: 0;
+  border-bottom: 2px solid var(--takt-rule-strong);
+  background: transparent;
+}
+
+.ade-compare-table thead th:last-child {
+  color: var(--takt-accent-text);
+  padding-right: 0;
+}
+
+.ade-compare-table tbody td {
+  padding: 20px 28px 20px 0;
+  border: 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+  vertical-align: top;
+  background: transparent;
+}
+
+.ade-compare-table tbody td:first-child {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  width: 22%;
+}
+
+@media (max-width: 680px) {
+  .ade-compare-table thead {
+    display: none;
+  }
+
+  .ade-compare-table,
+  .ade-compare-table tbody,
+  .ade-compare-table tr,
+  .ade-compare-table td {
+    display: block;
+    width: 100% !important;
+  }
+
+  .ade-compare-table tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--vp-c-divider);
+  }
+
+  .ade-compare-table tbody td {
+    border: 0;
+    padding: 4px 0 !important;
+  }
+
+  .ade-compare-table tbody td:nth-child(2)::before {
+    content: 'Было: ';
+    font-weight: 600;
+    color: var(--vp-c-text-2);
+  }
+
+  .ade-compare-table tbody td:last-child::before {
+    content: 'Takt: ';
+    font-weight: 600;
+    color: var(--takt-accent-text);
+  }
+}
+
+.ade-compare-table tbody td:nth-child(2) {
+  color: var(--vp-c-text-2);
+  width: 39%;
+}
+
+.ade-compare-table tbody td:last-child {
+  color: var(--vp-c-text-1);
+  width: 39%;
+  padding-right: 0;
+}
+
+.ade-compare-table code {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12.5px;
+  color: var(--takt-accent-text);
+  background: transparent;
+  padding: 0;
+}
+
+/* ==========================================================================
+   Docs Content Polish — Tables, Callouts, Borderless Architecture Columns
+   ========================================================================== */
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3 {
+  letter-spacing: -0.025em;
+}
+
+/* Zero horizontal scrollbars in code blocks — clean natural wrapping */
+.vp-doc div[class*='language-'] pre,
+.vp-doc div[class*='language-'] pre code {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden !important;
+}
+
+.vp-doc div[class*='language-'] .line {
+  white-space: pre-wrap;
+}
+
 .vp-doc table {
-  display: block;
-  overflow-x: auto;
+  display: table;
+  width: 100%;
   max-width: 100%;
-  border-radius: 10px;
+  border-collapse: collapse;
+  overflow-x: hidden;
 }
 
-.vp-doc th {
-  font-size: 13px;
-  white-space: nowrap;
+.vp-doc tr {
+  background-color: transparent !important;
+  border-top: 1px solid var(--vp-c-divider) !important;
 }
 
+.vp-doc th,
 .vp-doc td {
-  font-size: 13.5px;
+  border: 0 !important;
+  padding: 12px 16px 12px 0 !important;
+  font-size: 14px;
+  overflow-wrap: break-word;
 }
 
-/* Custom block refinement */
+.vp-doc thead th {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  border-bottom: 2px solid var(--takt-rule-strong) !important;
+}
+
+.vp-doc .custom-block {
+  border: 0;
+  border-left: 3px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg-elv);
+  padding: 16px 20px;
+}
+
 .vp-doc .custom-block.tip {
-  border-color: var(--ade-dev-border);
-  background-color: var(--ade-dev-bg);
+  border-left-color: var(--ade-dev-fg);
+  background-color: var(--vp-c-bg-elv);
 }
 
 .vp-doc .custom-block.warning {
-  border-color: var(--ade-test-border);
+  border-left-color: var(--takt-accent);
   background-color: var(--ade-test-bg);
 }
 
 .vp-doc .custom-block.danger {
-  border-color: var(--ade-prd-border);
+  border-left-color: var(--ade-prd-fg);
   background-color: var(--ade-prd-bg);
 }
 
-/* Architecture diagram cards */
+/* Borderless 3-column Architecture breakdown */
 .ade-arch-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 20px 0;
+  gap: 36px;
+  margin: 28px 0;
 }
 
 @media (max-width: 820px) {
   .ade-arch-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 }
 
 .ade-arch-card {
-  border: 1px solid var(--vp-c-border);
-  border-radius: 12px;
-  background: var(--vp-c-bg-elv);
-  padding: 16px;
+  border: 0;
+  border-top: 1px solid var(--vp-c-divider);
+  border-radius: 0;
+  background: transparent;
+  padding: 16px 0 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -382,78 +861,20 @@ body {
 
 .ade-arch-card h4 {
   margin: 0 !important;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--vp-c-text-1);
 }
 
 .ade-arch-card p {
   margin: 0 !important;
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--vp-c-text-2);
-}
-
-/* Homepage comparison table: Было -> Стало */
-.ade-compare-wrap {
-  width: 100%;
-  overflow-x: auto;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 14px;
-  background: var(--vp-c-bg-elv);
-  box-shadow: var(--ade-panel-shadow);
-}
-
-.ade-compare-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
   font-size: 13.5px;
-  line-height: 1.55;
-}
-
-.ade-compare-table th,
-.ade-compare-table td {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--vp-c-divider);
-  vertical-align: top;
-}
-
-.ade-compare-table thead th {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--vp-c-text-3);
-  background: var(--vp-c-bg-alt);
-}
-
-.ade-compare-table thead th:last-child {
-  color: var(--ade-dev-fg);
-  background: var(--ade-dev-bg);
-}
-
-.ade-compare-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.ade-compare-table tbody td:first-child {
-  white-space: nowrap;
-  color: var(--vp-c-text-1);
-}
-
-.ade-compare-table tbody td:nth-child(2) {
+  line-height: 1.6;
   color: var(--vp-c-text-2);
 }
 
-.ade-compare-table tbody td:last-child {
-  color: var(--vp-c-text-1);
-  background: color-mix(in srgb, var(--ade-dev-bg) 38%, transparent);
-}
-
-.ade-compare-table code {
-  padding: 1px 5px;
-  border-radius: 4px;
-  font-size: 12px;
-  background: var(--vp-c-bg-soft);
+/* Minimal brutalist footer */
+.VPFooter {
+  background: var(--vp-c-bg) !important;
+  border-top: 1px solid var(--vp-c-divider) !important;
 }

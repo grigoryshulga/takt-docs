@@ -1,200 +1,104 @@
 <script setup lang="ts">
-import {
-  ArrowRight,
-  BookOpen,
-  CheckCircle2,
-  FileDiff,
-  GitCommitHorizontal,
-  ShieldCheck,
-  Wand2,
-} from 'lucide-vue-next'
-
 interface Stage {
   step: string
   title: string
   meta: string
-  tone: 'neutral' | 'cyan' | 'amber' | 'dev'
-  icon: unknown
 }
 
 const stages: Stage[] = [
   {
     step: '01',
-    title: 'Чтение из SAP',
-    meta: 'sap_read_source, DDIC, SE16, where-used',
-    tone: 'neutral',
-    icon: BookOpen,
+    title: 'Изучение системы',
+    meta: 'Агент сам читает исходный код, структуры словаря данных, таблицы SE16 и связи объектов в системе разработки — без ручного копирования из SAP GUI.',
   },
   {
     step: '02',
-    title: 'Правки + sap_format',
-    meta: 'Точечное форматирование changedOnly',
-    tone: 'cyan',
-    icon: Wand2,
+    title: 'Правка и форматирование',
+    meta: 'Изменения вносятся локально, а встроенный форматтер выравнивает только затронутые строки, сохраняя остальной код нетронутым.',
   },
   {
     step: '03',
-    title: 'Preflight + Diff',
-    meta: 'Синтаксис, deferred_upstream, «Строкой»',
-    tone: 'amber',
-    icon: FileDiff,
+    title: 'Проверка и сравнение',
+    meta: 'Синтаксис проверяется с учётом зависимостей между объектами, а все отличия отображаются построчно с полным контекстом файла.',
   },
   {
     step: '04',
-    title: 'Подтверждение',
-    meta: 'Human-in-the-loop gate и сверка',
-    tone: 'amber',
-    icon: ShieldCheck,
+    title: 'Подтверждение разработчика',
+    meta: 'Ни одно изменение не попадёт в SAP без вашего согласия. При замечаниях правки одним нажатием возвращаются агенту на доработку.',
   },
   {
     step: '05',
-    title: 'Активация в DEV',
-    meta: 'Единый батч, DEVK900141, снапшот',
-    tone: 'dev',
-    icon: CheckCircle2,
+    title: 'Активация в системе разработки',
+    meta: 'Все шаги публикуются последовательно в один транспортный запрос; при обрыве связи процесс продолжается с прерванного места.',
   },
   {
     step: '06',
-    title: 'STMS DEV → TEST → PRD',
-    meta: 'Трекинг пролива и Сводка треда',
-    tone: 'dev',
-    icon: GitCommitHorizontal,
+    title: 'Тесты и перенос по ландшафту',
+    meta: 'Сразу после активации агент запускает модульные тесты ABAP Unit, а в «Сводке» виден статус переноса DEV → TEST → PRD.',
   },
 ]
 </script>
 
 <template>
-  <div class="ade-lifecycle" role="list" aria-label="Жизненный цикл изменения в Takt">
-    <template v-for="(stage, idx) in stages" :key="stage.step">
-      <div class="ade-stage" :class="`ade-stage--${stage.tone}`" role="listitem">
-        <div class="ade-stage-top">
-          <span class="ade-stage-num">{{ stage.step }}</span>
-          <component :is="stage.icon" :size="15" class="ade-stage-icon" />
-        </div>
-        <div class="ade-stage-title">{{ stage.title }}</div>
-        <div class="ade-stage-meta">{{ stage.meta }}</div>
-      </div>
-      <div v-if="idx < stages.length - 1" class="ade-stage-arrow" aria-hidden="true">
-        <ArrowRight :size="14" />
-      </div>
-    </template>
+  <div class="takt-steps-grid" role="list" aria-label="Жизненный цикл изменения в Takt">
+    <div v-for="stage in stages" :key="stage.step" class="takt-step-col" role="listitem">
+      <div class="takt-step-idx">{{ stage.step }}</div>
+      <h3 class="takt-step-title">{{ stage.title }}</h3>
+      <p class="takt-step-meta">{{ stage.meta }}</p>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.ade-lifecycle {
+.takt-steps-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
-  align-items: stretch;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 44px;
+  row-gap: 40px;
 }
 
-.ade-stage-arrow {
-  display: none;
-}
-
-@media (min-width: 1060px) {
-  .ade-lifecycle {
-    grid-template-columns:
-      minmax(0, 1fr) 16px
-      minmax(0, 1fr) 16px
-      minmax(0, 1fr) 16px
-      minmax(0, 1fr) 16px
-      minmax(0, 1fr) 16px
-      minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  .ade-stage-arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--vp-c-text-3);
-  }
-}
-
-@media (max-width: 1059px) {
-  .ade-lifecycle {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .ade-lifecycle {
+@media (max-width: 960px) {
+  .takt-steps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 32px;
   }
 }
 
-.ade-stage {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 13px 12px;
-  border-radius: 12px;
-  border: 1px solid var(--vp-c-border);
-  background: var(--vp-c-bg-elv);
-  transition: border-color 160ms ease, transform 160ms ease;
+@media (max-width: 600px) {
+  .takt-steps-grid {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+  }
 }
 
-.ade-stage:hover {
-  transform: translateY(-2px);
+.takt-step-col {
+  padding-top: 18px;
+  border-top: 1px solid var(--takt-inv-rule);
 }
 
-.ade-stage--dev {
-  border-color: var(--ade-dev-border);
-  background: linear-gradient(180deg, var(--ade-dev-bg) 0%, var(--vp-c-bg-elv) 65%);
-}
-
-.ade-stage--amber {
-  border-color: var(--ade-test-border);
-  background: linear-gradient(180deg, var(--ade-test-bg) 0%, var(--vp-c-bg-elv) 65%);
-}
-
-.ade-stage--cyan {
-  border-color: var(--ade-cyan-border);
-  background: linear-gradient(180deg, var(--ade-cyan-bg) 0%, var(--vp-c-bg-elv) 65%);
-}
-
-.ade-stage-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.ade-stage-num {
+.takt-step-idx {
   font-family: var(--vp-font-family-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--vp-c-text-3);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--takt-inv-accent);
+  margin-bottom: 12px;
   font-variant-numeric: tabular-nums;
 }
 
-.ade-stage--dev .ade-stage-icon {
-  color: var(--ade-dev);
+.takt-step-title {
+  margin: 0 0 8px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em;
+  line-height: 1.3 !important;
+  color: var(--takt-inv-ink) !important;
 }
 
-.ade-stage--amber .ade-stage-icon {
-  color: var(--ade-test);
-}
-
-.ade-stage--cyan .ade-stage-icon {
-  color: var(--ade-cyan);
-}
-
-.ade-stage--neutral .ade-stage-icon {
-  color: var(--vp-c-text-2);
-}
-
-.ade-stage-title {
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--vp-c-text-1);
-}
-
-.ade-stage-meta {
-  font-size: 12px;
-  line-height: 1.45;
-  color: var(--vp-c-text-2);
+.takt-step-meta {
+  margin: 0 !important;
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--takt-inv-muted);
 }
 </style>

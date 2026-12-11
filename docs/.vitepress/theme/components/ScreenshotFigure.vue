@@ -92,12 +92,14 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .ade-shot-figure {
-  margin: 22px 0;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 14px;
+  margin: 28px 0;
+  border: 0;
+  border-top: 1px solid var(--vp-c-divider);
+  border-bottom: 1px solid var(--vp-c-divider);
+  border-radius: 0;
   background: var(--vp-c-bg-elv);
   overflow: hidden;
-  box-shadow: var(--ade-panel-shadow);
+  box-shadow: none;
 }
 
 .ade-shot-trigger {
@@ -106,7 +108,7 @@ onBeforeUnmount(() => {
   width: 100%;
   padding: 0;
   border: 0;
-  background: var(--ade-panel-bg);
+  background: #101313;
   cursor: zoom-in;
   text-align: left;
   overflow: hidden;
@@ -116,61 +118,54 @@ onBeforeUnmount(() => {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 220ms ease;
-}
-
-.ade-shot-trigger:hover .ade-shot-img {
-  transform: scale(1.008);
 }
 
 .ade-shot-zoom-hint {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  right: 14px;
+  bottom: 14px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  font-size: 12px;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 0;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
   font-weight: 600;
-  color: #f8fafc;
-  background: rgba(9, 11, 15, 0.82);
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  backdrop-filter: blur(8px);
-  opacity: 0.9;
-  transition: opacity 150ms ease, background 150ms ease;
+  color: #ECEBE7;
+  background: #161614;
+  border: 1px solid #2F2E2A;
+  transition: background 140ms ease, color 140ms ease;
 }
 
 .ade-shot-trigger:hover .ade-shot-zoom-hint {
-  opacity: 1;
-  background: rgba(5, 150, 105, 0.92);
-  border-color: rgba(52, 211, 153, 0.55);
+  background: var(--takt-accent);
+  color: var(--takt-accent-ink);
+  border-color: var(--takt-accent);
 }
 
 .ade-shot-caption {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 16px;
-  border-top: 1px solid var(--vp-c-divider);
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 18px;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--vp-c-text-2);
 }
 
 .ade-shot-badge {
   display: inline-flex;
   align-items: center;
-  padding: 1px 7px;
-  border-radius: 5px;
+  padding: 2px 8px;
+  border-radius: 0;
+  border: 0;
   font-family: var(--vp-font-family-mono);
   font-size: 11px;
   font-weight: 600;
   color: var(--ade-dev-fg);
   background: var(--ade-dev-bg);
-  border: 1px solid var(--ade-dev-border);
 }
 
 .ade-lightbox {
@@ -181,8 +176,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(5, 8, 13, 0.86);
-  backdrop-filter: blur(8px);
+  background: rgba(16, 19, 19, 0.88);
 }
 
 .ade-lightbox-shell {
@@ -190,11 +184,10 @@ onBeforeUnmount(() => {
   flex-direction: column;
   max-width: min(1240px, 96vw);
   max-height: 92vh;
-  border-radius: 14px;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  background: #0b0e14;
+  border-radius: 0;
+  border: 1px solid #2F2E2A;
+  background: #161614;
   overflow: hidden;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
 }
 
 .ade-lightbox-bar {
@@ -202,9 +195,9 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 16px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-  color: #e2e8f0;
+  padding: 12px 18px;
+  border-bottom: 1px solid #2F2E2A;
+  color: #ECEBE7;
   font-size: 13px;
 }
 
@@ -217,24 +210,25 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.24);
-  background: rgba(255, 255, 255, 0.06);
-  color: #f8fafc;
-  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 0;
+  border: 1px solid #2F2E2A;
+  background: transparent;
+  color: #ECEBE7;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
 }
 
 .ade-lightbox-close:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: #2F2E2A;
 }
 
 .ade-lightbox-body {
   overflow: auto;
-  padding: 12px;
+  padding: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -246,6 +240,6 @@ onBeforeUnmount(() => {
   max-height: calc(92vh - 82px);
   width: auto;
   height: auto;
-  border-radius: 8px;
+  border-radius: 0;
 }
 </style>

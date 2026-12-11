@@ -6,13 +6,22 @@ export default defineConfig({
   title: 'Takt',
   description:
     'Takt — Agentic Workbench for SAP (ERP / EWM): безопасная разработка с ИИ-агентами, Diff, пакетные публикации и Human-in-the-loop',
-  appearance: 'dark',
+  appearance: true,
   cleanUrls: true,
   lastUpdated: false,
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/sap-ade-docs/logo.svg' }],
-    ['meta', { name: 'theme-color', content: '#10b981' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/sap-ade-docs/favicon.svg' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    [
+      'link',
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap',
+      },
+    ],
+    ['meta', { name: 'theme-color', content: '#ECEBE7' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'Takt — Agentic Workbench for SAP (ERP / EWM)' }],
     [
@@ -26,8 +35,12 @@ export default defineConfig({
   ],
 
   themeConfig: {
-    logo: '/logo.svg',
-    siteTitle: 'Takt',
+    logo: {
+      light: '/logo-light.svg',
+      dark: '/logo-dark.svg',
+      alt: 'Takt',
+    },
+    siteTitle: false,
 
     nav: [
       { text: 'Быстрый старт', link: '/guide/getting-started' },
@@ -74,7 +87,7 @@ export default defineConfig({
       options: {
         translations: {
           button: {
-            buttonText: 'Поиск по документации',
+            buttonText: 'Поиск',
             buttonAriaLabel: 'Поиск по документации',
           },
           modal: {
@@ -109,8 +122,8 @@ export default defineConfig({
     returnToTopLabel: 'Вернуться наверх',
     sidebarMenuLabel: 'Навигация',
     darkModeSwitchLabel: 'Оформление',
-    lightModeSwitchTitle: 'Переключить на светлую тему',
-    darkModeSwitchTitle: 'Переключить на тёмную тему',
+    lightModeSwitchTitle: 'Переключить на светлую тему (Sichtbeton)',
+    darkModeSwitchTitle: 'Переключить на тёмную тему (Basalt)',
 
     notFound: {
       title: 'Страница не найдена',
@@ -120,7 +133,7 @@ export default defineConfig({
     },
 
     footer: {
-      message: 'Takt · Agentic Workbench for SAP · Актуально для v0.12.1',
+      message: 'Takt · Agentic Workbench for SAP · v0.12.1',
       copyright: 'Публичная документация Takt (обезличенные примеры DEV / TEST / PRD)',
     },
   },
