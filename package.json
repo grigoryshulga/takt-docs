@@ -1,0 +1,19 @@
+{
+  "name": "sap-ade-docs",
+  "version": "0.12.1",
+  "private": true,
+  "type": "module",
+  "description": "Public documentation site for SAP ADE (Agentic Development Environment for SAP ERP / EWM)",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "screenshots:generate": "node scripts/generate-screenshots.mjs"
+  },
+  "devDependencies": {
+    "lucide-vue-next": "^0.511.0",
+    "playwright-core": "^1.52.0",
+    "vitepress": "^1.6.3",
+    "vue": "^3.5.13"
+  }
+}

@@ -1,0 +1,395 @@
+:root {
+  /* Brand palette: Emerald (DEV) + Cyan + Amber — light theme */
+  --vp-c-brand-1: #047857;
+  --vp-c-brand-2: #059669;
+  --vp-c-brand-3: #10b981;
+  --vp-c-brand-soft: rgba(16, 185, 129, 0.12);
+
+  --vp-c-bg: #fafbfc;
+  --vp-c-bg-alt: #f2f4f7;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #eef2f6;
+
+  --vp-c-border: #dce2ea;
+  --vp-c-divider: #e4e9f0;
+  --vp-c-gutter: #e4e9f0;
+
+  --vp-c-text-1: #0f172a;
+  --vp-c-text-2: #334155;
+  --vp-c-text-3: #64748b;
+
+  /* Semantic SAP environment tokens (Light) */
+  --ade-dev: #059669;
+  --ade-dev-fg: #065f46;
+  --ade-dev-bg: rgba(16, 185, 129, 0.11);
+  --ade-dev-border: rgba(5, 150, 105, 0.32);
+
+  --ade-test: #d97706;
+  --ade-test-fg: #92400e;
+  --ade-test-bg: rgba(245, 158, 11, 0.12);
+  --ade-test-border: rgba(217, 119, 6, 0.34);
+
+  --ade-prd: #e11d48;
+  --ade-prd-fg: #9f1239;
+  --ade-prd-bg: rgba(244, 63, 94, 0.1);
+  --ade-prd-border: rgba(225, 29, 72, 0.32);
+
+  --ade-cyan: #0284c7;
+  --ade-cyan-fg: #075985;
+  --ade-cyan-bg: rgba(6, 182, 212, 0.1);
+  --ade-cyan-border: rgba(2, 132, 199, 0.3);
+
+  /* Embedded SAP panel mockup tokens (Light) */
+  --ade-panel-bg: #f8f9fb;
+  --ade-panel-surface: #ffffff;
+  --ade-panel-subtle: #f1f3f6;
+  --ade-panel-border: #dde2ea;
+  --ade-panel-border-strong: #cbd3df;
+  --ade-panel-text: #0f172a;
+  --ade-panel-muted: #526071;
+  --ade-panel-primary-fg: #ffffff;
+  --ade-panel-shadow: 0 18px 42px -18px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.05);
+
+  /* Hero aesthetics */
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #047857 10%, #0284c7 92%);
+  --vp-home-hero-image-background-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(16, 185, 129, 0.22) 0%,
+    rgba(6, 182, 212, 0.12) 48%,
+    transparent 74%
+  );
+  --vp-home-hero-image-filter: blur(44px);
+
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: #059669;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-bg: #047857;
+  --vp-button-brand-active-bg: #065f46;
+
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.dark {
+  /* Brand palette: Deep Graphite + Emerald (DEV) + Cyan + Amber — dark theme */
+  --vp-c-brand-1: #34d399;
+  --vp-c-brand-2: #10b981;
+  --vp-c-brand-3: #059669;
+  --vp-c-brand-soft: rgba(16, 185, 129, 0.16);
+
+  --vp-c-bg: #090b0f;
+  --vp-c-bg-alt: #0d1016;
+  --vp-c-bg-elv: #131822;
+  --vp-c-bg-soft: #121720;
+
+  --vp-c-border: #222938;
+  --vp-c-divider: #1b2230;
+  --vp-c-gutter: #151b26;
+
+  --vp-c-text-1: #eef2f6;
+  --vp-c-text-2: #aeb8c7;
+  --vp-c-text-3: #7d899d;
+
+  /* Semantic SAP environment tokens (Dark) */
+  --ade-dev: #10b981;
+  --ade-dev-fg: #6ee7b7;
+  --ade-dev-bg: rgba(16, 185, 129, 0.15);
+  --ade-dev-border: rgba(52, 211, 153, 0.34);
+
+  --ade-test: #f59e0b;
+  --ade-test-fg: #fcd34d;
+  --ade-test-bg: rgba(245, 158, 11, 0.16);
+  --ade-test-border: rgba(251, 191, 36, 0.34);
+
+  --ade-prd: #f43f5e;
+  --ade-prd-fg: #fda4af;
+  --ade-prd-bg: rgba(244, 63, 94, 0.16);
+  --ade-prd-border: rgba(251, 113, 133, 0.36);
+
+  --ade-cyan: #22d3ee;
+  --ade-cyan-fg: #67e8f9;
+  --ade-cyan-bg: rgba(34, 211, 238, 0.14);
+  --ade-cyan-border: rgba(34, 211, 238, 0.32);
+
+  /* Embedded SAP panel mockup tokens — matching T3Code true obsidian/graphite */
+  --ade-panel-bg: #0a0c10;
+  --ade-panel-surface: #11151d;
+  --ade-panel-subtle: #171c26;
+  --ade-panel-border: rgba(148, 163, 184, 0.16);
+  --ade-panel-border-strong: rgba(148, 163, 184, 0.28);
+  --ade-panel-text: #f1f5f9;
+  --ade-panel-muted: #94a3b8;
+  --ade-panel-primary-fg: #03150e;
+  --ade-panel-shadow: 0 24px 56px -20px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(148, 163, 184, 0.12);
+
+  --vp-home-hero-name-background: linear-gradient(115deg, #34d399 8%, #22d3ee 62%, #fbbf24 100%);
+  --vp-home-hero-image-background-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(16, 185, 129, 0.24) 0%,
+    rgba(34, 211, 238, 0.14) 50%,
+    transparent 74%
+  );
+
+  --vp-button-brand-text: #04130d;
+  --vp-button-brand-bg: #34d399;
+  --vp-button-brand-hover-text: #04130d;
+  --vp-button-brand-hover-bg: #10b981;
+  --vp-button-brand-active-bg: #059669;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Navbar crisp styling */
+.VPNavBar {
+  backdrop-filter: blur(12px);
+}
+
+.VPNavBarTitle .title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.VPNavBarTitle .logo {
+  height: 26px;
+}
+
+/* Tighten home hero spacing so the interactive SAP sidebar mockup shines immediately */
+.VPHome .VPHero {
+  padding-top: calc(var(--vp-nav-height) + 40px) !important;
+  padding-bottom: 36px !important;
+}
+
+@media (max-width: 768px) {
+  .VPHome .VPHero {
+    padding-top: calc(var(--vp-nav-height) + 24px) !important;
+    padding-bottom: 24px !important;
+  }
+}
+
+.VPHome .VPHero .name {
+  letter-spacing: -0.03em;
+}
+
+.VPHome .VPHero .text {
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+}
+
+.VPHome .VPHero .tagline {
+  max-width: 580px;
+}
+
+.VPHome .VPHero .image-src {
+  border-radius: 22px;
+  border: 1px solid var(--ade-dev-border);
+  box-shadow:
+    0 24px 54px -22px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(52, 211, 153, 0.14);
+  max-width: 300px;
+  max-height: 300px;
+  object-fit: cover;
+}
+
+@media (max-width: 959px) {
+  .VPHome .VPHero .image-container {
+    margin-bottom: 20px;
+  }
+
+  .VPHome .VPHero .image-src {
+    max-width: 220px;
+    max-height: 220px;
+  }
+}
+
+/* Homepage feature cards */
+.VPFeatures .VPFeature {
+  border: 1px solid var(--vp-c-border);
+  background: var(--vp-c-bg-elv);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.VPFeatures .VPFeature:hover {
+  border-color: var(--ade-dev-border);
+  transform: translateY(-2px);
+}
+
+.VPFeatures .VPFeature .icon {
+  background: var(--ade-dev-bg);
+  border: 1px solid var(--ade-dev-border);
+  color: var(--ade-dev-fg);
+}
+
+.VPFeatures .VPFeature .icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--ade-dev-fg);
+}
+
+/* Custom container for homepage sections below features */
+.ade-home-section {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+@media (max-width: 640px) {
+  .ade-home-section {
+    padding: 20px 16px 36px;
+  }
+}
+
+.ade-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.ade-section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ade-dev-fg);
+  background: var(--ade-dev-bg);
+  border: 1px solid var(--ade-dev-border);
+}
+
+.ade-section-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: clamp(22px, 3vw, 30px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em;
+  line-height: 1.2 !important;
+  color: var(--vp-c-text-1);
+}
+
+.ade-section-lead {
+  margin: 0 !important;
+  max-width: 720px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+
+/* Semantic inline badges for markdown docs */
+.ade-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.ade-badge--dev {
+  color: var(--ade-dev-fg);
+  background: var(--ade-dev-bg);
+  border: 1px solid var(--ade-dev-border);
+}
+
+.ade-badge--test {
+  color: var(--ade-test-fg);
+  background: var(--ade-test-bg);
+  border: 1px solid var(--ade-test-border);
+}
+
+.ade-badge--prd {
+  color: var(--ade-prd-fg);
+  background: var(--ade-prd-bg);
+  border: 1px solid var(--ade-prd-border);
+}
+
+.ade-badge--cyan {
+  color: var(--ade-cyan-fg);
+  background: var(--ade-cyan-bg);
+  border: 1px solid var(--ade-cyan-border);
+}
+
+/* Tables in docs: crisp responsive scroll without breaking page width */
+.vp-doc table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+.vp-doc th {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.vp-doc td {
+  font-size: 13.5px;
+}
+
+/* Custom block refinement */
+.vp-doc .custom-block.tip {
+  border-color: var(--ade-dev-border);
+  background-color: var(--ade-dev-bg);
+}
+
+.vp-doc .custom-block.warning {
+  border-color: var(--ade-test-border);
+  background-color: var(--ade-test-bg);
+}
+
+.vp-doc .custom-block.danger {
+  border-color: var(--ade-prd-border);
+  background-color: var(--ade-prd-bg);
+}
+
+/* Architecture diagram cards */
+.ade-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+@media (max-width: 820px) {
+  .ade-arch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ade-arch-card {
+  border: 1px solid var(--vp-c-border);
+  border-radius: 12px;
+  background: var(--vp-c-bg-elv);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ade-arch-card h4 {
+  margin: 0 !important;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.ade-arch-card p {
+  margin: 0 !important;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+}
