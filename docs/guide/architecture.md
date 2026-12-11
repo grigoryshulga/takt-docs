@@ -2,13 +2,6 @@
 
 **Takt** (*Agentic Workbench for SAP*, ранее SAP ADE) построен вокруг строгого разделения **локального рабочего пространства**, **посредника-валидатора (`sap-ade-core`)** и **SAP-систем**. ИИ-агент работает с кодом на высокой скорости, но каждый переход через границу записи в SAP контролируется детерминированным кодом и человеком.
 
-<ScreenshotFigure
-  src="/assets/arch-visual.jpg"
-  alt="Архитектурная схема Takt: локальный клиент, Go sidecar sap-ade-core с гейтом подтверждения и контур SAP"
-  badge="Архитектура Takt"
-  caption="Трёхуровневая модель Takt: клиент и ИИ-агент → локальный Go sidecar sap-ade-core с Human-in-the-loop гейтом → SAP ERP / EWM."
-/>
-
 ## Схема взаимодействия: Клиент ↔ Go sidecar ↔ SAP
 
 <div class="ade-arch-grid">

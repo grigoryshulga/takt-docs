@@ -133,8 +133,7 @@ export default defineConfig({
     },
 
     footer: {
-      message: 'Takt · Agentic Workbench for SAP · v0.12.1',
-      copyright: 'Публичная документация Takt (обезличенные примеры DEV / TEST / PRD)',
+      message: 'Takt · Среда разработки для SAP · v0.12.1',
     },
   },
 })

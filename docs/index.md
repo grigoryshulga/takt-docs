@@ -67,7 +67,7 @@ features:
       <h2 class="ade-section-title">Было → Стало</h2>
     </div>
     <p class="ade-section-lead">
-      Чем работа в единой среде Takt отличается от привычной связки SE80 / Eclipse и внешнего чата с ИИ.
+      Чем работа в единой среде Takt отличается от привычной связки SE80 и внешнего чата с ИИ.
     </p>
   </div>
 
@@ -76,7 +76,7 @@ features:
       <thead>
         <tr>
           <th>Задача</th>
-          <th>SE80 / Eclipse + чат с ИИ</th>
+          <th>SE80 + чат с ИИ</th>
           <th>Takt</th>
         </tr>
       </thead>
