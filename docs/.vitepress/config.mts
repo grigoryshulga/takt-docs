@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   lang: 'ru-RU',
-  base: '/sap-ade-docs/',
+  base: '/takt-docs/',
   title: 'Takt',
   description:
     'Takt — Agentic Workbench for SAP (ERP / EWM): безопасная разработка с ИИ-агентами, Diff, пакетные публикации и Human-in-the-loop',
@@ -11,7 +11,7 @@ export default defineConfig({
   lastUpdated: false,
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/sap-ade-docs/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/takt-docs/favicon.svg' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     [
@@ -80,7 +80,7 @@ export default defineConfig({
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/grigoryshulga/sap-ade-docs' },
+      { icon: 'github', link: 'https://github.com/grigoryshulga/takt-docs' },
     ],
 
     search: {

@@ -114,7 +114,7 @@ features:
     <h2 class="ade-section-title">Основа платформы: форк T3 Code</h2>
     <p class="ade-section-lead">
       <strong>Takt</strong> развивается как специализированный форк открытой платформы <strong>T3 Code</strong>. От неё наследуются работа с любыми ИИ-агентами по вашим подпискам, изолированные Git worktree, встроенный терминал, браузер и удалённый доступ, а поверх добавлен нативный контур для SAP ERP / EWM.
-      <a href="/sap-ade-docs/guide/t3code" class="takt-inline-link">Подробнее о возможностях T3 Code →</a>
+      <a href="/takt-docs/guide/t3code" class="takt-inline-link">Подробнее о возможностях T3 Code →</a>
     </p>
   </div>
 </section>
