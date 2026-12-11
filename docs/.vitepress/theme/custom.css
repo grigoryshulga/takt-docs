@@ -271,16 +271,7 @@ body {
 }
 
 .VPHome .VPHero .name {
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase;
-  line-height: 1.4 !important;
-  color: var(--takt-accent-text) !important;
-  -webkit-text-fill-color: var(--takt-accent-text) !important;
-  background: none !important;
-  margin-bottom: 14px;
+  display: none !important;
 }
 
 .VPHome .VPHero .text {
@@ -570,25 +561,6 @@ body {
     gap: 14px;
     margin-bottom: 28px;
   }
-}
-
-.ade-section-head-left {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-/* Borderless monospace architectural index (zero pill borders) */
-.ade-section-kicker {
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--takt-accent-text);
-  background: transparent;
-  border: 0;
-  padding: 0;
 }
 
 .ade-section-title {

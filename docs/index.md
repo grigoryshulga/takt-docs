@@ -4,7 +4,6 @@ title: Takt — Среда разработки для SAP ERP и EWM
 titleTemplate: false
 
 hero:
-  name: Takt · Среда разработки для SAP
   text: Агентная среда разработки для SAP ERP и EWM.
   tagline: Читает ABAP и словарь данных напрямую из системы разработки, аккуратно форматирует правки, наглядно показывает все отличия и публикует изменения в DEV единым пакетом под вашим контролем.
   actions:
@@ -48,10 +47,7 @@ features:
 
 <section class="ade-home-section">
   <div class="ade-section-head">
-    <div class="ade-section-head-left">
-      <span class="ade-section-kicker">Панель SAP · v0.12.1</span>
-      <h2 class="ade-section-title">Как устроена боковая панель SAP</h2>
-    </div>
+    <h2 class="ade-section-title">Как устроена боковая панель SAP</h2>
     <p class="ade-section-lead">
       Переключайте три рабочие вкладки (<strong>Ожидающие</strong>, <strong>Подтверждённые</strong>, <strong>Сводка</strong>), смотрите историю версий объекта, построчное сравнение кода и журнал ошибок <strong>ST22</strong>. Нажмите на любой номер <code>1–9</code> или пункт справа, чтобы подсветить нужную область и прочитать пояснение.
     </p>
@@ -62,10 +58,7 @@ features:
 
 <section class="ade-home-section ade-home-section--ruled">
   <div class="ade-section-head">
-    <div class="ade-section-head-left">
-      <span class="ade-section-kicker">Сравнение подходов</span>
-      <h2 class="ade-section-title">Было → Стало</h2>
-    </div>
+    <h2 class="ade-section-title">Было → Стало</h2>
     <p class="ade-section-lead">
       Чем работа в единой среде Takt отличается от привычной связки SE80 и внешнего чата с ИИ.
     </p>

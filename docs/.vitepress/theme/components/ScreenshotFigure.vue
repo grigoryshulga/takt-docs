@@ -55,7 +55,6 @@ onBeforeUnmount(() => {
       </span>
     </button>
     <figcaption class="ade-shot-caption">
-      <span v-if="props.badge" class="ade-shot-badge">{{ props.badge }}</span>
       <span>{{ props.caption }}</span>
     </figcaption>
 
@@ -145,27 +144,10 @@ onBeforeUnmount(() => {
 }
 
 .ade-shot-caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px;
-  padding: 14px 18px;
+  padding: 13px 18px;
   font-size: 13px;
   line-height: 1.55;
   color: var(--vp-c-text-2);
-}
-
-.ade-shot-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: 0;
-  border: 0;
-  font-family: var(--vp-font-family-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ade-dev-fg);
-  background: var(--ade-dev-bg);
 }
 
 .ade-lightbox {

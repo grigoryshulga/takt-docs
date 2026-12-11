@@ -1232,9 +1232,8 @@ function toggleSummaryChain(key: string) {
         <div class="ade-callout-spotlight">
           <div class="ade-spotlight-top">
             <span class="ade-spotlight-num">{{ activeCallout.num }}</span>
-            <span class="ade-spotlight-tag">{{ activeCallout.tag }}</span>
+            <h3 class="ade-spotlight-title">{{ activeCallout.title }}</h3>
           </div>
-          <h3 class="ade-spotlight-title">{{ activeCallout.title }}</h3>
           <p class="ade-spotlight-detail">{{ activeCallout.detail }}</p>
         </div>
 
@@ -2690,7 +2689,7 @@ function toggleSummaryChain(key: string) {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .ade-spotlight-num {
@@ -2705,18 +2704,12 @@ function toggleSummaryChain(key: string) {
   font-family: var(--vp-font-family-mono);
   font-size: 11px;
   font-weight: 700;
-}
-
-.ade-spotlight-tag {
-  font-family: var(--vp-font-family-mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--takt-accent-text);
+  flex-shrink: 0;
 }
 
 .ade-spotlight-title {
-  margin: 0 0 8px !important;
-  font-size: 16px !important;
+  margin: 0 !important;
+  font-size: 15.5px !important;
   font-weight: 700 !important;
   line-height: 1.3 !important;
   color: var(--vp-c-text-1);
