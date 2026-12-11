@@ -49,6 +49,7 @@ export default defineConfig({
         text: 'Руководство',
         items: [
           { text: 'Быстрый старт', link: '/guide/getting-started' },
+          { text: 'Задача от А до Я и промпты', link: '/guide/walkthrough' },
           { text: 'Безопасный цикл разработки', link: '/guide/workflow' },
           { text: 'Панель SAP и инспекторы', link: '/guide/sap-panel' },
           { text: 'MCP, форматтер и навыки', link: '/guide/mcp-and-skills' },
