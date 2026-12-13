@@ -1,6 +1,6 @@
 {
   "name": "takt-docs",
-  "version": "0.13.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Public documentation site for Takt (Agentic Workbench for SAP ERP / EWM)",

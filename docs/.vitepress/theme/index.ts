@@ -1,23 +1,45 @@
 import { h } from 'vue'
 import type { Theme } from 'vitepress'
+import { withBase } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import LifecycleFlow from './components/LifecycleFlow.vue'
-import SapSidebarMockup from './components/SapSidebarMockup.vue'
-import ScreenshotFigure from './components/ScreenshotFigure.vue'
-import TaktHeroSlab from './components/TaktHeroSlab.vue'
+import ChangelogFeed from './components/ChangelogFeed.vue'
+import DocsBreadcrumb from './components/DocsBreadcrumb.vue'
+import DocsCustomFooter from './components/DocsCustomFooter.vue'
+import DocsPromptGrid from './components/DocsPromptGrid.vue'
+import DocsScreenshotGallery from './components/DocsScreenshotGallery.vue'
+import EditorialFooter from './components/EditorialFooter.vue'
+import LandingPage from './components/LandingPage.vue'
+import TaktMiterMark from './components/TaktMiterMark.vue'
+import TaktRealScreenshot from './components/TaktRealScreenshot.vue'
+import TaktRealVideo from './components/TaktRealVideo.vue'
 import './custom.css'
 
 export default {
   extends: DefaultTheme,
   Layout() {
     return h(DefaultTheme.Layout, null, {
-      'home-hero-image': () => h(TaktHeroSlab),
+      'nav-bar-content-after': () =>
+        h(
+          'a',
+          {
+            class: 'takt-nav-version',
+            href: withBase('/changelog'),
+            title: 'История обновлений Takt',
+          },
+          'v1.0.0'
+        ),
+      'doc-before': () => h(DocsBreadcrumb),
+      'layout-bottom': () => h(DocsCustomFooter),
     })
   },
   enhanceApp({ app }) {
-    app.component('SapSidebarMockup', SapSidebarMockup)
-    app.component('ScreenshotFigure', ScreenshotFigure)
-    app.component('LifecycleFlow', LifecycleFlow)
-    app.component('TaktHeroSlab', TaktHeroSlab)
+    app.component('LandingPage', LandingPage)
+    app.component('EditorialFooter', EditorialFooter)
+    app.component('TaktMiterMark', TaktMiterMark)
+    app.component('TaktRealScreenshot', TaktRealScreenshot)
+    app.component('TaktRealVideo', TaktRealVideo)
+    app.component('DocsScreenshotGallery', DocsScreenshotGallery)
+    app.component('DocsPromptGrid', DocsPromptGrid)
+    app.component('ChangelogFeed', ChangelogFeed)
   },
 } satisfies Theme

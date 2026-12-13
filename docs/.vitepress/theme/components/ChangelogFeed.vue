@@ -1,0 +1,450 @@
+<script setup lang="ts">
+interface ReleaseSection {
+  heading: string
+  items: string[]
+}
+
+interface ReleaseItem {
+  version: string
+  subtitle: string
+  meta?: string
+  title: string
+  releaseUrl?: string
+  isCurrent?: boolean
+  sections?: ReleaseSection[]
+  bullets?: string[]
+}
+
+const releases: ReleaseItem[] = [
+  {
+    version: 'v1.0.0',
+    subtitle: 'Текущий релиз',
+    meta: 'Takt 1.0  ·  T3 Code v0.1.16  ·  MCP Apps  ·  FINOS CALM',
+    title: 'Takt 1.0: бренд Takt Classic, MCP Apps, контроль архитектуры и T3 Code v0.1.16',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.0.0-t3.0.1.16',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Added',
+        items: [
+          'Интерактивные theme-agnostic виджеты MCP Apps прямо в ленте чата: предпросмотр и публикация пакета изменений, статус транспорта и просмотр таблиц в светлой и тёмной темах при строгом сохранении барьера подтверждения человеком перед записью в DEV/100.',
+          'Контроль архитектуры через sap-architecture.json в формате FINOS CALM: схема, эталонный пример и проверки в библиотеке навыков takt-skills для соблюдения архитектурных границ проекта.',
+          'Автоматическая группировка тредов (Thread Groups) по задачам и транспортным запросам CTS, а также SAP-телеметрия в панели субагентов (индикаторы системы, блокировок и ожидающих подтверждений).',
+          'Сборки v1.0.0 для Windows x64 (.exe), Linux x64 (.AppImage и .deb) и macOS Apple Silicon (.dmg и .zip) с файлами контрольных сумм SHA256SUMS и автообновлением через latest*.yml.',
+        ],
+      },
+      {
+        heading: 'Improved',
+        items: [
+          'Завершён полный UI-полиш панели SAP и темы Takt Classic (Sichtbeton Light + Basalt Dark, wordmark Host Grotesk Medium 500, 11 языков локализации).',
+          'Карточка подтверждения пакета изменений стала чище: убраны толстые левые бордеры, шаги пакета по умолчанию свёрнуты для быстрого обзора, упрощён Diff-тулбар и заголовки фрагментов.',
+          'Инспектор таблиц SE16 переведён в компактный однострочный режим, улучшена читаемость inline-комментариев в Diff и предупреждений радара пересечений.',
+          'Пересобраны все 5 платформенных бинарных сборок Go sidecar sap-ade-core из актуального релиза takt-core v1.0.0.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        items: [
+          'Устранены визуальные регрессии приёмки в карточке пакетной публикации, Diff-тулбаре, inline-комментариях, инспекторе SE16 и радаре пересечений между параллельными worktree.',
+          'Унифицирована работа светлой и тёмной темы для встроенных виджетов MCP Apps без утечек цветов и контраста.',
+        ],
+      },
+      {
+        heading: 'Upstream Sync',
+        items: [
+          'База платформы синхронизирована с релизом T3 Code v0.1.16 при сохранении минимальной поверхности интеграционных швов контура SAP.',
+          'Сопутствующие компоненты экосистемы выпущены синхронным тегом v1.0.0: takt, takt-core, takt-skills и takt-docs.',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v0.13.0',
+    subtitle: 'Ребрендинг',
+    meta: 'Бренд  ·  Оформление  ·  11 языков',
+    title: 'Ребрендинг в Takt и встроенная тема Takt Classic',
+    bullets: [
+      'Фирменный знак #6 Takt Miter и логотип Host Grotesk Medium во всех клиентах, иконках приложений и установщиках при полной совместимости профилей.',
+      'Встроенная тема Takt Classic (Sichtbeton Light + Basalt Dark) с единой подсветкой ABAP и отличий в панели SAP и адаптивным терминалом.',
+      'Единая линейка репозиториев экосистемы: takt, takt-core, takt-skills, takt-orca-plugin и takt-docs.',
+    ],
+  },
+  {
+    version: 'v0.12.1',
+    subtitle: 'Интерфейс и ST22',
+    meta: 'Сравнение кода  ·  Дампы ST22  ·  Тихий интерфейс',
+    title: 'Удобное сравнение кода, полный контекст и выборка ST22',
+    bullets: [
+      'Уведомление об отложенной проверке зависимых объектов перенесено в нижнюю панель над кнопкой активации, чтобы не перекрывать код.',
+      'Компактный построчный режим сравнения со скрытым деревом файлов по умолчанию и быстрым переключением в полный контекст.',
+      'В «Дампах ST22» появилась выборка по всем пользователям с переключателем «Все / Мои» (DEVUSER) и тихие уведомления только об ошибках.',
+    ],
+  },
+  {
+    version: 'v0.12.0',
+    subtitle: 'Пакеты и код',
+    meta: 'Пакетная публикация  ·  Форматтер  ·  Помощники',
+    title: 'Единый пакет с автосозданием запроса и точечное форматирование',
+    bullets: [
+      'Точечное выравнивание кода: форматирует многострочные вызовы и запросы к БД, не переписывая весь старый класс целиком.',
+      'Кнопка продолжения пакета с прерванного шага после сверки с SAP — без повторного создания транспортного запроса E01K900142.',
+      'Автоматический доступ к инструментам SAP у дочерних агентов и мгновенное уведомление в чат сразу после активации.',
+    ],
+  },
+  {
+    version: 'v0.11.0',
+    subtitle: 'Панель SAP',
+    meta: 'Панель SAP  ·  Снимки версий  ·  Транспорты',
+    title: 'Три вкладки панели SAP, шкала версий и чистый список запросов',
+    bullets: [
+      'Правая панель SAP упрощена до трёх понятных вкладок («Ожидающие», «Подтверждённые», «Сводка») с быстрым поиском и дампами.',
+      'Локальные снимки публикаций хранятся аккуратно без засорения Git, с быстрым просмотром отличий каждого шага.',
+      'Служебные транспортные копии автоматически скрыты из списка выбора по умолчанию.',
+    ],
+  },
+  {
+    version: 'v0.10.1',
+    subtitle: 'Структура класса',
+    meta: 'Структура класса  ·  Стабильность  ·  Сборка',
+    title: 'Новая компоновка «Структуры класса» и исправление истории',
+    bullets: [
+      'Двухколоночная компоновка «Структуры класса» (34% / 66%): дерево компонентов слева и исходник метода до самого низа экрана справа без лишних внутренних скроллов.',
+      'Устранено падение при отображении записей истории публикаций с нестандартными статусами и шагами.',
+    ],
+  },
+  {
+    version: 'v0.10.0',
+    subtitle: 'База',
+    meta: 'Подтверждение пакетов  ·  Таблицы SE16  ·  Сверка',
+    title: 'Пакетная публикация под контролем и встроенные инспекторы SE16',
+    bullets: [
+      'Пошаговое подтверждение публикаций с построчными комментариями агенту на доработку и окном сверки с системой разработки.',
+      'Встроенные инспекторы структур словаря данных, табличных данных SE16 и поиска мест использования прямо внутри Takt.',
+    ],
+  },
+  {
+    version: 'v0.9.0',
+    subtitle: 'Фундамент',
+    meta: 'Ядро SAP  ·  Привязка систем  ·  Контроль записи',
+    title: 'Базовый контур Takt и безопасное подключение к SAP',
+    bullets: [
+      'Локальный мост между клиентом, MCP-сервером sap-ade и SAP ERP / EWM с обязательным подтверждением разработчика.',
+      'Первые инспекторы чтения исходников и словаря данных, привязка профилей DEV / TEST / PRD к локальным Git worktree.',
+    ],
+  },
+]
+</script>
+
+<template>
+  <div class="takt-cl">
+    <div class="takt-cl__container">
+      <header class="takt-cl__header">
+        <div class="takt-cl__title-block">
+          <h1 class="takt-cl__title">История обновлений Takt</h1>
+          <p class="takt-cl__lead">Хронология релизов и ключевых изменений среды разработки.</p>
+        </div>
+        <div class="takt-cl__header-line" aria-hidden="true" />
+      </header>
+
+      <div class="takt-cl__feed">
+        <article
+          v-for="(rel, idx) in releases"
+          :key="rel.version"
+          :class="['takt-cl__entry', { 'is-first': idx === 0, 'is-current': rel.isCurrent }]"
+        >
+          <div class="takt-cl__version-col">
+            <div class="takt-cl__version-line">
+              <span v-if="rel.isCurrent" class="takt-cl__current-dot" aria-hidden="true" />
+              <span :class="['takt-cl__version', { 'is-accent': rel.isCurrent }]">
+                {{ rel.version }}
+              </span>
+            </div>
+            <span class="takt-cl__subtitle">{{ rel.subtitle }}</span>
+            <a
+              v-if="rel.releaseUrl"
+              :href="rel.releaseUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="takt-cl__release-link"
+            >
+              Скачать на GitHub ↗
+            </a>
+          </div>
+
+          <div class="takt-cl__notes">
+            <p v-if="rel.meta" class="takt-cl__meta">{{ rel.meta }}</p>
+            <h2 class="takt-cl__entry-title">{{ rel.title }}</h2>
+
+            <div v-if="rel.sections" class="takt-cl__sections">
+              <section
+                v-for="sec in rel.sections"
+                :key="sec.heading"
+                class="takt-cl__section"
+              >
+                <h3 class="takt-cl__section-head">{{ sec.heading }}</h3>
+                <ul class="takt-cl__bullets">
+                  <li v-for="item in sec.items" :key="item" class="takt-cl__bullet">
+                    <span
+                      :class="['takt-cl__dot', { 'is-accent': rel.isCurrent }]"
+                      aria-hidden="true"
+                    />
+                    <span>{{ item }}</span>
+                  </li>
+                </ul>
+              </section>
+            </div>
+
+            <ul v-else-if="rel.bullets" class="takt-cl__bullets">
+              <li v-for="bullet in rel.bullets" :key="bullet" class="takt-cl__bullet">
+                <span :class="['takt-cl__dot', { 'is-accent': rel.isCurrent }]" aria-hidden="true" />
+                <span>{{ bullet }}</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.takt-cl {
+  width: 100%;
+  background-color: var(--takt-bg-canvas);
+  background-image: var(--takt-paper-grain);
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  background-attachment: fixed;
+  min-height: calc(100vh - 140px);
+}
+
+.takt-cl__container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 68px 24px 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.takt-cl__header {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.takt-cl__title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.takt-cl__title {
+  margin: 0;
+  font-family: var(--takt-font-sans);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 42px;
+  letter-spacing: -1px;
+  color: var(--takt-text-primary);
+}
+
+.takt-cl__lead {
+  margin: 0;
+  max-width: 760px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: -0.1px;
+  color: var(--takt-text-secondary);
+}
+
+.takt-cl__header-line {
+  width: 100%;
+  height: 1px;
+  background-color: var(--takt-border-subtle);
+}
+
+.takt-cl__feed {
+  display: flex;
+  flex-direction: column;
+}
+
+.takt-cl__entry {
+  display: flex;
+  gap: 56px;
+  padding: 40px 0;
+  border-top: 1px solid var(--takt-border-subtle);
+}
+
+.takt-cl__entry.is-first {
+  border-top: none;
+  padding-top: 4px;
+}
+
+.takt-cl__version-col {
+  flex: 0 0 184px;
+  width: 184px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.takt-cl__version-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.takt-cl__current-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--takt-accent);
+  flex-shrink: 0;
+}
+
+.takt-cl__version {
+  font-family: var(--takt-font-mono);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--takt-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.takt-cl__version.is-accent {
+  font-weight: 700;
+  color: var(--takt-accent-text);
+}
+
+.takt-cl__subtitle {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--takt-text-muted);
+}
+
+.takt-cl__release-link {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17px;
+  color: var(--takt-accent-text);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.takt-cl__release-link:hover {
+  color: var(--takt-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.takt-cl__notes {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.takt-cl__meta {
+  margin: 0;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--takt-text-muted);
+}
+
+.takt-cl__entry-title {
+  margin: 0;
+  font-family: var(--takt-font-sans);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.3px;
+  color: var(--takt-text-primary);
+}
+
+.takt-cl__sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 4px;
+}
+
+.takt-cl__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.takt-cl__section-head {
+  margin: 0;
+  font-family: var(--takt-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--takt-text-muted);
+}
+
+.takt-cl__bullets {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.takt-cl__bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 25px;
+  color: var(--takt-text-secondary);
+}
+
+.takt-cl__dot {
+  flex-shrink: 0;
+  width: 4px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background-color: var(--takt-text-muted);
+}
+
+.takt-cl__dot.is-accent {
+  background-color: var(--takt-accent);
+}
+
+@media (max-width: 768px) {
+  .takt-cl__container {
+    padding: 40px 20px 64px;
+    gap: 32px;
+  }
+
+  .takt-cl__title {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .takt-cl__lead {
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  .takt-cl__entry {
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px 0;
+  }
+
+  .takt-cl__version-col {
+    flex: none;
+    width: auto;
+  }
+}
+</style>

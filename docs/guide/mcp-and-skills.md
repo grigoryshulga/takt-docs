@@ -18,7 +18,7 @@
 | **Чтение исходников и DDIC** | `sap_read_source`, `sap_checkout`, `sap_table_definition`, `sap_table_data`, `sap_read_message_class` | Чтение кода классов/интерфейсов/ФМ, выгрузка локальных копий в worktree, чтение определений таблиц/структур DDIC, ограниченные выборки SE16 и классы сообщений. |
 | **Проверки и тесты** | `sap_check`, `sap_run_unit_tests`, `sap_format` | Синтаксический контроль (ATC/syntax check), запуск ABAP Unit и точечное форматирование ABAP. |
 | **Публикация (Human-in-the-loop)** | `sap_propose_local_changes`, `sap_propose_publish_batch`, `sap_operations_catalog`, `sap_operation_read`, `sap_operation_propose`, `sap_operation_status`, `sap_request_approval`, `sap_review_status` | Подготовка локальных изменений, сборка единых батчей с `dependsOn` и `$NEW_TRANSPORT`, отслеживание статуса согласования и сверка. |
-| **Транспорты CTS** | `sap_bind_transport`, `sap_request_transport`, `sap_transport_status` | Привязка и запрос транспортного запроса (`DEVK900141`), проверка статуса задач и пролива STMS (`DEV → TEST → PRD`). |
+| **Транспорты CTS** | `sap_bind_transport`, `sap_request_transport`, `sap_transport_status` | Привязка и запрос транспортного запроса (`E01K900142`), проверка статуса задач и пролива STMS (`DEV → TEST → PRD`). |
 
 ## Проброс MCP `sap-ade` в сабагентов (`invoke_subagent`)
 

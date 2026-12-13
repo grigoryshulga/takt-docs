@@ -5,7 +5,7 @@ export default defineConfig({
   base: '/takt-docs/',
   title: 'Takt',
   description:
-    'Takt — Agentic Workbench for SAP (ERP / EWM): безопасная разработка с ИИ-агентами, Diff, пакетные публикации и Human-in-the-loop',
+    'Takt — Агентная среда разработки для SAP (ERP / EWM): безопасная работа с ИИ-агентами, построчный Diff, пакетные публикации и полный контроль разработчика.',
   appearance: true,
   cleanUrls: true,
   lastUpdated: false,
@@ -18,18 +18,18 @@ export default defineConfig({
       'link',
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap',
       },
     ],
-    ['meta', { name: 'theme-color', content: '#ECEBE7' }],
+    ['meta', { name: 'theme-color', content: '#F4F2ED' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Takt — Agentic Workbench for SAP (ERP / EWM)' }],
+    ['meta', { property: 'og:title', content: 'Takt — Агентная среда разработки для SAP' }],
     [
       'meta',
       {
         property: 'og:description',
         content:
-          'Агентная среда разработки для SAP ERP и EWM: Human-in-the-loop, предпросмотр Diff, пакетные публикации и встроенные инспекторы SAP.',
+          'Полноценная среда на базе открытого T3 Code: ваши ИИ-агенты, параллельные ветки и встроенные инструменты — дополненные безопасной работой с SAP под вашим контролем.',
       },
     ],
   ],
@@ -44,17 +44,10 @@ export default defineConfig({
 
     nav: [
       { text: 'Быстрый старт', link: '/guide/getting-started' },
-      { text: 'Цикл разработки', link: '/guide/workflow' },
+      { text: 'Рабочий цикл', link: '/guide/workflow' },
       { text: 'Панель SAP', link: '/guide/sap-panel' },
-      { text: 'MCP и навыки', link: '/guide/mcp-and-skills' },
-      { text: 'Архитектура', link: '/guide/architecture' },
-      {
-        text: 'v0.13.0',
-        items: [
-          { text: 'История релизов', link: '/changelog' },
-          { text: 'Частые вопросы (FAQ)', link: '/faq' },
-        ],
-      },
+      { text: 'T3 Code', link: '/t3code/', activeMatch: '/t3code/' },
+      { text: 'Обновления', link: '/changelog' },
     ],
 
     sidebar: [
@@ -62,25 +55,30 @@ export default defineConfig({
         text: 'Руководство',
         items: [
           { text: 'Быстрый старт', link: '/guide/getting-started' },
-          { text: 'Задача от А до Я и промпты', link: '/guide/walkthrough' },
+          { text: 'Задача от А до Я', link: '/guide/walkthrough' },
           { text: 'Безопасный цикл разработки', link: '/guide/workflow' },
           { text: 'Панель SAP и инспекторы', link: '/guide/sap-panel' },
-          { text: 'MCP, форматтер и навыки', link: '/guide/mcp-and-skills' },
+          { text: 'Форматтер и правила кода', link: '/guide/mcp-and-skills' },
           { text: 'Архитектура и безопасность', link: '/guide/architecture' },
-          { text: 'Возможности T3 Code', link: '/guide/t3code' },
+        ],
+      },
+      {
+        text: 'Платформа T3 Code',
+        items: [
+          { text: 'Обзор T3 Code', link: '/t3code/' },
+          { text: 'ИИ-агенты и субагенты', link: '/t3code/agents' },
+          { text: 'Worktree, Git, Diff и PR', link: '/t3code/git-and-worktrees' },
+          { text: 'Инструменты, браузер и голос', link: '/t3code/workspace-tools' },
+          { text: 'Автоматизация и удалённый доступ', link: '/t3code/remote-and-automation' },
         ],
       },
       {
         text: 'Справочник',
         items: [
-          { text: 'История релизов (v0.9–v0.13.0)', link: '/changelog' },
-          { text: 'Частые вопросы (FAQ)', link: '/faq' },
+          { text: 'История обновлений', link: '/changelog' },
+          { text: 'Частые вопросы', link: '/faq' },
         ],
       },
-    ],
-
-    socialLinks: [
-      { icon: 'github', link: 'https://github.com/grigoryshulga/takt-docs' },
     ],
 
     search: {
@@ -88,7 +86,7 @@ export default defineConfig({
       options: {
         translations: {
           button: {
-            buttonText: 'Поиск',
+            buttonText: 'Поиск по справке',
             buttonAriaLabel: 'Поиск по документации',
           },
           modal: {
@@ -131,10 +129,6 @@ export default defineConfig({
       quote: 'Запрошенный раздел не найден. Воспользуйтесь локальным поиском или вернитесь на главную.',
       linkLabel: 'На главную',
       linkText: 'Вернуться на главную',
-    },
-
-    footer: {
-      message: 'Takt · Среда разработки для SAP · v0.13.0',
     },
   },
 })
