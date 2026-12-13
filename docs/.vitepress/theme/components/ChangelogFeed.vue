@@ -17,12 +17,45 @@ interface ReleaseItem {
 
 const releases: ReleaseItem[] = [
   {
-    version: 'v1.0.0',
+    version: 'v1.1.0',
     subtitle: 'Текущий релиз',
+    meta: 'Takt 1.1  ·  DEV / TEST / PRD  ·  ATC Checks  ·  CTS Inspector',
+    title: 'Takt 1.1: ландшафтные профили DEV/TEST/PRD, ATC Checks, CTS Inspector и Zero Human Proxying',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.1.0-t3.0.1.16',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Added',
+        items: [
+          'Ландшафтные профили DEV / TEST / PRD: единый профиль описывает весь SAP-ландшафт с отдельными подключениями и правами для DEV, TEST и PRD, быстрым кросс-окруженческим переключателем в панели и маршрутизацией вызовов по targetEnv.',
+          'Сквозные ATC-проверки: запуск и просмотр результатов ATC прямо в интерфейсе и через интерактивный MCP Apps-виджет, pre-publish гейт перед публикацией и новый скилл abap-atc-fix для исправления замечаний.',
+          'Расширенный поиск и инспектор CTS-запросов: поиск своих и чужих транспортных запросов с фильтрами, просмотр состава объектов и зависимостей в единой панели.',
+          'Zero Human Proxying: действия из SAP-интерфейса и выбранный контекст передаются агенту напрямую без ручного копирования в чат.',
+          'Политика auto-settle и мгновенное обновление SAP-панели при открытии первого треда.',
+        ],
+      },
+      {
+        heading: 'Improved',
+        items: [
+          'Унификация UI-кита и токенов: компоненты, типографика, отступы и панели SAP ADE приведены к единой дизайн-системе в светлой и тёмной темах.',
+          'Релизный пайплайн Go sidecar и Desktop: автоматическая сборка 5 платформенных бинарей sidecar v1.1.0 со свежим skillsbundle и прямая загрузка дистрибутивов в Draft Release.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        items: [
+          'Устранены ложные ошибки UNVERIFIED_RESULT при большом объёме блокировок (occupancy > 16 КБ) за счёт сохранения writeState и ограничения объёма отчёта.',
+          'Обеспечена строгая взаимоисключаемость payload в sap.atc.check (objects[] vs transportRequest), дедупликация E071, поиск чужих CTS по query/владельцу и адаптивная вёрстка узкой панели «Обзора класса».',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v1.0.0',
+    subtitle: 'Takt 1.0',
     meta: 'Takt 1.0  ·  T3 Code v0.1.16  ·  MCP Apps  ·  FINOS CALM',
     title: 'Takt 1.0: бренд Takt Classic, MCP Apps, контроль архитектуры и T3 Code v0.1.16',
     releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.0.0-t3.0.1.16',
-    isCurrent: true,
     sections: [
       {
         heading: 'Added',

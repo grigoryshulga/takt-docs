@@ -2,15 +2,15 @@
 
 **Takt** — специализированный форк **T3Code** для разработки в **SAP ERP** и **SAP EWM**. Он объединяет десктопный клиент на базе T3Code, локальный Go sidecar **`sap-ade-core`** и набор MCP-инструментов: работа с кодом ведётся в Git worktree, а любая запись в SAP проходит проверку синтаксиса, Diff и подтверждение разработчика.
 
-## Установка клиента (`v1.0.0`)
+## Установка клиента (`v1.1.0`)
 
-Скачайте актуальный релиз **[Takt `v1.0.0` на GitHub Releases](https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.0.0-t3.0.1.16)** (база T3 Code `0.1.16`, со встроенным Go sidecar `sap-ade-core` для всех платформ):
+Скачайте актуальный релиз **[Takt `v1.1.0` на GitHub Releases](https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.1.0-t3.0.1.16)** (база T3 Code `0.1.16`, со встроенным Go sidecar `sap-ade-core` для всех платформ):
 
 | Платформа | Установочный пакет | Особенности установки и автообновления |
 | --- | --- | --- |
-| **Windows x64** | [`T3-Code-1.0.0-x64.exe`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.0.0-t3.0.1.16/T3-Code-1.0.0-x64.exe) | NSIS-установщик ставит клиент и встроенный sidecar `sap-ade-core.exe` в пользовательский профиль без прав администратора. Поддерживает автообновление по `latest.yml`. |
-| **Linux x64** | [`T3-Code-x86_64.AppImage`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.0.0-t3.0.1.16/T3-Code-x86_64.AppImage) · [`T3-Code-1.0.0-amd64.deb`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.0.0-t3.0.1.16/T3-Code-1.0.0-amd64.deb) | Для `.AppImage` выдайте право на запуск (`chmod +x`); автообновление работает через `latest-linux.yml`. Пакет `.deb` регистрирует ярлык в меню приложений. |
-| **macOS (Apple Silicon)** | [`T3-Code-1.0.0-arm64.dmg`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.0.0-t3.0.1.16/T3-Code-1.0.0-arm64.dmg) · [`T3-Code-1.0.0-arm64.zip`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.0.0-t3.0.1.16/T3-Code-1.0.0-arm64.zip) | Перетащите приложение в `/Applications`. Поддерживает автообновление через `latest-mac.yml`. Sidecar запускается автоматически. |
+| **Windows x64** | [`T3-Code-1.1.0-x64.exe`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.1.0-t3.0.1.16/T3-Code-1.1.0-x64.exe) | NSIS-установщик ставит клиент и встроенный sidecar `sap-ade-core.exe` в пользовательский профиль без прав администратора. Поддерживает автообновление по `latest.yml`. |
+| **Linux x64** | [`T3-Code-x86_64.AppImage`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.1.0-t3.0.1.16/T3-Code-x86_64.AppImage) · [`T3-Code-1.1.0-amd64.deb`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.1.0-t3.0.1.16/T3-Code-1.1.0-amd64.deb) | Для `.AppImage` выдайте право на запуск (`chmod +x`); автообновление работает через `latest-linux.yml`. Пакет `.deb` регистрирует ярлык в меню приложений. |
+| **macOS (Apple Silicon)** | [`T3-Code-1.1.0-arm64.dmg`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.1.0-t3.0.1.16/T3-Code-1.1.0-arm64.dmg) · [`T3-Code-1.1.0-arm64.zip`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.1.0-t3.0.1.16/T3-Code-1.1.0-arm64.zip) | Перетащите приложение в `/Applications`. Поддерживает автообновление через `latest-mac.yml`. Sidecar запускается автоматически. |
 
 Для проверки целостности загруженных пакетов в релизе опубликованы контрольные суммы (`SHA256SUMS-win-x64.txt`, `SHA256SUMS-linux-x64.txt`, `SHA256SUMS-mac-arm64.txt`).
 
