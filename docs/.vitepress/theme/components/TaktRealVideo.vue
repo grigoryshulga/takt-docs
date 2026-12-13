@@ -38,10 +38,6 @@ onMounted(() => {
         decoding="async"
         class="takt-rvid__media"
       />
-      <span class="takt-rvid__badge" aria-hidden="true">
-        <span class="takt-rvid__dot" />
-        <span>GIF</span>
-      </span>
     </div>
     <figcaption v-if="props.caption" class="takt-rvid__caption">
       {{ props.caption }}
@@ -71,32 +67,6 @@ onMounted(() => {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.takt-rvid__badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background-color: rgba(15, 15, 14, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  font-family: var(--takt-font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 14px;
-  letter-spacing: 0.2px;
-  color: #edf0ee;
-}
-
-.takt-rvid__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background-color: #d2a348;
 }
 
 .takt-rvid__caption {
