@@ -5,7 +5,7 @@ export default defineConfig({
   base: '/takt-docs/',
   title: 'Takt',
   description:
-    'Takt — Агентная среда разработки для SAP (ERP / EWM): безопасная работа с ИИ-агентами, построчный Diff, пакетные публикации и полный контроль разработчика.',
+    'Агентная среда разработки для SAP: ИИ-агенты, параллельные ветки, построчный Diff, пакетные публикации и полный контроль разработчика.',
   appearance: true,
   cleanUrls: true,
   lastUpdated: false,
@@ -23,13 +23,24 @@ export default defineConfig({
     ],
     ['meta', { name: 'theme-color', content: '#F4F2ED' }],
     ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: 'Takt' }],
     ['meta', { property: 'og:title', content: 'Takt — Агентная среда разработки для SAP' }],
     [
       'meta',
       {
         property: 'og:description',
         content:
-          'Полноценная среда на базе открытого T3 Code: ваши ИИ-агенты, параллельные ветки и встроенные инструменты — дополненные безопасной работой с SAP под вашим контролем.',
+          'Агентная среда разработки для SAP на базе открытого T3 Code: ИИ-агенты, параллельные ветки, построчный Diff и публикация под вашим контролем.',
+      },
+    ],
+    ['meta', { name: 'twitter:card', content: 'summary' }],
+    ['meta', { name: 'twitter:title', content: 'Takt — Агентная среда разработки для SAP' }],
+    [
+      'meta',
+      {
+        name: 'twitter:description',
+        content:
+          'Агентная среда разработки для SAP на базе открытого T3 Code: ИИ-агенты, параллельные ветки, построчный Diff и публикация под вашим контролем.',
       },
     ],
   ],

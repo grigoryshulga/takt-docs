@@ -6,7 +6,7 @@
 
 # Takt — Agentic Workbench for SAP (Docs)
 
-Публичный сайт документации **Takt** (*Agentic Workbench for SAP ERP / EWM* — специализированный неофициальный форк [T3 Code](https://github.com/pingdotgg/t3code)), собранный на **VitePress** с фирменным знаком `#6 Takt Miter` и темой `Takt Classic` (`Sichtbeton Light` / `Basalt Dark`).
+Публичный сайт документации **Takt** (*Agentic Workbench for SAP* — специализированный неофициальный форк [T3 Code](https://github.com/pingdotgg/t3code)), собранный на **VitePress** с фирменным знаком `#6 Takt Miter` и темой `Takt Classic` (`Sichtbeton Light` / `Basalt Dark`).
 
 - **Сайт документации (GitHub Pages):** [`https://grigoryshulga.github.io/takt-docs/`](https://grigoryshulga.github.io/takt-docs/)
 - **Репозитории экосистемы Takt:**
