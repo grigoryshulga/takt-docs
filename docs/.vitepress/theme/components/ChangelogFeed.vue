@@ -17,12 +17,39 @@ interface ReleaseItem {
 
 const releases: ReleaseItem[] = [
   {
-    version: 'v1.1.0',
+    version: 'v1.2.0',
     subtitle: 'Текущий релиз',
+    meta: 'Takt 1.2  ·  Go to Definition  ·  Cross-Env Diff  ·  ABAP Unit & ST22',
+    title: 'Takt 1.2: гибридная ABAP-навигация, Cross-Env Diff, ABAP Unit UI, ST22 и редактор описаний класса',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.0-t3.0.1.16',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Added',
+        items: [
+          'Гибридный Go to Definition и история навигации: переход к определению ABAP-символов через @abaplint/core Worker и удалённую ADT-навигацию с историей Назад / Вперёд.',
+          'Outline, Breadcrumbs, SM12 lock badge и локальные DDIC-карточки: дерево структуры ABAP-объекта, навигационная цепочка, индикатор блокировок SM12 и карточки локальных DDIC-типов.',
+          'Cross-Env Diff (DEV / TEST / PRD) и Hover-расшифровка: сравнение исходников между окружениями ландшафта и всплывающие подсказки с сигнатурами, текстами сообщений T100 и TEXT-xxx.',
+          'ABAP Unit UI и кликабельный стек ST22: запуск и просмотр результатов модульных тестов ABAP Unit в панели, а также переход по строкам стека дампов ST22.',
+          'Управление пакетами (DEVC) и публикация: инспектор пакета, диалог смены пакета объекта и предпросмотр публикации с приоритетом DEVC.',
+          'Встроенный редактор описаний класса (DESCRIPTIONS_SUB) в «Обзоре класса» и неблокирующий оверлейный прогресс проверки карточки.',
+        ],
+      },
+      {
+        heading: 'Improved',
+        items: [
+          'Ускорение CI и релизных пайплайнов: оптимизированы кэширование, параллельные сборки и быстрый выпуск дистрибутивов.',
+          'Отложенная синхронизация abaplint Worker: файлы синхронизируются в воркер только при первом действии навигации, ускоряя открытие редактора.',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v1.1.0',
+    subtitle: 'Takt 1.1',
     meta: 'Takt 1.1  ·  DEV / TEST / PRD  ·  ATC Checks  ·  CTS Inspector',
     title: 'Takt 1.1: ландшафтные профили DEV/TEST/PRD, ATC Checks, CTS Inspector и Zero Human Proxying',
     releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.1.0-t3.0.1.16',
-    isCurrent: true,
     sections: [
       {
         heading: 'Added',

@@ -26,7 +26,7 @@ export default {
             href: withBase('/changelog'),
             title: 'История обновлений Takt',
           },
-          'v1.1.0'
+          'v1.2.0'
         ),
       'doc-before': () => h(DocsBreadcrumb),
       'layout-bottom': () => h(DocsCustomFooter),

@@ -23,12 +23,12 @@ import TaktMiterMark from './TaktMiterMark.vue'
             Быстрый старт →
           </a>
           <a
-            href="https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.1.0-t3.0.1.16"
+            href="https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.0-t3.0.1.16"
             target="_blank"
             rel="noopener noreferrer"
             class="takt-efoot__secondary-link"
           >
-            Скачать v1.1.0 ↗
+            Скачать v1.2.0 ↗
           </a>
         </div>
         <p class="takt-efoot__cta-meta">macOS · Linux · Windows &nbsp;·&nbsp; Открытый код (MIT)</p>
@@ -52,7 +52,7 @@ import TaktMiterMark from './TaktMiterMark.vue'
         </p>
         <div class="takt-efoot__status">
           <span class="takt-efoot__status-dot" aria-hidden="true" />
-          <span>v1.1.0 · Актуальный релиз · DEV / TEST / PRD</span>
+          <span>v1.2.0 · Актуальный релиз · DEV / TEST / PRD</span>
         </div>
       </div>
 
@@ -86,11 +86,11 @@ import TaktMiterMark from './TaktMiterMark.vue'
           <ul class="takt-efoot__col-links">
             <li>
               <a
-                href="https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.1.0-t3.0.1.16"
+                href="https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.0-t3.0.1.16"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Скачать v1.1.0 ↗
+                Скачать v1.2.0 ↗
               </a>
             </li>
             <li>
@@ -147,7 +147,7 @@ import TaktMiterMark from './TaktMiterMark.vue'
           <p class="takt-efoot__sig-sub">© 2026 Takt &nbsp;·&nbsp; Форк открытого T3 Code (MIT)</p>
         </div>
 
-        <span class="takt-efoot__mobile-sig">v1.1.0 · MIT</span>
+        <span class="takt-efoot__mobile-sig">v1.2.0 · MIT</span>
       </div>
     </div>
   </footer>
