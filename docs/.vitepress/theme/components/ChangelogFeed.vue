@@ -17,12 +17,45 @@ interface ReleaseItem {
 
 const releases: ReleaseItem[] = [
   {
-    version: 'v1.2.1',
+    version: 'v1.2.2',
     subtitle: 'Текущий релиз',
+    meta: 'Takt 1.2.2  ·  Data Compose & XLSX  ·  Flexible ATC Gate  ·  CTS Rename',
+    title: 'Takt 1.2.2: композиция выборок и XLSX, гибкий ATC-гейт, переименование CTS и фиксы v1.2.1',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.2-t3.0.1.16',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Added',
+        items: [
+          'Движок сложных выборок и композиции данных: материализация выборок sap_dataset_query(materialize: true), композиция sap_dataset_compose, подавление лишнего рендера виджетов (suppressWidget), pure-Go экспорт .xlsx, lineage в ui://sap-ade/data-explorer и отдельный MCP-скилл sap-data-explorer.',
+          'Гибкий ATC-гейт: настройка порога (Выкл / P1 / P2 / P3) и реакции (Предупреждение / Блок) в настройках и синхронизации профилей.',
+          'Переименование описаний транспортных запросов: операция sap_update_transport_description и предпросмотр изменения описания в карточке подтверждения.',
+          'Нативная синхронизация настроек SAP и sap_report_bug: панель области видимости, индикатор смешанных настроек, чистый экспорт и инструмент отправки баг-репортов.',
+          'Поддержка localSource для частей пула классов и идентификация клиента takt.',
+        ],
+      },
+      {
+        heading: 'Improved',
+        items: [
+          'Двухскоростной GitLab CI: быстрые проверки sap-ade:gates и sap-ade:test на MR, полный браузерный E2E автоматически после слияния в sap-ade/main.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        items: [
+          'Надёжность батчей и preflight: снятие deadlock для батчей удалённых worktree, атомарное завершение batch.state, устранение ложных Cycle warnings и deferredSyntax при dependsOn, автоочистка устаревших карточек публикации и read-only SAP Diff на терминальных батчах.',
+          'ABAP-форматтер, sap:// ссылки и диагностика: выравнивание TYPE / OPTIONAL / DEFAULT в METHODS, нормализация include-суффиксов и ?env= в sap://, защита от ложно-зелёных прогонов sap_run_unit_tests, схема sap_get_object_versions.',
+          'Исправления приёмки v1.2.1: открытие DDIC-структур в режиме STRU из поиска, удаление дубля sha256: и служебных ключей в снимках Settings Sync, открытие SAP-запросов из шапки Issue.',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v1.2.1',
+    subtitle: 'Takt 1.2.1',
     meta: 'Takt 1.2.1  ·  SAP Data Engine  ·  Settings Sync  ·  CTS Chip Viewer',
     title: 'Takt 1.2.1: SAP Data Engine, Data Explorer / Benchmark, синхронизация настроек и фиксы v1.2.0',
     releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.1-t3.0.1.16',
-    isCurrent: true,
     sections: [
       {
         heading: 'Added',

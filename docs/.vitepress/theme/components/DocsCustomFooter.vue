@@ -19,10 +19,10 @@ const isChangelog = computed(() => route.path.includes('/changelog'))
       <div class="takt-docs-footer-left">
         <TaktMiterMark :size="18" variant="auto" />
         <span v-if="isChangelog">
-          Takt Docs &nbsp;·&nbsp; История обновлений &nbsp;·&nbsp; Форк открытого T3 Code (MIT) &nbsp;·&nbsp; v1.2.1
+          Takt Docs &nbsp;·&nbsp; История обновлений &nbsp;·&nbsp; Форк открытого T3 Code (MIT) &nbsp;·&nbsp; v1.2.2
         </span>
         <span v-else>
-          Takt Docs &nbsp;·&nbsp; Форк открытого T3 Code (MIT) &nbsp;·&nbsp; v1.2.1
+          Takt Docs &nbsp;·&nbsp; Форк открытого T3 Code (MIT) &nbsp;·&nbsp; v1.2.2
         </span>
       </div>
 

@@ -293,12 +293,12 @@ function onTabKeydown(event: KeyboardEvent) {
             <ArrowRight :size="14" :stroke-width="2" />
           </a>
           <a
-            href="https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.1-t3.0.1.16"
+            href="https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.2-t3.0.1.16"
             target="_blank"
             rel="noopener noreferrer"
             class="takt-hero__secondary"
           >
-            <span>Скачать v1.2.1</span>
+            <span>Скачать v1.2.2</span>
             <ArrowUpRight :size="15" :stroke-width="1.8" />
           </a>
         </div>
