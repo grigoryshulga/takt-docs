@@ -17,12 +17,38 @@ interface ReleaseItem {
 
 const releases: ReleaseItem[] = [
   {
-    version: 'v1.2.0',
+    version: 'v1.2.1',
     subtitle: 'Текущий релиз',
+    meta: 'Takt 1.2.1  ·  SAP Data Engine  ·  Settings Sync  ·  CTS Chip Viewer',
+    title: 'Takt 1.2.1: SAP Data Engine, Data Explorer / Benchmark, синхронизация настроек и фиксы v1.2.0',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.1-t3.0.1.16',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Added',
+        items: [
+          'SAP Data Engine и Data Explorer / Benchmark: анализ индексов и профилирование запросов, интерактивные MCP Apps-виджеты data-explorer и benchmark в панели SAP.',
+          'Умное владение при пересечении веток и Zero Human Proxying: серверное отслеживание пересечений веток, переходы владения и передача контекста агенту без ручного проксирования.',
+          'Синхронизация настроек и профилей SAP: экспорт и импорт версионированных снимков настроек и ландшафтных профилей DEV / TEST / PRD без секретов между машинами.',
+          'Просмотрщик CTS-запроса по клику на чип: быстрое открытие состава и статуса транспортного запроса в правой панели.',
+          'Поддержка MCP Apps в AntigravityAdapterV2 / ACP и анонимизированная телеметрия.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        items: [
+          'Исправления приёмки v1.2.0: устранена ошибка abaplintWorker при Go to Definition, исправлено определение DDIC-структур в карточках и отображение кликабельных фреймов стека дампов ST22.',
+          'Стабильность CI и тестов: синхронизация каталога MCP для смены пакета, детерминированные часы в тестах бенчмарка и структурные проверки бандла скиллов.',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v1.2.0',
+    subtitle: 'Takt 1.2',
     meta: 'Takt 1.2  ·  Go to Definition  ·  Cross-Env Diff  ·  ABAP Unit & ST22',
     title: 'Takt 1.2: гибридная ABAP-навигация, Cross-Env Diff, ABAP Unit UI, ST22 и редактор описаний класса',
     releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.0-t3.0.1.16',
-    isCurrent: true,
     sections: [
       {
         heading: 'Added',
