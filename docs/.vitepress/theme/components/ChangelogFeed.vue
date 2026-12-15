@@ -17,12 +17,40 @@ interface ReleaseItem {
 
 const releases: ReleaseItem[] = [
   {
-    version: 'v1.2.3',
+    version: 'v1.2.4',
     subtitle: 'Текущий релиз',
+    meta: 'Takt 1.2.4  ·  Withdraw & Supersedes  ·  PR#N  ·  Compact MCP Apps  ·  Reconcile Fix',
+    title: 'Takt 1.2.4: отзыв и замена публикаций (PR#N), компактные виджеты MCP Apps и фикс повторной сверки',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.4-t3.0.1.16',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Added',
+        items: [
+          'Отзыв и атомарная замена pending-публикаций агентом (withdraw + supersedes): сквозная нумерация PR#N, бейдж обновления и время в углу карточки; сворачиваемый Markdown-блок «Описание изменений» (PR Body) в Diff SAP и мгновенный read-only режим для отозванных/заменённых PR («Заменено на PR#2» / «PR#1 отозван агентом»).',
+        ],
+      },
+      {
+        heading: 'Improved',
+        items: [
+          'Упрощение карточек публикаций и истории: удалён раскрываемый блок «Шаги» на активной карточке, скрыты списки ABAP-объектов и метаданные объектов на карточках; обновлён регламент скиллов по PR#N, отзыву/замене и описанию изменений.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        items: [
+          'Компактные ошибки и распознавание обрезанного вывода во всех 6 MCP App виджетах: подсказка и закрытые подробности вместо длинного сырого JSON.',
+          'Разблокировка повторной сверки («Требуется сверка») для новых заявок на публикацию: согласован контракт id/name/транспорта в reconcileReview, исправлена классификация RPC и детерминированный отказ, а в баннере сверки теперь отображается конкретная блокирующая заявка и её диагностика.',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v1.2.3',
+    subtitle: 'Takt 1.2.3',
     meta: 'Takt 1.2.3  ·  MCP Apps & sap://  ·  CTS Header & localSource  ·  Diff UI',
     title: 'Takt 1.2.3: фиксы MCP Apps и sap://, CTS-членство, localSource > 24 KiB и Diff UI',
     releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.3-t3.0.1.16',
-    isCurrent: true,
     sections: [
       {
         heading: 'Improved',
