@@ -17,12 +17,42 @@ interface ReleaseItem {
 
 const releases: ReleaseItem[] = [
   {
-    version: 'v1.2.4',
+    version: 'v1.2.5',
     subtitle: 'Текущий релиз',
+    meta: 'Takt 1.2.5  ·  sap_check & Class Parts  ·  Opt-in Widgets  ·  Jira/GitLab/CTS',
+    title: 'Takt 1.2.5: проверка sap_check без TR, алиасы TADIR, opt-in виджеты и сосуществование Jira/GitLab/CTS',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.5-t3.0.1.16',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Added',
+        items: [
+          'Совместное использование Jira, GitLab и SAP CTS в read_issue и link_issue; поддержка алиасов типов SAP (TADIR) в инструментах и интерфейсе.',
+          'Отображение статуса и дедупликация предупреждений о пересечениях в worktree, а также санитизация итогов транспортного diff.',
+        ],
+      },
+      {
+        heading: 'Improved',
+        items: [
+          'Виджеты предпросмотра таблиц переведены в режим opt-in (showWidget); авто-сообщения в чате стали чище и компактнее.',
+          'Защита запросов: ограничение WHERE-условий до 72 байт UTF-8 в выборках и подсказках скиллов.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        items: [
+          'Поддержана проверка sap_check без открытого транспортного запроса и синхронизация чекпоинтов после подтверждения (post-confirm).',
+          'Исправлена обработка частей пулов классов и ревью методов в Git worktree.',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v1.2.4',
+    subtitle: 'Takt 1.2.4',
     meta: 'Takt 1.2.4  ·  Withdraw & Supersedes  ·  PR#N  ·  Compact MCP Apps  ·  Reconcile Fix',
     title: 'Takt 1.2.4: отзыв и замена публикаций (PR#N), компактные виджеты MCP Apps и фикс повторной сверки',
     releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.4-t3.0.1.16',
-    isCurrent: true,
     sections: [
       {
         heading: 'Added',
