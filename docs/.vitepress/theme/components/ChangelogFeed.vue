@@ -17,12 +17,35 @@ interface ReleaseItem {
 
 const releases: ReleaseItem[] = [
   {
-    version: 'v1.2.2',
+    version: 'v1.2.3',
     subtitle: 'Текущий релиз',
+    meta: 'Takt 1.2.3  ·  MCP Apps & sap://  ·  CTS Header & localSource  ·  Diff UI',
+    title: 'Takt 1.2.3: фиксы MCP Apps и sap://, CTS-членство, localSource > 24 KiB и Diff UI',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.3-t3.0.1.16',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Improved',
+        items: [
+          'Бенчмарк и скилл sap-data-explorer: добавлен on-demand A/B бенчмарк-раннер для оценки метрик и крупных выборок; уточнены правила скилла sap-data-explorer по suppressWidget, materialize и работе со значениями доменов.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        items: [
+          'MCP Apps и sap://-ссылки: открытие sap://-ссылок через ui/open-link в table_preview, transport_status и publish_batch, исправление авто-высоты inline-виджетов и синхронного выхода из полноэкранного режима, а также fallback привязанного профиля при неоднозначных ?env= ссылках.',
+          'CTS-транспорты и localSource: устранение ложного TRANSPORT_READBACK_MISMATCH при записи объектов в шапку изменяемого запроса, паритет dryRun в sap_propose_local_changes, поддержка localSource > 24 KiB и корректная обработка неподдерживаемой операции создания подзадачи.',
+          'UI Diff-просмотрщика и сайдбара: удаление дублирующего бейджа транспорта в строках тредов сайдбара, устранение наезда элементов в SapDiffToolbar на узких экранах и корректная очистка последнего inline-комментария в SapDiffCodeView.',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v1.2.2',
+    subtitle: 'Takt 1.2.2',
     meta: 'Takt 1.2.2  ·  Data Compose & XLSX  ·  Flexible ATC Gate  ·  CTS Rename',
     title: 'Takt 1.2.2: композиция выборок и XLSX, гибкий ATC-гейт, переименование CTS и фиксы v1.2.1',
     releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.2-t3.0.1.16',
-    isCurrent: true,
     sections: [
       {
         heading: 'Added',
