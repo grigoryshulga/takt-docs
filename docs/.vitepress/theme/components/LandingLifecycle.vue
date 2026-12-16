@@ -48,7 +48,7 @@ const steps: LifecycleStep[] = [
   {
     num: '02',
     tabLabel: 'Агент изучает SAP',
-    actorMeta: 'Агент  ·  Только чтение DEV/100',
+    actorMeta: 'Агент  ·  Только чтение DEV',
     actorTone: 'muted',
     title: 'Сам читает объекты, связи и ошибки',
     description:
@@ -61,7 +61,7 @@ const steps: LifecycleStep[] = [
       },
       {
         label: 'Откуда данные',
-        value: 'Прямое чтение из DEV/100 без переключений в SAP GUI и копирования в чат.',
+        value: 'Прямое чтение из DEV без переключений в SAP GUI и копирования в чат.',
       },
       {
         label: 'Состояние SAP',
@@ -123,7 +123,7 @@ const steps: LifecycleStep[] = [
   {
     num: '05',
     tabLabel: 'Активация и тесты',
-    actorMeta: 'Takt → DEV/100  ·  Публикация',
+    actorMeta: 'Takt → DEV  ·  Публикация',
     actorTone: 'success',
     title: 'Активация по порядку и запуск ABAP Unit',
     description:
@@ -140,7 +140,7 @@ const steps: LifecycleStep[] = [
       },
       {
         label: 'Состояние SAP',
-        value: '3 объекта активны в DEV/100 · запрос готов к переносу в TEST',
+        value: '3 объекта активны в DEV · запрос готов к переносу в TEST',
         tone: 'success',
       },
     ],
@@ -170,7 +170,7 @@ function nextStep() {
         <h2 class="takt-life__title">Одна задача от начала до конца</h2>
         <p class="takt-life__lead">
           Пройдите маршрут задачи LT-4821 по шагам — от запроса в чате до активации E01K900142 в
-          DEV/100.
+          DEV.
         </p>
       </div>
 

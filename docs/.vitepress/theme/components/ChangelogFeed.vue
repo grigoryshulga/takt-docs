@@ -17,12 +17,35 @@ interface ReleaseItem {
 
 const releases: ReleaseItem[] = [
   {
-    version: 'v1.3.0',
+    version: 'v1.3.1',
     subtitle: 'Текущий релиз',
+    meta: 'Takt 1.3.1  ·  Collapsible MCP Apps  ·  Local Mode Skills  ·  Preflight Diagnostics',
+    title: 'Takt 1.3.1: сворачиваемые карточки MCP App, материализация навыков в локальном режиме и доставка табличных виджетов',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.3.1-t3.0.1.16',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Improved',
+        items: [
+          'Сворачиваемые карточки MCP App: единая рамка 1px, единственная кнопка полноэкранного режима и сворачивание в ленте чата без перезагрузки содержимого.',
+          'Навык ABAP 7.02 в локальном режиме: очищенный от внешних CLI-ссылок abap-coding материализуется в .agents/skills/ как в worktree, так и в локальном репозитории.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        items: [
+          'Виджеты таблиц и наборов данных: корректный рендер по showWidget: true во всех моделях, включая Antigravity, и единый режим подавления fallback-карточек.',
+          'Транспортные задачи и стабильность: preflight-валидация OPERATION_UNSUPPORTED с переходом к SE09/SE10, изоляция списков SAP PR по профилям, обновление вкладки коммитов и стабильность запуска sidecar.',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v1.3.0',
+    subtitle: 'Takt 1.3.0',
     meta: 'Takt 1.3.0  ·  Native SAP PR  ·  Flat UI Redesign  ·  Bug Reporting',
     title: 'Takt 1.3.0: нативные SAP PR со стеками и фоновым мержем, плоский редизайн и отправка отчётов об ошибках',
     releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.3.0-t3.0.1.16',
-    isCurrent: true,
     sections: [
       {
         heading: 'Added',

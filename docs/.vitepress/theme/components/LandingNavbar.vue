@@ -49,7 +49,7 @@ function closeMenu() {
       </div>
 
       <div class="takt-lnav__right">
-        <a :href="withBase('/changelog')" class="takt-lnav__version">v1.2.2</a>
+        <a :href="withBase('/changelog')" class="takt-lnav__version">v1.3.1</a>
 
         <button
           type="button"
@@ -63,7 +63,7 @@ function closeMenu() {
         </button>
 
         <a
-          href="https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.2-t3.0.1.16"
+          href="https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.3.1-t3.0.1.16"
           target="_blank"
           rel="noopener noreferrer"
           class="takt-lnav__cta"
@@ -94,7 +94,7 @@ function closeMenu() {
           {{ item.label }}
         </a>
         <div class="takt-lnav__drawer-foot">
-          <span class="takt-lnav__drawer-ver">v1.2.2</span>
+          <span class="takt-lnav__drawer-ver">v1.3.1</span>
           <a :href="withBase('/guide/getting-started')" class="takt-lnav__drawer-cta" @click="closeMenu">
             Быстрый старт →
           </a>
