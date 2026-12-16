@@ -1,0 +1,56 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+
+stages:
+  - verify
+  - deploy
+
+default:
+  image: node:22-alpine
+  tags:
+    - common
+  interruptible: true
+
+variables:
+  GIT_DEPTH: "1"
+  NPM_CONFIG_CACHE: "${CI_PROJECT_DIR}/.npm"
+
+.docs-build-base:
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+  script:
+    - npm ci
+    - |
+      export VITEPRESS_BASE="$(node -e "const raw = process.env.CI_PAGES_URL || 'https://example.com/'; const p = new URL(raw).pathname; process.stdout.write(p.endsWith('/') ? p : p + '/');")"
+      echo "Building VitePress with VITEPRESS_BASE=${VITEPRESS_BASE} (CI_PAGES_URL=${CI_PAGES_URL:-unset})"
+    - npm run docs:build
+
+docs-build-check:
+  extends: .docs-build-base
+  stage: verify
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+pages:
+  extends: .docs-build-base
+  stage: deploy
+  script:
+    - npm ci
+    - |
+      export VITEPRESS_BASE="$(node -e "const raw = process.env.CI_PAGES_URL || 'https://example.com/'; const p = new URL(raw).pathname; process.stdout.write(p.endsWith('/') ? p : p + '/');")"
+      echo "Building VitePress with VITEPRESS_BASE=${VITEPRESS_BASE} (CI_PAGES_URL=${CI_PAGES_URL:-unset})"
+    - npm run docs:build
+    - rm -rf public
+    - cp -r docs/.vitepress/dist public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'

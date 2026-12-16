@@ -1,8 +1,11 @@
 import { defineConfig } from 'vitepress'
 
+const rawBase = process.env.VITEPRESS_BASE?.trim() || '/takt-docs/'
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`
+
 export default defineConfig({
   lang: 'ru-RU',
-  base: '/takt-docs/',
+  base,
   title: 'Takt',
   description:
     'Агентная среда разработки для SAP: ИИ-агенты, параллельные ветки, построчный Diff, пакетные публикации и полный контроль разработчика.',
@@ -11,7 +14,7 @@ export default defineConfig({
   lastUpdated: false,
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/takt-docs/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     [
