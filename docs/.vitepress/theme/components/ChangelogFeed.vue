@@ -17,12 +17,41 @@ interface ReleaseItem {
 
 const releases: ReleaseItem[] = [
   {
-    version: 'v1.2.5',
+    version: 'v1.3.0',
     subtitle: 'Текущий релиз',
+    meta: 'Takt 1.3.0  ·  Native SAP PR  ·  Flat UI Redesign  ·  Bug Reporting',
+    title: 'Takt 1.3.0: нативные SAP PR со стеками и фоновым мержем, плоский редизайн и отправка отчётов об ошибках',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.3.0-t3.0.1.16',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Added',
+        items: [
+          'Нативные SAP PR: провайдер со стеками зависимостей, фоновый MergeRunner (Auto-Reconcile и Auto-Resume), карточка-якорь в чате, вкладка коммитов с покоммитным diff и настройка стиля описаний prWritingStyle.',
+          'Отправка отчётов об ошибках: кнопка «Делиться ошибками» в интерфейсе с предпросмотром и публикацией через локальный CLI.',
+        ],
+      },
+      {
+        heading: 'Improved',
+        items: [
+          'Плоский редизайн и состояния загрузки: единые плоские и loading-примитивы во всех панелях SAP ADE, устранение лишних повторных запросов и очистка подписей окружений под DEV / TEST / PRD.',
+          'Публикация и проверка классов: ускоренный preflight и нормализация readback-сравнения ABAP-классов с сохранением литералов и комментариев.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        items: [
+          'Исправлены правила линтинга effect-tsgo для интерфейса отправки ошибок и интеграционные сценарии жизненного цикла SAP PR.',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v1.2.5',
+    subtitle: 'Takt 1.2.5',
     meta: 'Takt 1.2.5  ·  sap_check & Class Parts  ·  Opt-in Widgets  ·  Jira/GitLab/CTS',
     title: 'Takt 1.2.5: проверка sap_check без TR, алиасы TADIR, opt-in виджеты и сосуществование Jira/GitLab/CTS',
     releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.5-t3.0.1.16',
-    isCurrent: true,
     sections: [
       {
         heading: 'Added',
@@ -227,7 +256,7 @@ const releases: ReleaseItem[] = [
       {
         heading: 'Added',
         items: [
-          'Интерактивные theme-agnostic виджеты MCP Apps прямо в ленте чата: предпросмотр и публикация пакета изменений, статус транспорта и просмотр таблиц в светлой и тёмной темах при строгом сохранении барьера подтверждения человеком перед записью в DEV/100.',
+          'Интерактивные theme-agnostic виджеты MCP Apps прямо в ленте чата: предпросмотр и публикация пакета изменений, статус транспорта и просмотр таблиц в светлой и тёмной темах при строгом сохранении барьера подтверждения человеком перед записью в DEV.',
           'Контроль архитектуры через sap-architecture.json в формате FINOS CALM: схема, эталонный пример и проверки в библиотеке навыков takt-skills для соблюдения архитектурных границ проекта.',
           'Автоматическая группировка тредов (Thread Groups) по задачам и транспортным запросам CTS, а также SAP-телеметрия в панели субагентов (индикаторы системы, блокировок и ожидающих подтверждений).',
           'Сборки v1.0.0 для Windows x64 (.exe), Linux x64 (.AppImage и .deb) и macOS Apple Silicon (.dmg и .zip) с файлами контрольных сумм SHA256SUMS и автообновлением через latest*.yml.',

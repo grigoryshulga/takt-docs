@@ -42,10 +42,10 @@ const views: GalleryView[] = [
   {
     id: 'se16-table',
     label: 'Таблицы SE16',
-    caption: 'Просмотр табличных данных DEV/100 прямо внутри панели Takt',
+    caption: 'Просмотр табличных данных DEV прямо внутри панели Takt',
     lightSrc: '/media/docs/docs-se16-table-light.webp',
     darkSrc: '/media/docs/docs-se16-table-dark.webp',
-    alt: 'Инспектор табличных данных SE16 в системе DEV/100 внутри Takt',
+    alt: 'Инспектор табличных данных SE16 в системе DEV внутри Takt',
   },
   {
     id: 'st22-dump',
