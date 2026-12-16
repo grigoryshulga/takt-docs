@@ -2,15 +2,15 @@
 
 **Takt** — специализированный форк **T3Code** для разработки в **SAP ERP** и **SAP EWM**. Он объединяет десктопный клиент на базе T3Code, локальный Go sidecar **`sap-ade-core`** и набор MCP-инструментов: работа с кодом ведётся в Git worktree, а любая запись в SAP проходит проверку синтаксиса, Diff и подтверждение разработчика.
 
-## Установка клиента (`v1.3.0`)
+## Установка клиента (`v1.3.1`)
 
-Скачайте актуальный релиз **[Takt `v1.3.0` на GitHub Releases](https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.3.0-t3.0.1.16)** (база T3 Code `0.1.16`, со встроенным Go sidecar `sap-ade-core` для всех платформ):
+Скачайте актуальный релиз **[Takt `v1.3.1` на GitHub Releases](https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.3.1-t3.0.1.16)** (база T3 Code `0.1.16`, со встроенным Go sidecar `sap-ade-core` для всех платформ):
 
 | Платформа | Установочный пакет | Особенности установки и автообновления |
 | --- | --- | --- |
-| **Windows x64** | [`T3-Code-1.3.0-x64.exe`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.3.0-t3.0.1.16/T3-Code-1.3.0-x64.exe) | NSIS-установщик ставит клиент и встроенный sidecar `sap-ade-core.exe` в пользовательский профиль без прав администратора. Поддерживает автообновление по `latest.yml`. |
-| **Linux x64** | [`T3-Code-x86_64.AppImage`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.3.0-t3.0.1.16/T3-Code-x86_64.AppImage) · [`T3-Code-1.3.0-amd64.deb`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.3.0-t3.0.1.16/T3-Code-1.3.0-amd64.deb) | Для `.AppImage` выдайте право на запуск (`chmod +x`); автообновление работает через `latest-linux.yml`. Пакет `.deb` регистрирует ярлык в меню приложений. |
-| **macOS (Apple Silicon)** | [`T3-Code-1.3.0-arm64.dmg`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.3.0-t3.0.1.16/T3-Code-1.3.0-arm64.dmg) · [`T3-Code-1.3.0-arm64.zip`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.3.0-t3.0.1.16/T3-Code-1.3.0-arm64.zip) | Перетащите приложение в `/Applications`. Поддерживает автообновление через `latest-mac.yml`. Sidecar запускается автоматически. |
+| **Windows x64** | [`T3-Code-1.3.1-x64.exe`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.3.1-t3.0.1.16/T3-Code-1.3.1-x64.exe) | NSIS-установщик ставит клиент и встроенный sidecar `sap-ade-core.exe` в пользовательский профиль без прав администратора. Поддерживает автообновление по `latest.yml`. |
+| **Linux x64** | [`T3-Code-x86_64.AppImage`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.3.1-t3.0.1.16/T3-Code-x86_64.AppImage) · [`T3-Code-1.3.1-amd64.deb`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.3.1-t3.0.1.16/T3-Code-1.3.1-amd64.deb) | Для `.AppImage` выдайте право на запуск (`chmod +x`); автообновление работает через `latest-linux.yml`. Пакет `.deb` регистрирует ярлык в меню приложений. |
+| **macOS (Apple Silicon)** | [`T3-Code-1.3.1-arm64.dmg`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.3.1-t3.0.1.16/T3-Code-1.3.1-arm64.dmg) · [`T3-Code-1.3.1-arm64.zip`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.3.1-t3.0.1.16/T3-Code-1.3.1-arm64.zip) | Перетащите приложение в `/Applications`. Поддерживает автообновление через `latest-mac.yml`. Sidecar запускается автоматически. |
 
 Для проверки целостности загруженных пакетов в релизе опубликованы контрольные суммы (`SHA256SUMS-win-x64.txt`, `SHA256SUMS-linux-x64.txt`, `SHA256SUMS-mac-arm64.txt`).
 
@@ -28,7 +28,7 @@
 
 | Поле профиля | Пример | Описание |
 | --- | --- | --- |
-| **Система / мандант** | `DEV` / `100` | Идентификатор целевой системы и рабочий мандант разработки (`DEV/100`). |
+| **Система / мандант** | `DEV` / `100` | Идентификатор целевой системы и рабочий мандант разработки (`DEV`). |
 | **URL шлюза (Bridge)** | `https://sap-dev.example.local:8443` | Адрес ADT / Bridge-эндпоинта целевой системы. |
 | **Пользователь SAP** | `DEVUSER` | Учётная запись разработчика (пароль хранится только локально и не попадает в промпты и Git). |
 | **Роль среды** | `DEV` / `TEST` / `PRD` | Определяет цветовую индикацию и защитные ограничения интерфейса. |
@@ -36,7 +36,7 @@
 ### Базовые SAP-авторизации
 
 - **Режим чтения (read-only инспекция):** права на чтение объектов репозитория (`S_DEVELOP` с активностью отображения `03`), чтение таблиц SE16 (`S_TABU_DIS` / `S_TABU_NAM` на нужные группы), просмотр дампов ST22 и статусов транспортов (`S_TRANSPRT` на отображение).
-- **Режим публикации и активации в `DEV/100`:** стандартные права ABAP-разработчика — `S_DEVELOP` (создание/изменение/активация в Z-пакетах), `S_TRANSPRT` (создание и ведение задач в Workbench/Customizing-запросах) и `S_RFC` / доступ к ADT-сервисам.
+- **Режим публикации и активации в `DEV`:** стандартные права ABAP-разработчика — `S_DEVELOP` (создание/изменение/активация в Z-пакетах), `S_TRANSPRT` (создание и ведение задач в Workbench/Customizing-запросах) и `S_RFC` / доступ к ADT-сервисам.
 
 ### Выбор AI-провайдера
 
@@ -48,7 +48,7 @@
 
 | Роль | Статус и индикация | Назначение и ограничения |
 | --- | --- | --- |
-| <span class="ade-badge ade-badge--dev">DEV</span> | Основной рабочий контур | Разработка, read-only инспекция, preflight, публикация и активация объектов в манданте разработки (например, `DEV/100`). |
+| <span class="ade-badge ade-badge--dev">DEV</span> | Основной рабочий контур | Разработка, read-only инспекция, preflight, публикация и активация объектов в манданте разработки (например, `DEV`). |
 | <span class="ade-badge ade-badge--test">TEST</span> | Опционально / гипотетическая возможность | Потенциальный тестовый контур (read-only сверка данных, дампы ST22); статус переноса транспорта в `TEST` отслеживается через STMS уже из `DEV`. |
 | <span class="ade-badge ade-badge--prd">PRD</span> | Опционально / гипотетическая возможность | Потенциальный продуктивный контур с усиленным красным предупреждением в интерфейсе; подразумевает исключительно read-only диагностику при наличии разрешений ИБ/Basis. |
 
@@ -60,12 +60,12 @@
 
 После сохранения профиля откройте локальный Git worktree. В верхней шапке правой панели SAP появится индикатор:
 
-- `● SAP ERP` <span class="ade-badge ade-badge--dev">DEV/100</span> — зелёная точка означает, что SAP и модули Bridge доступны.
+- `● SAP ERP` <span class="ade-badge ade-badge--dev">DEV</span> — зелёная точка означает, что SAP и модули Bridge доступны.
 - Нажатие на индикатор открывает экран диагностики Bridge с перечнем доступных модулей.
 
 ## Как Takt работает с Git, worktree и abapGit
 
-**Готовый Git-репозиторий с выгруженным ABAP-кодом не обязателен.** Вы можете начать с совершенно пустого локального Git-репозитория: по мере работы вы (или агент) выгружаете нужные объекты из `DEV/100` инструментом **`sap_checkout`**, который раскладывает их в стандартном формате **abapGit**:
+**Готовый Git-репозиторий с выгруженным ABAP-кодом не обязателен.** Вы можете начать с совершенно пустого локального Git-репозитория: по мере работы вы (или агент) выгружаете нужные объекты из `DEV` инструментом **`sap_checkout`**, который раскладывает их в стандартном формате **abapGit**:
 
 - `.tabl.xml` — структуры и таблицы DDIC (например, `ztask_document_item_s.tabl.xml`);
 - `.intf.abap` — интерфейсы (например, `zif_task_document.intf.abap`);
@@ -81,7 +81,7 @@
 ## Первый тред и привязка транспортного запроса
 
 1. **Откройте или создайте Git worktree** для задачи (например, ветка `feature/order-weight-check`).
-2. **Привяжите профиль SAP** (например, `DEV/100`) — привязка сохраняется за этим worktree.
+2. **Привяжите профиль SAP** (например, `DEV`) — привязка сохраняется за этим worktree.
 3. **Выберите существующий транспортный запрос** или поручите агенту создать новый автоматически в рамках единого батча через плейсхолдер `$NEW_TRANSPORT`.
 
 ### Чистый список запросов (скрытие копий)

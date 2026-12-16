@@ -31,10 +31,10 @@ const tabs: HeroTab[] = [
   {
     id: 'batch-diff',
     label: 'Пакет и отличия',
-    meta: 'Пакет LT-4821 · E01K900142 · построчная проверка в DEV/100',
+    meta: 'Пакет LT-4821 · E01K900142 · построчная проверка в DEV',
     lightSrc: '/media/hero/hero-01-batch-diff-light.webp',
     darkSrc: '/media/hero/hero-01-batch-diff-dark.webp',
-    alt: 'Рабочее окно Takt: пакет LT-4821, транспорт E01K900142 и построчный Diff в DEV/100',
+    alt: 'Рабочее окно Takt: пакет LT-4821, транспорт E01K900142 и построчный Diff в DEV',
     hotspots: [
       {
         id: 'worktree-cts',
@@ -65,7 +65,7 @@ const tabs: HeroTab[] = [
         h: 3.9,
         side: 'left',
         vAlign: 'top',
-        title: 'Контур DEV/100 и быстрые инспекторы',
+        title: 'Контур DEV и быстрые инспекторы',
         body: 'В шапке панели всегда видна активная система разработки, а рядом в один клик открываются поиск по репозиторию SAP и журнал дампов ST22.',
       },
       {
@@ -139,17 +139,17 @@ const tabs: HeroTab[] = [
         h: 11.5,
         side: 'right',
         title: 'Диагностика и ABAP Unit в одном чате',
-        body: 'Агент сам находит первопричину исключения, вносит точечную правку и прогоняет модульные тесты ABAP Unit до публикации в DEV/100.',
+        body: 'Агент сам находит первопричину исключения, вносит точечную правку и прогоняет модульные тесты ABAP Unit до публикации в DEV.',
       },
     ],
   },
   {
     id: 'transport',
     label: 'Сводка и перенос',
-    meta: 'Транспорт E01K900142 · статусы контуров DEV/100 → TEST → PRD',
+    meta: 'Транспорт E01K900142 · статусы контуров DEV → TEST → PRD',
     lightSrc: '/media/hero/hero-03-transport-light.webp',
     darkSrc: '/media/hero/hero-03-transport-dark.webp',
-    alt: 'Сводка по транспортному запросу E01K900142 и статусы DEV/100 → TEST → PRD',
+    alt: 'Сводка по транспортному запросу E01K900142 и статусы DEV → TEST → PRD',
     hotspots: [
       {
         id: 'overlap-radar',
@@ -293,12 +293,12 @@ function onTabKeydown(event: KeyboardEvent) {
             <ArrowRight :size="14" :stroke-width="2" />
           </a>
           <a
-            href="https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.2.2-t3.0.1.16"
+            href="https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.3.1-t3.0.1.16"
             target="_blank"
             rel="noopener noreferrer"
             class="takt-hero__secondary"
           >
-            <span>Скачать v1.2.2</span>
+            <span>Скачать v1.3.1</span>
             <ArrowUpRight :size="15" :stroke-width="1.8" />
           </a>
         </div>
