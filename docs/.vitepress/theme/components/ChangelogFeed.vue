@@ -17,12 +17,39 @@ interface ReleaseItem {
 
 const releases: ReleaseItem[] = [
   {
-    version: 'v1.3.2',
+    version: 'v1.3.3',
     subtitle: 'Текущий релиз',
+    meta: 'Takt 1.3.3  ·  Partial-Write Reconcile  ·  Diff History  ·  RU Docs',
+    title: 'Takt 1.3.3: сверка частичной записи с SAP/CTS, единая навигация в Diff и русскоязычные README',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.3.3-t3.0.1.16',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Added',
+        items: [
+          'Сверка частичной записи с SAP и CTS: при обрыве или отмене батча на этапе записи в DEV карточка в «Подтверждённых» предупреждает о возможной частичной записи, показывает созданный транспорт и проблемный шаг, а также позволяет сверить исходники и безопасно дозалить оставшиеся шаги без дублирования.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        items: [
+          'Единая история навигации «Сводка → Diff»: кнопки истории «Назад» и «Вперёд» объединены с переходами панели SAP без дублирующей стрелки возврата.',
+        ],
+      },
+      {
+        heading: 'Improved',
+        items: [
+          'Документация экосистемы на русском: переведены и актуализированы README.md во всех активных репозиториях Takt.',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v1.3.2',
+    subtitle: 'Takt 1.3.2',
     meta: 'Takt 1.3.2  ·  Open SAP PRs in Pending  ·  Publish CTA  ·  Faster CI',
     title: 'Takt 1.3.2: открытые SAP PR во вкладке «Ожидающие», автоскрытие уведомлений и ускорение CI',
     releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.3.2-t3.0.1.16',
-    isCurrent: true,
     sections: [
       {
         heading: 'Added',
