@@ -13,7 +13,6 @@
   - [`grigoryshulga/takt`](https://github.com/grigoryshulga/takt) — десктопный и веб-клиент Takt (форк T3 Code + SAP-адаптер и UI)
   - `takt-core` — Go-only доменный sidecar (`sap-ade-sidecar`), MCP-сервер `sap-ade` и TypeScript-контракты
   - `takt-skills` — библиотека ABAP 7.02 навыков, детерминированный форматтер и `abaplint` v702
-  - `takt-orca-plugin` — плагин SAP Worktrees для Orca IDE
   - [`grigoryshulga/takt-docs`](https://github.com/grigoryshulga/takt-docs) — этот репозиторий документации
 
 ## Локальная работа
