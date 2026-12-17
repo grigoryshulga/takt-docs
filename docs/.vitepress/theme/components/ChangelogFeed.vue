@@ -17,12 +17,40 @@ interface ReleaseItem {
 
 const releases: ReleaseItem[] = [
   {
-    version: 'v1.3.3',
+    version: 'v1.3.4',
     subtitle: 'Текущий релиз',
+    meta: 'Takt 1.3.4  ·  DDIC Definitions  ·  takt-* Skills  ·  Sidecar on Demand',
+    title: 'Takt 1.3.4: определения DDIC из поиска, скиллы takt-* и загрузка sidecar без бинарников в Git',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.3.4-t3.0.1.16',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Added',
+        items: [
+          'Определения DDIC из списка объектов: у записей TTYP, TABL, STRU, DTEL и DOMA появились действия «Код» и «Определение», а само определение открывается с переходами к строкам, полям и домену (#79).',
+        ],
+      },
+      {
+        heading: 'Improved',
+        items: [
+          'Скиллы Takt под именем takt-*: пять встроенных MCP-скиллов переименованы; новые worktree получают takt-abap-coding и takt-worktree, legacy-папки безопасно мигрируют с сохранением пользовательских файлов, а прежние алиасы skill://sap-ade/* продолжают работать (#101).',
+          'Sidecar без бинарников в Git: sidecar.lock.json описывает три целевые платформы (linux-x64, win32-x64, darwin-arm64), а ensure-sidecar скачивает и сверяет по SHA-256 нужный бинарник из GitLab GPR или GitHub prerelease (#102).',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        items: [
+          'Чистая миграция legacy-скиллов и надёжная проверка sidecar.lock.json: статус очистки согласован с удалением временных артефактов, учтены замечания ревью и обновлён пример синхронизации workflow.',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v1.3.3',
+    subtitle: 'Takt 1.3.3',
     meta: 'Takt 1.3.3  ·  Partial-Write Reconcile  ·  Diff History  ·  RU Docs',
     title: 'Takt 1.3.3: сверка частичной записи с SAP/CTS, единая навигация в Diff и русскоязычные README',
     releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.3.3-t3.0.1.16',
-    isCurrent: true,
     sections: [
       {
         heading: 'Added',
