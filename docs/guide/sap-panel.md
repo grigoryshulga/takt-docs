@@ -40,8 +40,8 @@
 
 <!-- #143 video slot: <TaktRealVideo> sap-02 (01_class_view_v140, 1920x1080) -->
 <TaktRealScreenshot
-  light-src="/media/hero/hero-04-outline-light.webp"
-  dark-src="/media/hero/hero-04-outline-dark.webp"
+  light-src="/media/hero/hero-04-pr-post-atc-light.webp"
+  dark-src="/media/hero/hero-04-pr-post-atc-dark.webp"
   alt="Unified Class Viewer для ZCL_ORDER_SERVICE рядом с чатом в Takt"
   caption="Unified Class Viewer (ZCL_ORDER_SERVICE): компактная навигация по секциям и методам рядом с исходником и чатом."
 />
@@ -68,8 +68,8 @@
 - **«Поиск»:** поиск по репозиторию SAP (классы, интерфейсы, ФМ, программы, пакеты, таблицы и структуры DDIC) с быстрыми действиями **«Код»** и **«Определение»**.
 
 <TaktRealScreenshot
-  light-src="/media/docs/docs-sap-panel-search-light.webp"
-  dark-src="/media/docs/docs-sap-panel-search-dark.webp"
+  light-src="/media/docs/docs-se16-table-light.webp"
+  dark-src="/media/docs/docs-se16-table-dark.webp"
   alt="Поиск объектов в правой панели SAP рядом с чатом"
   caption="Поиск объектов репозитория в правой панели SAP с быстрым открытием кода и определения DDIC."
 />

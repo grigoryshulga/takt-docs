@@ -17,7 +17,7 @@ const chapters: SapChapter[] = [
     title: 'Нативный SAP PR и пост-публикационный ATC',
     body: 'Агент отправляет изменения коммитом в нативный SAP PR (фильтр «SAP PR»). Вы смотрите построчный Diff и сами подтверждаете слияние в DEV без предварительного ATC-блока; пост-ATC сразу проверяет активный код, замечания закрываются follow-up коммитом в тот же PR, а политика off / warn / block ограничивает только дальнейшее продвижение.',
     // #143 video slot: sap-01 <- 03_native_sap_pr_atc_v140 (1920x1080)
-    posterSrc: '/media/docs/docs-sap-pr-dark.webp',
+    posterSrc: '/media/docs/docs-pr-post-atc-dark.webp',
     posterAlt: 'Нативный SAP PR со статусами проверок и Diff в Takt v1.4.0',
   },
   {

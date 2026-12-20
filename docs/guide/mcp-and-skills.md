@@ -12,8 +12,8 @@
 - ссылки `sap://` внутри виджетов открываются напрямую в правой панели SAP и просмотрщиках.
 
 <TaktRealScreenshot
-  light-src="/media/docs/docs-mcp-app-chat-light.webp"
-  dark-src="/media/docs/docs-mcp-app-chat-dark.webp"
+  light-src="/media/docs/docs-mcp-app-light.webp"
+  dark-src="/media/docs/docs-mcp-app-dark.webp"
   alt="Компактный интерактивный MCP App с таблицей SE16 прямо в чате"
   caption="Минималистичный интерактивный MCP App прямо в ленте чата: компактная таблица DEV без лишних обёрток."
 />
