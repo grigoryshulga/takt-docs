@@ -38,12 +38,11 @@
 - секции, методы, атрибуты и интерфейсы собраны в одном экране с быстрыми фильтрами по видимости (`PUBLIC / PROTECTED / PRIVATE`) и переключением между инклюдами (основной код, локальные реализации, тест-классы);
 - таблица параметров и исходник выбранного метода открываются рядом — без лишних вкладок и переключений.
 
-<!-- #143 video slot: <TaktRealVideo> sap-02 (01_class_view_v140, 1920x1080) -->
-<TaktRealScreenshot
-  light-src="/media/hero/hero-04-pr-post-atc-light.webp"
-  dark-src="/media/hero/hero-04-pr-post-atc-dark.webp"
-  alt="Unified Class Viewer для ZCL_ORDER_SERVICE рядом с чатом в Takt"
-  caption="Unified Class Viewer (ZCL_ORDER_SERVICE): компактная навигация по секциям и методам рядом с исходником и чатом."
+<TaktRealVideo
+  video-src="/media/sap/sap-02-dependency-order.mp4"
+  poster-src="/media/sap/sap-02-dependency-order.png"
+  alt="Unified Class Viewer для ZCL_ORDER_SERVICE в Takt v1.4.0"
+  caption="Unified Class Viewer (ZCL_ORDER_SERVICE): поиск методов, сворачивание боковой панели, исходник на всю ширину и сигнатура."
 />
 
 ## Обновлённый просмотр таблиц SE16 и DDIC
@@ -54,13 +53,23 @@
 - фильтрация `WHERE` с лимитом строк (значение по умолчанию задаётся в `Settings / SAP → Автоматизация и агент`), управление видимостью и шириной колонок через всплывающее меню;
 - кликабельные переходы по типам полей и доменам, компактный просмотр полной карточки строки.
 
-<!-- #143 video slot: <TaktRealVideo> sap-03 (02_ddic_table_v140, 1920x1080) -->
+<TaktRealVideo
+  video-src="/media/sap/sap-03-legacy-diff.mp4"
+  poster-src="/media/sap/sap-03-legacy-diff.png"
+  alt="Просмотр таблицы DDIC и данных SE16 в Takt v1.4.0"
+  caption="Таблицы DDIC и SE16: живой фильтр по строкам, сортировка, настройка колонок и переключение на структуру таблицы."
+/>
 
 ## Минималистичные MCP Apps
 
 Компактный нативный рендер результатов инструментов (SE16, ATC, транспорты) прямо в чате описан в разделе [MCP Apps, форматтер и навыки](/guide/mcp-and-skills).
 
-<!-- #143 video slot: <TaktRealVideo> sap-04 (04_minimal_mcp_apps_v140, 1920x1080) -->
+<TaktRealVideo
+  video-src="/media/sap/sap-04-radar-st22-unit.mp4"
+  poster-src="/media/sap/sap-04-radar-st22-unit.png"
+  alt="Минималистичный интерактивный MCP App в чате и ABAP Unit в Takt v1.4.0"
+  caption="Интерактивный MCP App прямо в чате (поиск, сортировка, экспорт CSV) и результаты ABAP Unit в правой панели."
+/>
 
 ## «Дампы ST22» (`Все / Мои`) и поиск
 

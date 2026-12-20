@@ -16,15 +16,14 @@ const chapters: SapChapter[] = [
     num: '01',
     title: 'Нативный SAP PR и пост-публикационный ATC',
     body: 'Агент отправляет изменения коммитом в нативный SAP PR (фильтр «SAP PR»). Вы смотрите построчный Diff и сами подтверждаете слияние в DEV без предварительного ATC-блока; пост-ATC сразу проверяет активный код, замечания закрываются follow-up коммитом в тот же PR, а политика off / warn / block ограничивает только дальнейшее продвижение.',
-    // #143 video slot: sap-01 <- 03_native_sap_pr_atc_v140 (1920x1080)
-    posterSrc: '/media/docs/docs-pr-post-atc-dark.webp',
+    videoSrc: '/media/sap/sap-01-approval.mp4',
+    posterSrc: '/media/sap/sap-01-approval.png',
     posterAlt: 'Нативный SAP PR со статусами проверок и Diff в Takt v1.4.0',
   },
   {
     num: '02',
     title: 'Unified Class Viewer в одном окне',
     body: 'Секции, методы, атрибуты и интерфейсы ABAP-класса собраны в едином компактном представлении без лишних переключений. Фильтры по области видимости, таблица параметров и исходник метода работают рядом с чатом.',
-    // #143 video slot: sap-02 <- 01_class_view_v140 (1920x1080, replaces file in-place)
     videoSrc: '/media/sap/sap-02-dependency-order.mp4',
     posterSrc: '/media/sap/sap-02-dependency-order.png',
   },
@@ -32,7 +31,6 @@ const chapters: SapChapter[] = [
     num: '03',
     title: 'Обновлённый просмотр таблиц SE16 и DDIC',
     body: 'Переключайтесь между определением полей, доменов и структур DDIC и выборкой данных SE16 с фильтрацией WHERE, лимитом строк и управлением колонками — без переключения в SAP GUI.',
-    // #143 video slot: sap-03 <- 02_ddic_table_v140 (1920x1080, replaces file in-place)
     videoSrc: '/media/sap/sap-03-legacy-diff.mp4',
     posterSrc: '/media/sap/sap-03-legacy-diff.png',
   },
@@ -40,7 +38,6 @@ const chapters: SapChapter[] = [
     num: '04',
     title: 'Минималистичные интерактивные MCP Apps',
     body: 'Таблицы SE16, наборы данных, результаты ATC и статусы транспортов рендерятся компактно прямо в чате без тяжёлых обёрток — с тонкой рамкой, быстрым сворачиванием и поддержкой светлой и тёмной тем.',
-    // #143 video slot: sap-04 <- 04_minimal_mcp_apps_v140 (1920x1080, replaces file in-place)
     videoSrc: '/media/sap/sap-04-radar-st22-unit.mp4',
     posterSrc: '/media/sap/sap-04-radar-st22-unit.png',
   },

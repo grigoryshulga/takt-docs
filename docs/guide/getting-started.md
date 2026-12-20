@@ -27,12 +27,11 @@
 | **Отчётность об ошибках** | Режим баг-репортов (`Выкл` / `По согласию` / `Автоматически`), транспорт отправки через локальный `glab` CLI, санитайзер (вырезает секреты и данные SAP до отправки) и нативное подтверждение черновика прямо в чате. |
 | **Дополнительно** | Экспорт и импорт настроек (без секретов) и архитектурные правила (`sap-architecture.json`). |
 
-<!-- #143 video slot: <TaktRealVideo> sap-05 (05_sap_settings_v140, 1920x1080) -->
-<TaktRealScreenshot
-  light-src="/media/docs/docs-settings-sap-light.webp"
-  dark-src="/media/docs/docs-settings-sap-dark.webp"
-  alt="Раздел настроек Settings / SAP в Takt"
-  caption="Настройки Settings / SAP: профили ландшафта, политика проверок SAP PR, автоматизация и отчётность об ошибках."
+<TaktRealVideo
+  video-src="/media/sap/sap-05-settings.mp4"
+  poster-src="/media/sap/sap-05-settings.png"
+  alt="Раздел настроек Settings / SAP в Takt v1.4.0"
+  caption="Настройки Settings / SAP: профили DEV / TEST / PRD, проверка подключения, политика проверок SAP PR и отчётность об ошибках."
 />
 
 ### Поля профиля SAP
@@ -42,6 +41,13 @@
 | **Система / контур** | `DEV` | Роль целевой системы (`DEV`, `TEST` или `PRD`). |
 | **URL шлюза (Bridge)** | `https://sap-dev.example.local:8443` | Адрес ADT / Bridge-эндпоинта. |
 | **Пользователь SAP** | `DEVUSER` | Учётная запись разработчика (пароль хранится только локально и не попадает в промпты и Git). |
+
+<TaktRealScreenshot
+  light-src="/media/docs/docs-settings-sap-light.webp"
+  dark-src="/media/docs/docs-settings-sap-dark.webp"
+  alt="Раздел настроек Settings / SAP в Takt"
+  caption="Интерфейс раздела Settings / SAP в светлой и тёмной темах."
+/>
 
 ### Базовые SAP-авторизации
 
