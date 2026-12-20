@@ -29,12 +29,12 @@ interface HeroTab {
 
 const tabs: HeroTab[] = [
   {
-    id: 'batch-diff',
-    label: 'Пакет и отличия',
-    meta: 'Пакет LT-4821 · E01K900142 · построчная проверка в DEV',
-    lightSrc: '/media/hero/hero-01-batch-diff-light.webp',
-    darkSrc: '/media/hero/hero-01-batch-diff-dark.webp',
-    alt: 'Рабочее окно Takt: пакет LT-4821, транспорт E01K900142 и построчный Diff в DEV',
+    id: 'sap-objects',
+    label: 'Объекты SAP',
+    meta: 'Вкладка «Объекты» · единый просмотр и встроенные MCP Apps',
+    lightSrc: '/media/hero/hero-01-sap-objects-light.webp',
+    darkSrc: '/media/hero/hero-01-sap-objects-dark.webp',
+    alt: 'Рабочее окно Takt v1.4.0: вкладка Объекты и карточка MCP App рядом с чатом',
     hotspots: [
       {
         id: 'worktree-cts',
@@ -92,12 +92,12 @@ const tabs: HeroTab[] = [
     ],
   },
   {
-    id: 'st22',
-    label: 'Дампы ST22',
-    meta: 'Журнал ошибок ST22 · разбор CX_SY_ZERODIVIDE и переход в код',
-    lightSrc: '/media/hero/hero-02-st22-light.webp',
-    darkSrc: '/media/hero/hero-02-st22-dark.webp',
-    alt: 'Встроенный инспектор дампов ST22 в Takt с разбором CX_SY_ZERODIVIDE',
+    id: 'sap-transports',
+    label: 'Транспорты',
+    meta: 'Вкладка «Транспорты» · статусы DEV → TEST → PRD',
+    lightSrc: '/media/hero/hero-02-sap-transports-light.webp',
+    darkSrc: '/media/hero/hero-02-sap-transports-dark.webp',
+    alt: 'Вкладка Транспорты в Takt v1.4.0 со статусами DEV → TEST → PRD',
     hotspots: [
       {
         id: 'st22-scope',
@@ -144,12 +144,12 @@ const tabs: HeroTab[] = [
     ],
   },
   {
-    id: 'transport',
-    label: 'Сводка и перенос',
-    meta: 'Транспорт E01K900142 · статусы контуров DEV → TEST → PRD',
-    lightSrc: '/media/hero/hero-03-transport-light.webp',
-    darkSrc: '/media/hero/hero-03-transport-dark.webp',
-    alt: 'Сводка по транспортному запросу E01K900142 и статусы DEV → TEST → PRD',
+    id: 'class-viewer',
+    label: 'Просмотр класса',
+    meta: 'Единое представление класса · компактная шапка и исходник',
+    lightSrc: '/media/hero/hero-03-class-viewer-light.webp',
+    darkSrc: '/media/hero/hero-03-class-viewer-dark.webp',
+    alt: 'Единое представление класса в Takt v1.4.0 с компактной шапкой и кодом',
     hotspots: [
       {
         id: 'overlap-radar',
@@ -197,12 +197,12 @@ const tabs: HeroTab[] = [
     ],
   },
   {
-    id: 'outline',
-    label: 'Структура класса',
-    meta: 'Обзор ZCL_ORDER_SERVICE · поиск мест использования рядом с чатом',
-    lightSrc: '/media/hero/hero-04-outline-light.webp',
-    darkSrc: '/media/hero/hero-04-outline-dark.webp',
-    alt: 'Структура класса ZCL_ORDER_SERVICE и граф мест использования в Takt',
+    id: 'pr-post-atc',
+    label: 'SAP PR и ATC',
+    meta: 'Нативный SAP PR · автоматический ATC после публикации в DEV',
+    lightSrc: '/media/hero/hero-04-pr-post-atc-light.webp',
+    darkSrc: '/media/hero/hero-04-pr-post-atc-dark.webp',
+    alt: 'Нативный SAP PR и результаты пост-публикационного ATC в Takt v1.4.0',
     hotspots: [
       {
         id: 'outline-actions',

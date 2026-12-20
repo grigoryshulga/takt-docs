@@ -63,10 +63,10 @@
 ## Работа с Pull Request в едином окне
 
 <TaktRealScreenshot
-  light-src="/media/docs/docs-sap-pr-light.webp"
-  dark-src="/media/docs/docs-sap-pr-dark.webp"
-  alt="Просмотр Pull Request со сводкой изменений и проверками в Takt"
-  caption="Встроенный обзор Pull Request: список веток, сводка изменений и переключение между историей и diff кода."
+  light-src="/media/docs/docs-pr-post-atc-light.webp"
+  dark-src="/media/docs/docs-pr-post-atc-dark.webp"
+  alt="Нативный SAP PR со сводкой изменений и пост-публикационным ATC в Takt"
+  caption="Встроенный обзор SAP PR: сводка изменений, пост-публикационная проверка ATC и переключение к diff кода."
 />
 
 ## Примеры рабочих запросов к агенту

@@ -26,18 +26,10 @@ const views: GalleryView[] = [
   {
     id: 'sap-panel',
     label: 'Панель SAP',
-    caption: 'Очередь пакета LT-4821 · Радар пересечений · Отложенная проверка',
+    caption: 'Две рабочие вкладки «Объекты» и «Транспорты» рядом с чатом',
     lightSrc: '/media/docs/docs-sap-panel-light.webp',
     darkSrc: '/media/docs/docs-sap-panel-dark.webp',
-    alt: 'Правая панель SAP с очередью пакета LT-4821, радаром пересечений и отложенной проверкой',
-  },
-  {
-    id: 'diff-comment',
-    label: 'Комментарий в Diff',
-    caption: 'Inline-замечание к строке ABAP с отправкой агенту на доработку',
-    lightSrc: '/media/docs/docs-diff-comment-light.webp',
-    darkSrc: '/media/docs/docs-diff-comment-dark.webp',
-    alt: 'Комментарий к строке в Diff ABAP с кнопкой отправки агенту на доработку',
+    alt: 'Правая панель SAP с вкладками Объекты и Транспорты в Takt v1.4.0',
   },
   {
     id: 'se16-table',
@@ -48,12 +40,20 @@ const views: GalleryView[] = [
     alt: 'Инспектор табличных данных SE16 в системе DEV внутри Takt',
   },
   {
-    id: 'st22-dump',
-    label: 'Дампы ST22',
-    caption: 'Журнал ошибок ST22 с кликабельным переходом к строке кода',
-    lightSrc: '/media/docs/docs-st22-dump-light.webp',
-    darkSrc: '/media/docs/docs-st22-dump-dark.webp',
-    alt: 'Журнал дампов ST22 с переходом к ошибке в коде',
+    id: 'mcp-app',
+    label: 'MCP Apps',
+    caption: 'Интерактивный табличный предпросмотр прямо в ленте чата',
+    lightSrc: '/media/docs/docs-mcp-app-light.webp',
+    darkSrc: '/media/docs/docs-mcp-app-dark.webp',
+    alt: 'Интерактивная карточка MCP App с таблицей данных в чате Takt',
+  },
+  {
+    id: 'pr-post-atc',
+    label: 'SAP PR и ATC',
+    caption: 'Пост-публикационная проверка ATC в нативном SAP PR',
+    lightSrc: '/media/docs/docs-pr-post-atc-light.webp',
+    darkSrc: '/media/docs/docs-pr-post-atc-dark.webp',
+    alt: 'Нативный SAP PR с результатами пост-публикационной проверки ATC',
   },
 ]
 

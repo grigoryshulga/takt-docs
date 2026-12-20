@@ -20,10 +20,10 @@
 - Кнопка **«Проверить»** открывает Diff — публикация («Опубликовать в SAP») разблокируется только после реального просмотра изменений.
 
 <TaktRealScreenshot
-  light-src="/media/docs/docs-sap-pr-pending-light.webp"
-  dark-src="/media/docs/docs-sap-pr-pending-dark.webp"
-  alt="Открытый SAP PR во вкладке Ожидающие рядом с чатом в Takt"
-  caption="Вкладка «Ожидающие»: открытый SAP PR со статусом проверок, переходом в Diff и ссылкой sap://pr/1 из чата."
+  light-src="/media/docs/docs-sap-panel-light.webp"
+  dark-src="/media/docs/docs-sap-panel-dark.webp"
+  alt="Правая панель SAP с вкладками Объекты и Транспорты в Takt v1.4.0"
+  caption="Правая панель SAP: две компактные вкладки «Объекты» и «Транспорты» без старой панели одобрений."
 />
 
 ### 2. «Подтверждённые»
@@ -57,10 +57,10 @@
 - В шапке доступны переходы в **ABAP Unit**, **«Где используется»** и кнопка **«В чат агенту»**, вставляющая точную ссылку на класс или конкретный метод.
 
 <TaktRealScreenshot
-  light-src="/media/hero/hero-04-outline-light.webp"
-  dark-src="/media/hero/hero-04-outline-dark.webp"
-  alt="Инспектор Структура класса ZCL_ORDER_SERVICE рядом с чатом в Takt"
-  caption="«Структура класса» ZCL_ORDER_SERVICE: навигатор компонентов слева и сигнатура с исходником метода справа."
+  light-src="/media/hero/hero-03-class-viewer-light.webp"
+  dark-src="/media/hero/hero-03-class-viewer-dark.webp"
+  alt="Единое представление класса рядом с чатом в Takt"
+  caption="Единое представление класса: компактная шапка, навигатор компонентов и исходник метода."
 />
 
 ### «Дампы ST22» (`Все / Мои`)
@@ -72,10 +72,10 @@
 - Клик по дампу открывает подробный разбор исключения, фрагмент исходного кода и стек вызовов с возможностью отправить контекст агенту.
 
 <TaktRealScreenshot
-  light-src="/media/docs/docs-st22-dump-light.webp"
-  dark-src="/media/docs/docs-st22-dump-dark.webp"
-  alt="Экран Дампы ST22 с переключателем Все / Мои и переходом к строке кода"
-  caption="Журнал ошибок «Дампы ST22» в DEV с переключателем «Все / Мои» и переходом к первопричине в коде."
+  light-src="/media/docs/docs-profile-switcher-light.webp"
+  dark-src="/media/docs/docs-profile-switcher-dark.webp"
+  alt="Переключатель SAP-профиля над веткой в Takt"
+  caption="Переключатель SAP-профиля и контура прямо над веткой рабочего дерева."
 />
 
 ### «Где используется», «Таблицы SE16» и «Поиск»
@@ -85,10 +85,10 @@
 - **«Таблицы SE16»:** просмотр определения полей DDIC и выборка записей с фильтрацией (`WHERE`), ограничением числа строк и просмотром полной карточки строки.
 
 <TaktRealScreenshot
-  light-src="/media/docs/docs-sap-panel-search-light.webp"
-  dark-src="/media/docs/docs-sap-panel-search-dark.webp"
-  alt="Поиск объектов в правой панели SAP рядом с чатом"
-  caption="Поиск объектов репозитория в правой панели SAP с фильтрацией по типам и быстрым переходом к исходникам."
+  light-src="/media/docs/docs-se16-table-light.webp"
+  dark-src="/media/docs/docs-se16-table-dark.webp"
+  alt="Инспектор таблиц SE16 в правой панели SAP рядом с чатом"
+  caption="Инспектор таблиц SE16 в правой панели SAP с фильтрацией и просмотром записей."
 />
 
 ## Спокойные уведомления (тосты только об ошибках)

@@ -11,8 +11,8 @@
 - обеспечивает строгую изоляцию: инструменты записи возвращают **план на подтверждение**, а не выполняют прямую активацию в SAP.
 
 <TaktRealScreenshot
-  light-src="/media/docs/docs-mcp-app-chat-light.webp"
-  dark-src="/media/docs/docs-mcp-app-chat-dark.webp"
+  light-src="/media/docs/docs-mcp-app-light.webp"
+  dark-src="/media/docs/docs-mcp-app-dark.webp"
   alt="Сворачиваемая карточка MCP App с предпросмотром таблицы SE16 в чате"
   caption="Интерактивная карточка MCP App прямо в ленте чата: табличный предпросмотр DEV с экспортом и сворачиванием."
 />
