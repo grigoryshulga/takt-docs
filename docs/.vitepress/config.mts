@@ -8,7 +8,7 @@ export default defineConfig({
   base,
   title: 'Takt',
   description:
-    'Агентная среда разработки для SAP: ИИ-агенты, параллельные ветки, построчный Diff, пакетные публикации и полный контроль разработчика.',
+    'Агентная среда разработки для SAP: ИИ-агенты, параллельные ветки, нативные SAP PR, пост-публикационный ATC и полный контроль разработчика.',
   appearance: true,
   cleanUrls: true,
   lastUpdated: false,
@@ -33,7 +33,7 @@ export default defineConfig({
       {
         property: 'og:description',
         content:
-          'Агентная среда разработки для SAP на базе открытого T3 Code: ИИ-агенты, параллельные ветки, построчный Diff и публикация под вашим контролем.',
+          'Агентная среда разработки для SAP на базе открытого T3 Code: ИИ-агенты, нативные SAP PR, пост-публикационный ATC и контроль разработчика.',
       },
     ],
     ['meta', { name: 'twitter:card', content: 'summary' }],
@@ -43,7 +43,7 @@ export default defineConfig({
       {
         name: 'twitter:description',
         content:
-          'Агентная среда разработки для SAP на базе открытого T3 Code: ИИ-агенты, параллельные ветки, построчный Diff и публикация под вашим контролем.',
+          'Агентная среда разработки для SAP на базе открытого T3 Code: ИИ-агенты, нативные SAP PR, пост-публикационный ATC и контроль разработчика.',
       },
     ],
   ],
@@ -70,9 +70,9 @@ export default defineConfig({
         items: [
           { text: 'Быстрый старт', link: '/guide/getting-started' },
           { text: 'Задача от А до Я', link: '/guide/walkthrough' },
-          { text: 'Безопасный цикл разработки', link: '/guide/workflow' },
-          { text: 'Панель SAP и инспекторы', link: '/guide/sap-panel' },
-          { text: 'Форматтер и правила кода', link: '/guide/mcp-and-skills' },
+          { text: 'Рабочий цикл и SAP PR', link: '/guide/workflow' },
+          { text: 'Панель SAP и просмотрщики', link: '/guide/sap-panel' },
+          { text: 'MCP Apps, форматтер и навыки', link: '/guide/mcp-and-skills' },
           { text: 'Архитектура и безопасность', link: '/guide/architecture' },
         ],
       },

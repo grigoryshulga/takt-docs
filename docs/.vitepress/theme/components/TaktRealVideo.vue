@@ -23,6 +23,7 @@ onMounted(() => {
         v-if="!reducedMotion"
         :src="withBase(props.videoSrc)"
         :poster="withBase(props.posterSrc)"
+        :aria-label="props.alt"
         autoplay
         loop
         muted

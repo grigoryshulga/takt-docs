@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onBeforeUnmount, ref } from 'vue'
 
 interface PromptCard {
   id: string
@@ -15,11 +15,11 @@ const props = withDefaults(
   {
     items: () => [
       {
-        id: 'batch-struct',
-        title: 'Структура, интерфейс и класс одним пакетом',
+        id: 'sap-pr-atc',
+        title: 'DDIC, интерфейс и класс через SAP PR',
         prompt:
-          'Добавь поле NET_WEIGHT в ZTASK_DOCUMENT_ITEM_S, обнови ZIF_TASK_DOCUMENT и ZCL_ORDER_SERVICE. Отформатируй только изменённые строки и собери единый пакет для LT-4821.',
-        meta: 'Форматирование · Проверка · Единый запрос',
+          'Добавь поле NET_WEIGHT в ZTASK_DOCUMENT_ITEM_S, обнови ZIF_TASK_DOCUMENT и ZCL_ORDER_SERVICE. Отформатируй только изменённые строки и отправь коммит в SAP PR для LT-4821. После активации в DEV запусти пост-ATC и ABAP Unit.',
+        meta: 'SAP PR · Пост-ATC · ABAP Unit',
       },
       {
         id: 'st22-fix',
@@ -47,6 +47,9 @@ async function copyPrompt(item: PromptCard) {
     // Fallback ignored if clipboard unavailable
   }
 }
+onBeforeUnmount(() => {
+  if (timer) clearTimeout(timer)
+})
 </script>
 
 <template>

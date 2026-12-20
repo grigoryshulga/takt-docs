@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { Menu, Moon, Sun, X } from 'lucide-vue-next'
-import TaktMiterMark from './TaktMiterMark.vue'
+import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
 
 const { isDark } = useData()
 const menuOpen = ref(false)
@@ -49,7 +49,7 @@ function closeMenu() {
       </div>
 
       <div class="takt-lnav__right">
-        <a :href="withBase('/changelog')" class="takt-lnav__version">v1.3.4</a>
+        <a :href="withBase('/changelog')" class="takt-lnav__version">{{ TAKT_VERSION }}</a>
 
         <button
           type="button"
@@ -63,7 +63,7 @@ function closeMenu() {
         </button>
 
         <a
-          href="https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.3.4-t3.0.1.16"
+          :href="TAKT_RELEASES_URL"
           target="_blank"
           rel="noopener noreferrer"
           class="takt-lnav__cta"
@@ -94,7 +94,7 @@ function closeMenu() {
           {{ item.label }}
         </a>
         <div class="takt-lnav__drawer-foot">
-          <span class="takt-lnav__drawer-ver">v1.3.4</span>
+          <span class="takt-lnav__drawer-ver">{{ TAKT_VERSION }}</span>
           <a :href="withBase('/guide/getting-started')" class="takt-lnav__drawer-cta" @click="closeMenu">
             Быстрый старт →
           </a>
