@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { ArrowRight, ArrowUpRight } from 'lucide-vue-next'
+import { TAKT_RELEASES_URL } from '../releaseMeta'
 
 const { isDark } = useData()
 
@@ -29,12 +30,12 @@ interface HeroTab {
 
 const tabs: HeroTab[] = [
   {
-    id: 'batch-diff',
-    label: 'Пакет и отличия',
-    meta: 'Пакет LT-4821 · E01K900142 · построчная проверка в DEV',
+    id: 'sap-pr-diff',
+    label: 'SAP PR и Diff',
+    meta: 'SAP PR · E01K900142 · построчная проверка и пост-ATC в DEV',
     lightSrc: '/media/hero/hero-01-batch-diff-light.webp',
     darkSrc: '/media/hero/hero-01-batch-diff-dark.webp',
-    alt: 'Рабочее окно Takt: пакет LT-4821, транспорт E01K900142 и построчный Diff в DEV',
+    alt: 'Рабочее окно Takt: нативный SAP PR, транспорт E01K900142 и построчный Diff в DEV',
     hotspots: [
       {
         id: 'worktree-cts',
@@ -43,8 +44,8 @@ const tabs: HeroTab[] = [
         w: 18.2,
         h: 7.6,
         side: 'right',
-        title: 'Изолированная задача и транспорт',
-        body: 'Каждая задача открывается в собственной ветке Git и сразу привязана к запросу E01K900142. Параллельные задачи не пересекаются и не перезаписывают файлы друг друга.',
+        title: 'Ветка, профиль треда и транспорт',
+        body: 'Каждая задача открывается в своей ветке Git с привязкой SAP-профиля (переключается без перезапуска) и запроса E01K900142.',
       },
       {
         id: 'composer-model',
@@ -55,7 +56,7 @@ const tabs: HeroTab[] = [
         side: 'right',
         vAlign: 'bottom',
         title: 'Любая модель и уровень прав',
-        body: 'Выбирайте агента, режим контроля и голосовой ввод прямо в окне задачи. Модель можно переключить посреди диалога без потери контекста.',
+        body: 'Выбирайте агента, режим контроля и встроенные навыки skill://takt прямо в окне задачи. Модель переключается без потери контекста.',
       },
       {
         id: 'sap-env',
@@ -65,8 +66,8 @@ const tabs: HeroTab[] = [
         h: 3.9,
         side: 'left',
         vAlign: 'top',
-        title: 'Контур DEV и быстрые инспекторы',
-        body: 'В шапке панели всегда видна активная система разработки, а рядом в один клик открываются поиск по репозиторию SAP и журнал дампов ST22.',
+        title: 'Контур DEV и быстрые просмотрщики',
+        body: 'В шапке панели всегда виден активный контур DEV, а рядом открываются поиск по репозиторию SAP, ST22 и Settings / SAP.',
       },
       {
         id: 'diff-mode',
@@ -75,19 +76,19 @@ const tabs: HeroTab[] = [
         w: 12.4,
         h: 3.9,
         side: 'left',
-        title: 'Построчный Diff и полный контекст',
-        body: 'Переключайтесь между компактным построчным видом и сплит-сравнением. Замечание к любой строке кода сразу уходит агенту на доработку.',
+        title: 'Построчный Diff и follow-up коммиты',
+        body: 'Переключайтесь между единым и разделённым Diff. Замечание к строке уходит агенту и возвращается follow-up коммитом в тот же SAP PR.',
       },
       {
-        id: 'approve-btn',
+        id: 'merge-pr-btn',
         x: 86.0,
         y: 94.3,
         w: 12.8,
         h: 4.4,
         side: 'left',
         vAlign: 'bottom',
-        title: 'Активация только после вашего «Да»',
-        body: 'Агент никогда не записывает код в SAP самостоятельно. Кнопка разблокируется после просмотра отличий, а зависимые объекты проверяются строго по порядку.',
+        title: 'Слияние SAP PR только человеком',
+        body: 'Агент готовит коммиты через sap_pr_commit, а активация в DEV выполняется только вашим действием. Пост-ATC запускается уже по активному коду.',
       },
     ],
   },
@@ -139,17 +140,17 @@ const tabs: HeroTab[] = [
         h: 11.5,
         side: 'right',
         title: 'Диагностика и ABAP Unit в одном чате',
-        body: 'Агент сам находит первопричину исключения, вносит точечную правку и прогоняет модульные тесты ABAP Unit до публикации в DEV.',
+        body: 'Агент сам находит первопричину исключения, готовит точечный фикс через SAP PR и после активации в DEV прогоняет модульные тесты ABAP Unit.',
       },
     ],
   },
   {
     id: 'transport',
-    label: 'Сводка и перенос',
-    meta: 'Транспорт E01K900142 · статусы контуров DEV → TEST → PRD',
+    label: 'Транспорты и ATC',
+    meta: 'Вкладка «Транспорты» · E01K900142 · DEV → TEST → PRD',
     lightSrc: '/media/hero/hero-03-transport-light.webp',
     darkSrc: '/media/hero/hero-03-transport-dark.webp',
-    alt: 'Сводка по транспортному запросу E01K900142 и статусы DEV → TEST → PRD',
+    alt: 'Вкладка Транспорты с запросом E01K900142, пост-ATC и статусами DEV → TEST → PRD',
     hotspots: [
       {
         id: 'overlap-radar',
@@ -163,15 +164,15 @@ const tabs: HeroTab[] = [
         body: 'Если две параллельные задачи затрагивают один объект SAP, Takt предупреждает об этом заранее — ещё до конфликта в транспортном запросе.',
       },
       {
-        id: 'copy-summary',
+        id: 'post-atc-rerun',
         x: 87.0,
         y: 29.7,
         w: 11.6,
         h: 3.6,
         side: 'left',
         vAlign: 'top',
-        title: 'Готовая сводка для тикета',
-        body: 'Копирует аккуратный Markdown-отчёт с контуром, номером транспортного запроса и списком изменённых объектов для задачи или передачи в тест.',
+        title: 'Пост-ATC с тем же вариантом',
+        body: 'После исправлений follow-up коммитом в тот же SAP PR повторный прогон ATC выполняется автоматически тем же вариантом проверки.',
       },
       {
         id: 'stms-chain',
@@ -191,18 +192,18 @@ const tabs: HeroTab[] = [
         h: 17.5,
         side: 'left',
         vAlign: 'bottom',
-        title: 'Шкала публикаций без шума в Git',
-        body: 'Каждая итерация сохраняется локально без засорения git status. Можно посмотреть отличия отдельного шага или суммарный Diff с начала задачи.',
+        title: 'Локальная история без шума в Git',
+        body: 'Каждая итерация сохраняется внутри .git/sap-ade-publications и не засоряет git status. Можно сравнить отдельный шаг или весь PR.',
       },
     ],
   },
   {
     id: 'outline',
-    label: 'Структура класса',
-    meta: 'Обзор ZCL_ORDER_SERVICE · поиск мест использования рядом с чатом',
+    label: 'Обзор класса',
+    meta: 'Unified Class Viewer · ZCL_ORDER_SERVICE рядом с чатом',
     lightSrc: '/media/hero/hero-04-outline-light.webp',
     darkSrc: '/media/hero/hero-04-outline-dark.webp',
-    alt: 'Структура класса ZCL_ORDER_SERVICE и граф мест использования в Takt',
+    alt: 'Unified Class Viewer для ZCL_ORDER_SERVICE рядом с чатом в Takt',
     hotspots: [
       {
         id: 'outline-actions',
@@ -283,8 +284,8 @@ function onTabKeydown(event: KeyboardEvent) {
           для SAP
         </h1>
         <p class="takt-hero__lead">
-          Полноценная среда на базе открытого T3 Code: ваши ИИ-агенты, параллельные ветки и
-          встроенные инструменты — дополненные безопасной работой с SAP под вашим контролем.
+          Среда на базе открытого T3 Code: нативные SAP PR, пост-публикационный ATC, единый просмотр
+          классов и таблиц SE16/DDIC, ваши ИИ-агенты и полный контроль разработчика.
         </p>
 
         <div class="takt-hero__actions">
@@ -293,12 +294,12 @@ function onTabKeydown(event: KeyboardEvent) {
             <ArrowRight :size="14" :stroke-width="2" />
           </a>
           <a
-            href="https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.3.4-t3.0.1.16"
+            :href="TAKT_RELEASES_URL"
             target="_blank"
             rel="noopener noreferrer"
             class="takt-hero__secondary"
           >
-            <span>Скачать v1.3.4</span>
+            <span>Релизы Takt</span>
             <ArrowUpRight :size="15" :stroke-width="1.8" />
           </a>
         </div>
@@ -343,6 +344,7 @@ function onTabKeydown(event: KeyboardEvent) {
             :key="`${tab.id}-${isDark ? 'dark' : 'light'}`"
             :src="getImageSrc(tab)"
             :alt="tab.alt"
+            :aria-hidden="activeIndex !== index"
             width="2400"
             height="1440"
             :loading="index === 0 ? 'eager' : 'lazy'"

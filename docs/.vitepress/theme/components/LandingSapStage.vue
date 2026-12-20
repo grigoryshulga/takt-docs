@@ -6,36 +6,41 @@ interface SapChapter {
   num: string
   title: string
   body: string
-  videoSrc: string
+  videoSrc?: string
   posterSrc: string
+  posterAlt?: string
 }
 
 const chapters: SapChapter[] = [
   {
     num: '01',
-    title: 'Ни одной записи в SAP без вашего согласия',
-    body: 'Агент свободно изучает систему, правит локальные файлы и собирает план публикации. Кнопка активации открывается только после того, как вы проверили все отличия построчно — замечание к любой строке сразу уходит агенту на доработку.',
-    videoSrc: '/media/sap/sap-01-approval.mp4',
-    posterSrc: '/media/sap/sap-01-approval.png',
+    title: 'Нативный SAP PR и пост-публикационный ATC',
+    body: 'Агент отправляет изменения коммитом в нативный SAP PR (фильтр «SAP PR»). Вы смотрите построчный Diff и сами подтверждаете слияние в DEV без предварительного ATC-блока; пост-ATC сразу проверяет активный код, замечания закрываются follow-up коммитом в тот же PR, а политика off / warn / block ограничивает только дальнейшее продвижение.',
+    // #143 video slot: sap-01 <- 03_native_sap_pr_atc_v140 (1920x1080)
+    posterSrc: '/media/docs/docs-sap-pr-dark.webp',
+    posterAlt: 'Нативный SAP PR со статусами проверок и Diff в Takt v1.4.0',
   },
   {
     num: '02',
-    title: 'Связанные объекты активируются в верном порядке',
-    body: 'Структуры словаря данных, интерфейсы и классы собираются в один пакет и один транспортный запрос. Takt сначала активирует структуру, а зависимый класс проверяет сразу после — без ложных ошибок синтаксиса.',
+    title: 'Unified Class Viewer в одном окне',
+    body: 'Секции, методы, атрибуты и интерфейсы ABAP-класса собраны в едином компактном представлении без лишних переключений. Фильтры по области видимости, таблица параметров и исходник метода работают рядом с чатом.',
+    // #143 video slot: sap-02 <- 01_class_view_v140 (1920x1080, replaces file in-place)
     videoSrc: '/media/sap/sap-02-dependency-order.mp4',
     posterSrc: '/media/sap/sap-02-dependency-order.png',
   },
   {
     num: '03',
-    title: 'Точечная работа со старым кодом без шума в истории',
-    body: 'В историческом классе на тысячу строк выравниваются только ваши изменённые строки и новые запросы к БД. Остальной код остаётся нетронутым — история версий и код-ревью остаются идеально чистыми.',
+    title: 'Обновлённый просмотр таблиц SE16 и DDIC',
+    body: 'Переключайтесь между определением полей, доменов и структур DDIC и выборкой данных SE16 с фильтрацией WHERE, лимитом строк и управлением колонками — без переключения в SAP GUI.',
+    // #143 video slot: sap-03 <- 02_ddic_table_v140 (1920x1080, replaces file in-place)
     videoSrc: '/media/sap/sap-03-legacy-diff.mp4',
     posterSrc: '/media/sap/sap-03-legacy-diff.png',
   },
   {
     num: '04',
-    title: 'Радар пересечений, ошибки ST22 и ABAP Unit рядом',
-    body: 'Каждая задача привязана к своей ветке и запросу. Если две параллельные задачи затрагивают один объект SAP, Takt предупредит заранее, а дампы ST22, таблицы SE16 и модульные тесты открываются прямо из чата.',
+    title: 'Минималистичные интерактивные MCP Apps',
+    body: 'Таблицы SE16, наборы данных, результаты ATC и статусы транспортов рендерятся компактно прямо в чате без тяжёлых обёрток — с тонкой рамкой, быстрым сворачиванием и поддержкой светлой и тёмной тем.',
+    // #143 video slot: sap-04 <- 04_minimal_mcp_apps_v140 (1920x1080, replaces file in-place)
     videoSrc: '/media/sap/sap-04-radar-st22-unit.mp4',
     posterSrc: '/media/sap/sap-04-radar-st22-unit.png',
   },
@@ -56,8 +61,8 @@ onMounted(() => {
       <div class="takt-sap__head">
         <h2 class="takt-sap__title">Сделано для реальной разработки в SAP</h2>
         <p class="takt-sap__lead">
-          Безопасная публикация, порядок активации, бережная работа со старым кодом и встроенная
-          диагностика — без переключений в SAP GUI.
+          Нативные SAP PR, пост-публикационный ATC, Unified Class Viewer, таблицы SE16/DDIC и
+          минималистичные MCP Apps — без переключений в SAP GUI.
         </p>
       </div>
 
@@ -69,6 +74,7 @@ onMounted(() => {
             :class="['takt-sap__item', { 'is-active': activeIndex === idx }]"
           >
             <button
+              :id="`sap-stage-tab-${chapter.num}`"
               type="button"
               role="tab"
               :aria-selected="activeIndex === idx"
@@ -99,13 +105,15 @@ onMounted(() => {
           class="takt-sap__obsidian"
           role="tabpanel"
           :id="`sap-stage-panel-${activeChapter.num}`"
+          :aria-labelledby="`sap-stage-tab-${activeChapter.num}`"
         >
           <Transition name="takt-stage-fade" mode="out-in">
             <video
-              v-if="!reducedMotion"
+              v-if="activeChapter.videoSrc && !reducedMotion"
               :key="activeChapter.videoSrc"
               :src="withBase(activeChapter.videoSrc)"
               :poster="withBase(activeChapter.posterSrc)"
+              :aria-label="activeChapter.posterAlt || activeChapter.title"
               autoplay
               loop
               muted
@@ -117,7 +125,7 @@ onMounted(() => {
               v-else
               :key="activeChapter.posterSrc"
               :src="withBase(activeChapter.posterSrc)"
-              :alt="activeChapter.title"
+              :alt="activeChapter.posterAlt || activeChapter.title"
               class="takt-sap__video"
             />
           </Transition>
@@ -308,7 +316,7 @@ onMounted(() => {
   position: relative;
   flex: 1;
   max-width: 696px;
-  aspect-ratio: 1392 / 888;
+  aspect-ratio: 16 / 9;
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background-color: #0d0d0c;

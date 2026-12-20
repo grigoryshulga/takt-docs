@@ -26,26 +26,26 @@ const views: GalleryView[] = [
   {
     id: 'sap-panel',
     label: 'Панель SAP',
-    caption: 'Очередь пакета LT-4821 · Радар пересечений · Отложенная проверка',
+    caption: 'Вкладки «Объекты» и «Транспорты», активный профиль треда и быстрая диагностика',
     lightSrc: '/media/docs/docs-sap-panel-light.webp',
     darkSrc: '/media/docs/docs-sap-panel-dark.webp',
-    alt: 'Правая панель SAP с очередью пакета LT-4821, радаром пересечений и отложенной проверкой',
+    alt: 'Правая панель SAP со вкладками Объекты и Транспорты и активным профилем треда',
   },
   {
     id: 'diff-comment',
     label: 'Комментарий в Diff',
-    caption: 'Inline-замечание к строке ABAP с отправкой агенту на доработку',
+    caption: 'Inline-замечание к строке ABAP с отправкой follow-up коммита в тот же SAP PR',
     lightSrc: '/media/docs/docs-diff-comment-light.webp',
     darkSrc: '/media/docs/docs-diff-comment-dark.webp',
-    alt: 'Комментарий к строке в Diff ABAP с кнопкой отправки агенту на доработку',
+    alt: 'Комментарий к строке в Diff ABAP с отправкой агенту на доработку',
   },
   {
     id: 'se16-table',
-    label: 'Таблицы SE16',
-    caption: 'Просмотр табличных данных DEV прямо внутри панели Takt',
+    label: 'Таблицы SE16 / DDIC',
+    caption: 'Обновлённый просмотр таблиц, полей и структур DDIC в контуре DEV',
     lightSrc: '/media/docs/docs-se16-table-light.webp',
     darkSrc: '/media/docs/docs-se16-table-dark.webp',
-    alt: 'Инспектор табличных данных SE16 в системе DEV внутри Takt',
+    alt: 'Обновлённый просмотрщик таблиц SE16 и структур DDIC в контуре DEV внутри Takt',
   },
   {
     id: 'st22-dump',
@@ -71,9 +71,11 @@ function getSrc(view: GalleryView) {
       <button
         v-for="(view, idx) in views"
         :key="view.id"
+        :id="`dgal-tab-${view.id}`"
         type="button"
         role="tab"
         :aria-selected="activeIndex === idx"
+        :aria-controls="`dgal-panel-${view.id}`"
         :class="['takt-dgal__tab', { 'is-active': activeIndex === idx }]"
         @click="activeIndex = idx"
       >
@@ -82,12 +84,18 @@ function getSrc(view: GalleryView) {
       </button>
     </div>
 
-    <div class="takt-dgal__frame" role="tabpanel">
+    <div
+      class="takt-dgal__frame"
+      role="tabpanel"
+      :id="`dgal-panel-${activeView.id}`"
+      :aria-labelledby="`dgal-tab-${activeView.id}`"
+    >
       <img
         v-for="(view, idx) in views"
         :key="`${view.id}-${isDark ? 'dark' : 'light'}`"
         :src="getSrc(view)"
         :alt="view.alt"
+        :aria-hidden="activeIndex !== idx"
         width="1440"
         height="900"
         :loading="idx === activeIndex ? 'eager' : 'lazy'"

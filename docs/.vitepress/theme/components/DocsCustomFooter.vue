@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useRoute, withBase } from 'vitepress'
 import TaktMiterMark from './TaktMiterMark.vue'
+import { TAKT_VERSION } from '../releaseMeta'
 
 const route = useRoute()
 
@@ -19,10 +20,10 @@ const isChangelog = computed(() => route.path.includes('/changelog'))
       <div class="takt-docs-footer-left">
         <TaktMiterMark :size="18" variant="auto" />
         <span v-if="isChangelog">
-          Takt Docs &nbsp;·&nbsp; История обновлений &nbsp;·&nbsp; Форк открытого T3 Code (MIT) &nbsp;·&nbsp; v1.3.4
+          Takt Docs &nbsp;·&nbsp; История обновлений &nbsp;·&nbsp; Форк открытого T3 Code (MIT) &nbsp;·&nbsp; {{ TAKT_VERSION }}
         </span>
         <span v-else>
-          Takt Docs &nbsp;·&nbsp; Форк открытого T3 Code (MIT) &nbsp;·&nbsp; v1.3.4
+          Takt Docs &nbsp;·&nbsp; Форк открытого T3 Code (MIT) &nbsp;·&nbsp; {{ TAKT_VERSION }}
         </span>
       </div>
 
