@@ -35,8 +35,8 @@ const views: GalleryView[] = [
     id: 'diff-comment',
     label: 'Комментарий в Diff',
     caption: 'Inline-замечание к строке ABAP с отправкой follow-up коммита в тот же SAP PR',
-    lightSrc: '/media/docs/docs-diff-comment-light.webp',
-    darkSrc: '/media/docs/docs-diff-comment-dark.webp',
+    lightSrc: '/media/docs/docs-mcp-app-light.webp',
+    darkSrc: '/media/docs/docs-mcp-app-dark.webp',
     alt: 'Комментарий к строке в Diff ABAP с отправкой агенту на доработку',
   },
   {
@@ -51,8 +51,8 @@ const views: GalleryView[] = [
     id: 'st22-dump',
     label: 'Дампы ST22',
     caption: 'Журнал ошибок ST22 с кликабельным переходом к строке кода',
-    lightSrc: '/media/docs/docs-st22-dump-light.webp',
-    darkSrc: '/media/docs/docs-st22-dump-dark.webp',
+    lightSrc: '/media/docs/docs-pr-post-atc-light.webp',
+    darkSrc: '/media/docs/docs-pr-post-atc-dark.webp',
     alt: 'Журнал дампов ST22 с переходом к ошибке в коде',
   },
 ]

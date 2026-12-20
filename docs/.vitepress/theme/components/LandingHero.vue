@@ -33,8 +33,8 @@ const tabs: HeroTab[] = [
     id: 'sap-pr-diff',
     label: 'SAP PR и Diff',
     meta: 'SAP PR · E01K900142 · построчная проверка и пост-ATC в DEV',
-    lightSrc: '/media/hero/hero-01-batch-diff-light.webp',
-    darkSrc: '/media/hero/hero-01-batch-diff-dark.webp',
+    lightSrc: '/media/hero/hero-01-sap-objects-light.webp',
+    darkSrc: '/media/hero/hero-01-sap-objects-dark.webp',
     alt: 'Рабочее окно Takt: нативный SAP PR, транспорт E01K900142 и построчный Diff в DEV',
     hotspots: [
       {
@@ -96,8 +96,8 @@ const tabs: HeroTab[] = [
     id: 'st22',
     label: 'Дампы ST22',
     meta: 'Журнал ошибок ST22 · разбор CX_SY_ZERODIVIDE и переход в код',
-    lightSrc: '/media/hero/hero-02-st22-light.webp',
-    darkSrc: '/media/hero/hero-02-st22-dark.webp',
+    lightSrc: '/media/hero/hero-02-sap-transports-light.webp',
+    darkSrc: '/media/hero/hero-02-sap-transports-dark.webp',
     alt: 'Встроенный инспектор дампов ST22 в Takt с разбором CX_SY_ZERODIVIDE',
     hotspots: [
       {
@@ -148,8 +148,8 @@ const tabs: HeroTab[] = [
     id: 'transport',
     label: 'Транспорты и ATC',
     meta: 'Вкладка «Транспорты» · E01K900142 · DEV → TEST → PRD',
-    lightSrc: '/media/hero/hero-03-transport-light.webp',
-    darkSrc: '/media/hero/hero-03-transport-dark.webp',
+    lightSrc: '/media/hero/hero-03-class-viewer-light.webp',
+    darkSrc: '/media/hero/hero-03-class-viewer-dark.webp',
     alt: 'Вкладка Транспорты с запросом E01K900142, пост-ATC и статусами DEV → TEST → PRD',
     hotspots: [
       {
@@ -201,8 +201,8 @@ const tabs: HeroTab[] = [
     id: 'outline',
     label: 'Обзор класса',
     meta: 'Unified Class Viewer · ZCL_ORDER_SERVICE рядом с чатом',
-    lightSrc: '/media/hero/hero-04-outline-light.webp',
-    darkSrc: '/media/hero/hero-04-outline-dark.webp',
+    lightSrc: '/media/hero/hero-04-pr-post-atc-light.webp',
+    darkSrc: '/media/hero/hero-04-pr-post-atc-dark.webp',
     alt: 'Unified Class Viewer для ZCL_ORDER_SERVICE рядом с чатом в Takt',
     hotspots: [
       {

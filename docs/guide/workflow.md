@@ -12,8 +12,8 @@
 
 <!-- #143 video slot: <TaktRealVideo> sap-01 (03_native_sap_pr_atc_v140, 1920x1080) -->
 <TaktRealScreenshot
-  light-src="/media/docs/docs-sap-pr-light.webp"
-  dark-src="/media/docs/docs-sap-pr-dark.webp"
+  light-src="/media/docs/docs-pr-post-atc-light.webp"
+  dark-src="/media/docs/docs-pr-post-atc-dark.webp"
   alt="Нативный SAP PR с фильтром SAP PR, Diff и статусами пост-ATC в Takt"
   caption="Нативный SAP PR: построчный Diff, история коммитов, статус пост-публикационного ATC и слияние только по действию разработчика."
 />
