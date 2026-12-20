@@ -10,12 +10,11 @@
 4. **Ревью Diff и ручное слияние:** разработчик открывает панель Pull Request с фильтром **`SAP PR`**, проверяет Diff и подтверждает слияние в `DEV`. Инструмент `sap_pr_merge` агентам намеренно недоступен.
 5. **Пост-публикационный ATC и ABAP Unit:** сразу после активации в `DEV` запускается ATC по живому коду в SAP, затем выполняются модульные тесты `sap_run_unit_tests`.
 
-<!-- #143 video slot: <TaktRealVideo> sap-01 (03_native_sap_pr_atc_v140, 1920x1080) -->
-<TaktRealScreenshot
-  light-src="/media/docs/docs-pr-post-atc-light.webp"
-  dark-src="/media/docs/docs-pr-post-atc-dark.webp"
-  alt="Нативный SAP PR с фильтром SAP PR, Diff и статусами пост-ATC в Takt"
-  caption="Нативный SAP PR: построчный Diff, история коммитов, статус пост-публикационного ATC и слияние только по действию разработчика."
+<TaktRealVideo
+  video-src="/media/sap/sap-01-approval.mp4"
+  poster-src="/media/sap/sap-01-approval.png"
+  alt="Нативный SAP PR с фильтром SAP PR, Diff и статусами пост-ATC в Takt v1.4.0"
+  caption="Нативный SAP PR: построчный Diff, ручное подтверждение слияния в DEV и проверка пост-публикационного ATC."
 />
 
 ## Пост-публикационный ATC и политика `off` / `warn` / `block` {#post-publish-atc}
@@ -26,6 +25,13 @@
 - **Автоматическая проверка после активации:** сразу после записи Takt запускает ATC по активному коду в SAP.
 - **Цикл исправлений в том же SAP PR:** если найдены замечания, агент отправляет **follow-up commit** в тот же PR; после повторной активации ATC автоматически **перепроверяет код тем же вариантом**.
 - **Порог и действие (`Settings / SAP → Проверки SAP PR`):** задаются порог (`Выкл` / `P1` / `P2` / `P3`) и реакция (`Предупреждение` / `Блок`).
+
+<TaktRealScreenshot
+  light-src="/media/docs/docs-pr-post-atc-light.webp"
+  dark-src="/media/docs/docs-pr-post-atc-dark.webp"
+  alt="Нативный SAP PR с фильтром SAP PR, Diff и статусами пост-ATC в Takt"
+  caption="Карточка SAP PR со статусом пост-публикационного ATC в светлой и тёмной темах."
+/>
 
 | Политика | Поведение при замечаниях пост-ATC |
 | --- | --- |
