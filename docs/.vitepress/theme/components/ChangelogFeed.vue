@@ -21,10 +21,37 @@ const releases: ReleaseItem[] = [
   {
     version: TAKT_VERSION,
     subtitle: 'Актуальная версия',
+    meta: 'Takt 1.4.1  ·  Sidecar v1.4.3  ·  SAP PR  ·  Class Parameters  ·  Remote Profiles',
+    title: 'Takt 1.4.1: параметры методов классов, diff из steps, статус «Одобрено» в SAP PR и переключатель remote-профиля',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.4.1-t3.0.1.16',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Fixed',
+        items: [
+          'Статус «Одобрено» в SAP PR: нормализованы актёры ревью в адаптере, чтобы после подтверждения одобрения вместо серой кнопки «Одобрить» отображался статус «Одобрено».',
+          'Параметры методов в Unified Class Viewer: в sidecar v1.4.3 добавлено обогащение голых деклараций методов и событий из исходников CLAS и INTF (DEV / TEST / PRD) с graceful fallback.',
+          'Diff, схема steps и метаданные SAP PR: извлечение diff и touchedObjects из steps[], строгая валидация схемы до коммита и обновление title/body при повторном коммите.',
+          'Создание подзадачи транспорта без ложного preflight: пропущена проверка OWN_TASK_REQUIRED для sap_create_transport_task и добавлена клиентская идемпотентность.',
+          'Stacked PR и дедупликация уведомлений: проверка syntax_arch для дочерних PR отложена до мержа родителя, повторные уведомления о провале проверок PR дедуплицируются в UI и sidecar.',
+          'Переключатель SAP-профиля на remote-окружениях: восстановлены загрузка статуса и scope настроек для переключателя профиля треда на подключённых remote-окружениях.',
+        ],
+      },
+      {
+        heading: 'Changed',
+        items: [
+          'Sidecar и контракты обновлены до takt-core v1.4.3 (включая встроенный skillsbundle v1.4.3).',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v1.4.0',
+    subtitle: 'Предыдущая версия',
     meta: 'Takt 1.4.0  ·  Native SAP PR  ·  Post-Publish ATC  ·  Thread Profile  ·  Unified Class & SE16',
     title: 'Takt 1.4.0: нативные SAP PR, пост-публикационный ATC, профиль треда, Unified Class Viewer и минималистичные MCP Apps',
     releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.4.0-t3.0.1.16',
-    isCurrent: true,
+    isCurrent: false,
     sections: [
       {
         heading: 'Added',
