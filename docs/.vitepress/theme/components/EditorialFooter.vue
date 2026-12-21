@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
 import TaktMiterMark from './TaktMiterMark.vue'
+import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
 </script>
 
 <template>
@@ -23,12 +24,12 @@ import TaktMiterMark from './TaktMiterMark.vue'
             Быстрый старт →
           </a>
           <a
-            href="https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.3.4-t3.0.1.16"
+            :href="TAKT_RELEASES_URL"
             target="_blank"
             rel="noopener noreferrer"
             class="takt-efoot__secondary-link"
           >
-            Скачать v1.3.4 ↗
+            Релизы на GitHub ↗
           </a>
         </div>
         <p class="takt-efoot__cta-meta">Linux · Windows &nbsp;·&nbsp; Открытый код (MIT)</p>
@@ -52,7 +53,7 @@ import TaktMiterMark from './TaktMiterMark.vue'
         </p>
         <div class="takt-efoot__status">
           <span class="takt-efoot__status-dot" aria-hidden="true" />
-          <span>v1.3.4 · Актуальный релиз · DEV / TEST / PRD</span>
+          <span>{{ TAKT_VERSION }} · Актуальная документация · DEV / TEST / PRD</span>
         </div>
       </div>
 
@@ -76,7 +77,7 @@ import TaktMiterMark from './TaktMiterMark.vue'
                 Основа T3 Code ↗
               </a>
             </li>
-            <li><a :href="withBase('/t3code/')">Документация T3 Code ↗</a></li>
+            <li><a :href="withBase('/t3code/')">Документация T3 Code</a></li>
             <li><a :href="withBase('/changelog')">История обновлений</a></li>
           </ul>
         </div>
@@ -86,11 +87,11 @@ import TaktMiterMark from './TaktMiterMark.vue'
           <ul class="takt-efoot__col-links">
             <li>
               <a
-                href="https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.3.4-t3.0.1.16"
+                :href="TAKT_RELEASES_URL"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Скачать v1.3.4 ↗
+                Релизы Takt ↗
               </a>
             </li>
             <li>
@@ -147,7 +148,7 @@ import TaktMiterMark from './TaktMiterMark.vue'
           <p class="takt-efoot__sig-sub">© 2026 Takt &nbsp;·&nbsp; Форк открытого T3 Code (MIT)</p>
         </div>
 
-        <span class="takt-efoot__mobile-sig">v1.3.4 · MIT</span>
+        <span class="takt-efoot__mobile-sig">{{ TAKT_VERSION }} · MIT</span>
       </div>
     </div>
   </footer>

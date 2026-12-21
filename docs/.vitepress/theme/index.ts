@@ -12,6 +12,7 @@ import LandingPage from './components/LandingPage.vue'
 import TaktMiterMark from './components/TaktMiterMark.vue'
 import TaktRealScreenshot from './components/TaktRealScreenshot.vue'
 import TaktRealVideo from './components/TaktRealVideo.vue'
+import { TAKT_VERSION } from './releaseMeta'
 import './custom.css'
 
 export default {
@@ -26,7 +27,7 @@ export default {
             href: withBase('/changelog'),
             title: 'История обновлений Takt',
           },
-          'v1.3.4'
+          TAKT_VERSION
         ),
       'doc-before': () => h(DocsBreadcrumb),
       'layout-bottom': () => h(DocsCustomFooter),
