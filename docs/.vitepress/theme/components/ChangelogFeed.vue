@@ -20,10 +20,10 @@ interface ReleaseItem {
 const releases: ReleaseItem[] = [
   {
     version: TAKT_VERSION,
-    subtitle: 'Целевая версия',
+    subtitle: 'Актуальная версия',
     meta: 'Takt 1.4.0  ·  Native SAP PR  ·  Post-Publish ATC  ·  Thread Profile  ·  Unified Class & SE16',
     title: 'Takt 1.4.0: нативные SAP PR, пост-публикационный ATC, профиль треда, Unified Class Viewer и минималистичные MCP Apps',
-    releaseUrl: TAKT_RELEASES_URL,
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.4.0-t3.0.1.16',
     isCurrent: true,
     sections: [
       {

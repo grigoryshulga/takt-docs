@@ -2,16 +2,15 @@
 
 **Takt** — специализированный форк **T3 Code** для разработки в **SAP ERP** и **SAP EWM**. В состав входят десктопный клиент, встроенный Go sidecar **`sap-ade-core`**, MCP-сервер `sap-ade` и библиотека встроенных навыков `skill://takt/*`. Работа с кодом идёт в Git worktree, а изменения попадают в SAP через **нативные SAP PR** и ручное подтверждение разработчика.
 
-## Установка клиента
+## Установка клиента (`v1.4.0`)
 
-::: info О релизе `v1.4.0`
-Документация ниже соответствует **Takt v1.4.0**. Актуальные сборки публикуются на **[GitHub Releases](https://github.com/grigoryshulga/takt/releases)**. Последний опубликованный установщик — **`v1.3.4`** (`sap-ade-v1.3.4-t3.0.1.16`, база T3 Code `0.1.16`):
-:::
+Скачайте актуальный релиз **[Takt `v1.4.0` на GitHub Releases](https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.4.0-t3.0.1.16)** (база T3 Code `0.1.16`, со встроенным Go sidecar `sap-ade-core v1.4.2`):
 
-| Платформа | Установочный пакет (`v1.3.4`) | Особенности установки и автообновления |
+| Платформа | Установочный пакет (`v1.4.0`) | Особенности установки и автообновления |
 | --- | --- | --- |
-| **Windows x64** | [`T3-Code-1.3.4-x64.exe`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.3.4-t3.0.1.16/T3-Code-1.3.4-x64.exe) | NSIS-установщик без прав администратора, встроенный `sap-ade-core.exe`, автообновление по `latest.yml`. |
-| **Linux x64** | [`T3-Code-x86_64.AppImage`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.3.4-t3.0.1.16/T3-Code-x86_64.AppImage) · [`T3-Code-1.3.4-amd64.deb`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.3.4-t3.0.1.16/T3-Code-1.3.4-amd64.deb) | Для `.AppImage` выполните `chmod +x` (автообновление через `latest-linux.yml`). Пакет `.deb` добавляет ярлык в меню приложений. |
+| **Windows x64** | [`T3-Code-1.4.0-x64.exe`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.4.0-t3.0.1.16/T3-Code-1.4.0-x64.exe) | NSIS-установщик без прав администратора, встроенный `sap-ade-core.exe`, автообновление по `latest.yml`. |
+| **Linux x64** | [`T3-Code-x86_64.AppImage`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.4.0-t3.0.1.16/T3-Code-x86_64.AppImage) · [`T3-Code-1.4.0-amd64.deb`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.4.0-t3.0.1.16/T3-Code-1.4.0-amd64.deb) | Для `.AppImage` выполните `chmod +x` (автообновление через `latest-linux.yml`). Пакет `.deb` добавляет ярлык в меню приложений. |
+| **macOS arm64** | [`T3-Code-1.4.0-arm64.dmg`](https://github.com/grigoryshulga/takt/releases/download/sap-ade-v1.4.0-t3.0.1.16/T3-Code-1.4.0-arm64.dmg) | Образ Apple Silicon (`.dmg` и `.zip`, опциональная сборка). |
 
 Контрольные суммы лежат рядом с пакетами (`SHA256SUMS-win-x64.txt`, `SHA256SUMS-linux-x64.txt`). Отдельно запускать `sap-ade-core` не нужно — клиент поднимает его на `127.0.0.1` и автоматически передаёт в MCP-конфигурацию агентов и субагентов.
 
