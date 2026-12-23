@@ -21,10 +21,27 @@ const releases: ReleaseItem[] = [
   {
     version: TAKT_VERSION,
     subtitle: 'Актуальная версия',
+    meta: 'Takt 1.4.9  ·  Sidecar v1.4.10  ·  PR Merge  ·  SAP Search',
+    title: 'Takt 1.4.9: надёжное слияние PR и стабильный поиск объектов SAP',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.4.9-t3.0.1.17',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Fixed',
+        items: [
+          'Удержание ожидания при слиянии PR: кнопки слияния и действий PR остаются в состоянии ожидания до получения свежих данных, чтобы не провоцировать повторное нажатие.',
+          'Стабильный поиск в репозитории SAP: исправлено отображение результатов поиска объектов при переключении вкладок репозитория.',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v1.4.8',
+    subtitle: 'Предыдущая версия',
     meta: 'Takt 1.4.8  ·  Sidecar v1.4.10  ·  SAP Sessions  ·  Push Reporting',
     title: 'Takt 1.4.8: надёжные повторы при нехватке SAP-сессий и корректные отчёты о заливке',
     releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.4.8-t3.0.1.17',
-    isCurrent: true,
+    isCurrent: false,
     sections: [
       {
         heading: 'Fixed',
