@@ -21,10 +21,34 @@ const releases: ReleaseItem[] = [
   {
     version: TAKT_VERSION,
     subtitle: 'Актуальная версия',
+    meta: 'Takt 1.4.8  ·  Sidecar v1.4.10  ·  SAP Sessions  ·  Push Reporting',
+    title: 'Takt 1.4.8: надёжные повторы при нехватке SAP-сессий и корректные отчёты о заливке',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.4.8-t3.0.1.17',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Fixed',
+        items: [
+          'Устойчивость к лимиту SAP-сессий: при временной нехватке свободных подключений Takt автоматически выжидает паузу по рекомендации сервера и повторяет запрос вместо мгновенной ошибки.',
+          'Корректная отправка отчётов о заливке: итоги публикаций (включая слияние SAP PR) надёжно доходят до сервера с авторизацией выбранного профиля, а номер отчёта сохраняется для разбора инцидентов.',
+          'Точная версия клиента в запросах: все обращения к серверу SAP теперь передают фактическую версию установленного Takt и единое имя клиента.',
+        ],
+      },
+      {
+        heading: 'Changed',
+        items: [
+          'Ядро и встроенные навыки обновлены до takt-core v1.4.10.',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v1.4.7',
+    subtitle: 'Предыдущая версия',
     meta: 'Takt 1.4.7  ·  Sidecar v1.4.9  ·  SAP PR  ·  CTS  ·  Recovery',
     title: 'Takt 1.4.7: повышенная надёжность публикаций в SAP и защита от повторной записи',
     releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.4.7-t3.0.1.17',
-    isCurrent: true,
+    isCurrent: false,
     sections: [
       {
         heading: 'Fixed',
