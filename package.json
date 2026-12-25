@@ -11,6 +11,9 @@
     "screenshots:generate": "node scripts/generate-screenshots.mjs"
   },
   "devDependencies": {
+    "@floating-ui/dom": "^1.8.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
     "lucide-vue-next": "^0.511.0",
     "playwright-core": "^1.52.0",
     "vitepress": "^1.6.3",

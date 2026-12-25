@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { Check } from 'lucide-vue-next'
-import TaktMiterMark from './TaktMiterMark.vue'
+import { useData, withBase } from 'vitepress'
+
+const { isDark } = useData()
 
 interface ComparisonRow {
   stage: string
@@ -80,20 +81,20 @@ const mobileSummary = [
 </script>
 
 <template>
-  <section id="comparison" class="takt-cmp" data-tint="comparison">
+  <section id="comparison" :class="['takt-cmp', { 'is-dark': isDark }]" data-tint="comparison">
     <div class="takt-cmp__inner">
-      <div class="takt-cmp__head">
-        <h2 class="takt-cmp__title">
-          Почему Takt, а не привычные<br class="takt-cmp__br" />
-          обходные пути
-        </h2>
-        <p class="takt-cmp__lead">
-          Сравнили четыре реальных способа писать ABAP с помощью ИИ — от ручного копирования в чат
-          до единой агентской среды.
-        </p>
+      <div class="takt-cmp__top">
+        <span class="takt-cmp__eyebrow">04 · Сравнение подходов</span>
+        <div class="takt-cmp__head">
+          <h2 class="takt-cmp__title">Как работать с ABAP и ИИ</h2>
+          <p class="takt-cmp__lead">
+            Сравнили четыре реальных способа писать ABAP с помощью ИИ — от ручного копирования в чат
+            до ревью в нативном SAP PR.
+          </p>
+        </div>
       </div>
 
-      <!-- Desktop Borderless Swiss Matrix (Figma 1:8479) -->
+      <!-- Desktop Swiss Comparison Matrix -->
       <div class="takt-cmp__matrix" role="table" aria-label="Сравнение четырёх подходов разработки в SAP">
         <div class="takt-cmp__row takt-cmp__row--header" role="row">
           <div class="takt-cmp__cell takt-cmp__cell--stage" role="columnheader">
@@ -112,10 +113,13 @@ const mobileSummary = [
             <span class="takt-cmp__col-sub">Через ZABAPGIT</span>
           </div>
           <div class="takt-cmp__cell takt-cmp__cell--takt-head" role="columnheader">
-            <span class="takt-cmp__takt-brand">
-              <TaktMiterMark :size="15" variant="auto" />
-              <span class="takt-cmp__takt-name">Takt</span>
-            </span>
+            <img
+              :src="withBase(isDark ? '/logo-dark.svg' : '/logo-light.svg')"
+              alt="Takt"
+              width="52"
+              height="24"
+              class="takt-cmp__takt-logo"
+            />
             <span class="takt-cmp__takt-sub">Единая среда для SAP</span>
           </div>
         </div>
@@ -140,16 +144,17 @@ const mobileSummary = [
           </div>
           <div class="takt-cmp__cell takt-cmp__cell--takt-body" role="cell">
             <span class="takt-cmp__takt-item">
-              <Check :size="14" :stroke-width="2.2" class="takt-cmp__check" aria-hidden="true" />
+              <span class="takt-cmp__dash" aria-hidden="true" />
               <span>{{ row.takt }}</span>
             </span>
           </div>
         </div>
       </div>
 
-      <!-- Mobile Summary View (Figma 1:10977) -->
+      <!-- Mobile Summary View -->
       <div class="takt-cmp__mobile">
-        <h2 class="takt-cmp__mobile-heading">Почему Takt, а не обходные пути</h2>
+        <span class="takt-cmp__eyebrow">04 · Сравнение подходов</span>
+        <h2 class="takt-cmp__mobile-heading">Как работать с ABAP и ИИ</h2>
         <div class="takt-cmp__mobile-list">
           <div
             v-for="(item, idx) in mobileSummary"
@@ -171,7 +176,8 @@ const mobileSummary = [
 <style scoped>
 .takt-cmp {
   width: 100%;
-  padding: 112px 120px;
+  padding: clamp(68px, 7.5vw, 108px) 48px;
+  border-top: 1px solid var(--takt-border-subtle);
 }
 
 .takt-cmp__inner {
@@ -179,34 +185,45 @@ const mobileSummary = [
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 40px;
+}
+
+.takt-cmp__top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.takt-cmp__eyebrow {
+  font-family: var(--takt-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--takt-accent-text);
 }
 
 .takt-cmp__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 40px;
-  transform: translate3d(0, calc(var(--takt-p, 0) * -10px), 0);
-  will-change: transform;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  align-items: end;
+  gap: 36px;
 }
 
 .takt-cmp__title {
   margin: 0;
-  max-width: 600px;
   font-family: var(--takt-font-sans);
-  font-size: 42px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -1.2px;
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
   color: var(--takt-text-primary);
 }
 
 .takt-cmp__lead {
   margin: 0;
-  max-width: 460px;
-  font-size: 15px;
-  line-height: 25px;
+  font-size: 15.5px;
+  line-height: 1.62;
   color: var(--takt-text-secondary);
 }
 
@@ -214,37 +231,39 @@ const mobileSummary = [
   width: 100%;
   display: flex;
   flex-direction: column;
-  transform: translate3d(0, calc(var(--takt-p, 0) * 14px), 0);
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .takt-cmp__head,
-  .takt-cmp__matrix {
-    transform: none !important;
-  }
+  border-bottom: 1px solid var(--takt-border-subtle);
 }
 
 .takt-cmp__row {
   display: grid;
-  grid-template-columns: 172fr 224fr 248fr 232fr 324fr;
+  grid-template-columns: 164fr 220fr 244fr 228fr 344fr;
   border-top: 1px solid var(--takt-border-subtle);
+  transition: background-color 150ms ease;
+}
+
+.takt-cmp__row:not(.takt-cmp__row--header):hover {
+  background-color: rgba(20, 20, 18, 0.018);
+}
+
+.takt-cmp.is-dark .takt-cmp__row:not(.takt-cmp__row--header):hover {
+  background-color: rgba(237, 240, 238, 0.02);
 }
 
 .takt-cmp__row--header {
-  border-top: none;
+  border-top: 1px solid var(--takt-border-subtle);
 }
 
 .takt-cmp__cell {
-  padding: 20px 18px;
+  padding: 19px 18px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .takt-cmp__row--header .takt-cmp__cell {
-  padding-top: 18px;
-  padding-bottom: 18px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  justify-content: center;
 }
 
 .takt-cmp__cell--stage {
@@ -252,60 +271,53 @@ const mobileSummary = [
 }
 
 .takt-cmp__col-muted {
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 18px;
+  font-family: var(--takt-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--takt-text-muted);
 }
 
 .takt-cmp__col-title {
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 18px;
+  font-size: 13.5px;
+  font-weight: 620;
   color: var(--takt-text-primary);
 }
 
 .takt-cmp__col-sub {
   font-size: 12px;
-  line-height: 17px;
   color: var(--takt-text-muted);
 }
 
+/* Monolithic Takt Column: pure tonal sheet + 1px ochre top edge (zero thick borders) */
 .takt-cmp__cell--takt-head {
-  background-color: var(--takt-accent-surface);
-  border-radius: 12px 12px 0 0;
+  background-color: var(--takt-bg-surface);
+  box-shadow: inset 0 1px 0 var(--takt-accent);
 }
 
-.takt-cmp__takt-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.takt-cmp__takt-name {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 22px;
-  letter-spacing: -0.2px;
-  color: var(--takt-accent-text);
+.takt-cmp__takt-logo {
+  display: block;
+  width: auto;
+  height: 21px;
+  align-self: flex-start;
 }
 
 .takt-cmp__takt-sub {
-  font-size: 12px;
-  line-height: 17px;
+  font-family: var(--takt-font-mono);
+  font-size: 11px;
   color: var(--takt-accent-text);
 }
 
 .takt-cmp__stage {
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 18px;
+  font-size: 13.5px;
+  font-weight: 600;
   color: var(--takt-text-primary);
 }
 
 .takt-cmp__meta {
-  font-size: 12px;
-  line-height: 17px;
+  font-size: 13px;
+  line-height: 1.52;
   color: var(--takt-text-secondary);
 }
 
@@ -313,38 +325,41 @@ const mobileSummary = [
   background-color: var(--takt-bg-surface);
 }
 
-.takt-cmp__row.is-last .takt-cmp__cell--takt-body {
-  border-radius: 0 0 12px 12px;
-}
-
 .takt-cmp__takt-item {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  font-size: 14px;
-  line-height: 21px;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 520;
+  line-height: 1.52;
   color: var(--takt-text-primary);
 }
 
-.takt-cmp__check {
+.takt-cmp__dash {
   flex-shrink: 0;
-  margin-top: 4px;
-  color: var(--takt-accent-text);
+  width: 9px;
+  height: 1px;
+  margin-top: 10px;
+  background-color: var(--takt-accent);
 }
 
 .takt-cmp__mobile {
   display: none;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1279px) {
   .takt-cmp {
-    padding: 88px 40px;
+    padding-inline: 32px;
   }
+}
 
+@media (max-width: 1000px) {
+  .takt-cmp {
+    padding-inline: 20px;
+  }
   .takt-cmp__head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 }
 
@@ -352,7 +367,6 @@ const mobileSummary = [
   .takt-cmp__matrix {
     overflow-x: auto;
   }
-
   .takt-cmp__row {
     min-width: 820px;
   }
@@ -360,72 +374,60 @@ const mobileSummary = [
 
 @media (max-width: 768px) {
   .takt-cmp {
-    padding: 40px 20px 56px;
+    padding: 52px 20px 64px;
   }
-
-  .takt-cmp__head,
+  .takt-cmp__top,
   .takt-cmp__matrix {
     display: none;
   }
-
   .takt-cmp__mobile {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
   }
-
   .takt-cmp__mobile-heading {
     margin: 0;
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 26px;
-    letter-spacing: -0.4px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
     color: var(--takt-text-primary);
   }
-
   .takt-cmp__mobile-list {
     display: flex;
     flex-direction: column;
+    border-top: 1px solid var(--takt-border-subtle);
   }
-
   .takt-cmp__mobile-row {
     padding: 16px 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
   }
-
   .takt-cmp__mobile-row.has-divider {
     border-top: 1px solid var(--takt-border-subtle);
   }
-
   .takt-cmp__mobile-row.is-highlight {
-    margin-top: 16px;
-    padding: 14px 16px;
-    border-radius: 12px;
-    background-color: var(--takt-accent-surface);
+    margin-top: 8px;
+    padding: 18px 18px;
+    background-color: var(--takt-bg-surface);
+    box-shadow: inset 0 1px 0 var(--takt-accent);
   }
-
   .takt-cmp__mobile-title {
     margin: 0;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 22px;
-    letter-spacing: -0.2px;
+    font-size: 15.5px;
+    font-weight: 660;
     color: var(--takt-text-primary);
   }
-
   .takt-cmp__mobile-row.is-highlight .takt-cmp__mobile-title {
     color: var(--takt-accent-text);
   }
-
   .takt-cmp__mobile-text {
     margin: 0;
     font-size: 14px;
-    line-height: 21px;
+    line-height: 1.55;
     color: var(--takt-text-secondary);
   }
-
   .takt-cmp__mobile-row.is-highlight .takt-cmp__mobile-text {
     color: var(--takt-text-primary);
   }

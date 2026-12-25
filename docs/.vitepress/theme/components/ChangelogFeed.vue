@@ -21,10 +21,35 @@ const releases: ReleaseItem[] = [
   {
     version: TAKT_VERSION,
     subtitle: 'Актуальная версия',
+    meta: 'Takt 1.5.0  ·  Sidecar v1.5.0  ·  T3 Code 0.1.17',
+    title: 'Код, ревью и тесты в одном SAP PR',
+    releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.5.0-t3.0.1.17',
+    isCurrent: true,
+    sections: [
+      {
+        heading: 'Возможности',
+        items: [
+          'В SAP PR собраны обзор, изменения ABAP, коммиты, ревью, маркеры ATC, тесты ABAP Unit и восстановление публикации.',
+          'Takt учитывает отдельные методы при подготовке правок и поиске пересечений. Агент может получить нужный фрагмент через sap_outline.',
+          'В чате появились поиск использований, история версий, блокировки и реализации BAdI.',
+          'Добавлены создание, изменение и удаление классов сообщений MSAG и запись реализаций BAdI (ENHO, BADI_IMPL).',
+        ],
+      },
+      {
+        heading: 'Улучшения',
+        items: [
+          'Упрощены настройки профилей и ландшафта. Исправлены выбор трекера Jira и загрузка вложений в SAP-проектах.',
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v1.4.9',
+    subtitle: 'Предыдущая версия',
     meta: 'Takt 1.4.9  ·  Sidecar v1.4.10  ·  PR Merge  ·  SAP Search',
     title: 'Takt 1.4.9: надёжное слияние PR и стабильный поиск объектов SAP',
     releaseUrl: 'https://github.com/grigoryshulga/takt/releases/tag/sap-ade-v1.4.9-t3.0.1.17',
-    isCurrent: true,
+    isCurrent: false,
     sections: [
       {
         heading: 'Fixed',

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
-import TaktMiterMark from './TaktMiterMark.vue'
 import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
 </script>
 
@@ -11,10 +10,11 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
     <!-- Tier 1: Closing CTA -->
     <div class="takt-efoot__cta-tier">
       <div class="takt-efoot__cta-copy">
-        <h2 class="takt-efoot__cta-title">Попробуйте Takt на вашей системе разработки</h2>
+        <span class="takt-efoot__eyebrow">Начать работу</span>
+        <h2 class="takt-efoot__cta-title">Начните с одного метода</h2>
         <p class="takt-efoot__cta-lead">
-          Готовый Git-репозиторий не нужен — Takt сам выгрузит нужные объекты из DEV, соберёт
-          чистую историю и откроет все ваши ИИ-агенты.
+          Подключите DEV и попросите агента найти вызовы метода. Для первого знакомства достаточно
+          доступа на чтение.
         </p>
       </div>
 
@@ -43,9 +43,14 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
     <!-- Tier 2: 4-Column Sitemap -->
     <div class="takt-efoot__sitemap">
       <div class="takt-efoot__brand-col">
-        <a :href="withBase('/')" class="takt-efoot__brand-logo">
-          <TaktMiterMark :size="24" variant="dark" />
-          <span class="takt-efoot__wordmark">Takt</span>
+        <a :href="withBase('/')" class="takt-efoot__brand-logo" aria-label="Takt — На главную">
+          <img
+            :src="withBase('/logo-dark.svg')"
+            alt="Takt"
+            width="83"
+            height="39"
+            class="takt-efoot__logo-img"
+          />
         </a>
         <p class="takt-efoot__brand-desc">
           Агентная среда разработки для SAP на базе открытого T3 Code. Чистая типографика, изоляция
@@ -53,7 +58,7 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
         </p>
         <div class="takt-efoot__status">
           <span class="takt-efoot__status-dot" aria-hidden="true" />
-          <span>{{ TAKT_VERSION }} · Актуальная документация · DEV / TEST / PRD</span>
+          <span>{{ TAKT_VERSION }} · DEV / TEST / PRD</span>
         </div>
       </div>
 
@@ -62,6 +67,7 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
           <h3 class="takt-efoot__col-head">Документация</h3>
           <ul class="takt-efoot__col-links">
             <li><a :href="withBase('/guide/getting-started')">Быстрый старт</a></li>
+            <li><a :href="withBase('/guide/features')">Возможности Takt</a></li>
             <li><a :href="withBase('/guide/workflow')">Рабочий цикл</a></li>
             <li><a :href="withBase('/guide/sap-panel')">Панель SAP</a></li>
             <li><a :href="withBase('/faq')">Частые вопросы</a></li>
@@ -86,11 +92,7 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
           <h3 class="takt-efoot__col-head">Ресурсы</h3>
           <ul class="takt-efoot__col-links">
             <li>
-              <a
-                :href="TAKT_RELEASES_URL"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a :href="TAKT_RELEASES_URL" target="_blank" rel="noopener noreferrer">
                 Релизы Takt ↗
               </a>
             </li>
@@ -135,13 +137,28 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
       </div>
     </div>
 
-    <!-- Tier 3: Monumental Semi-Cropped Brand Floor -->
+    <!-- Tier 3: Monumental Brand Floor (official vector wordmark, exact geometry) -->
     <div class="takt-efoot__floor">
       <div class="takt-efoot__floor-inner">
-        <div class="takt-efoot__monument" aria-hidden="true">
-          <TaktMiterMark :size="196" variant="monumental" class="takt-efoot__monument-mark" />
-          <span class="takt-efoot__monument-text">Takt</span>
-        </div>
+        <svg
+          class="takt-efoot__monument"
+          viewBox="6 14 127 36"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <g transform="translate(2, 9.6) scale(0.7)">
+            <path
+              d="M8 8 H24 L40 24 V56 H32 L24 48 V24 H8 Z"
+              fill="rgba(244, 242, 237, 0.065)"
+            />
+            <path d="M32 8 H48 L56 16 V24 H48 Z" fill="rgba(210, 163, 72, 0.16)" />
+          </g>
+          <path
+            d="M60.27 47.4V20.03H51V16.04H74.43V20.03H65.2V47.4Z M79.36 47.94Q76.76 47.94 74.95 47.02Q73.13 46.1 72.21 44.58Q71.29 43.05 71.29 41.26Q71.29 37.72 73.85 35.8Q76.4 33.87 80.57 33.87Q82.45 33.87 83.93 34.16Q85.41 34.45 86.35 34.77V33.74Q86.35 31.14 84.94 29.88Q83.52 28.63 81.2 28.63Q79.45 28.63 78.1 29.35Q76.76 30.06 76.4 31.85H71.65Q71.92 29.44 73.29 27.84Q74.65 26.25 76.72 25.45Q78.78 24.64 81.2 24.64Q86.03 24.64 88.65 27.06Q91.28 29.48 91.28 33.74V39.56Q91.28 41.26 91.48 42.02Q91.68 42.79 92.15 42.99Q92.62 43.19 93.43 43.19H93.65V47.4H92.57Q90.33 47.4 88.83 46.73Q87.33 46.06 86.75 44.04Q85.68 45.7 83.84 46.82Q82.05 47.94 79.36 47.94ZM80.34 44.08Q82.05 44.08 83.26 43.26Q84.47 42.43 85.2 41.06Q85.94 39.69 86.12 38.13Q85.14 37.86 83.79 37.59Q82.45 37.32 81.06 37.32Q78.69 37.32 77.48 38.31Q76.27 39.29 76.27 40.9Q76.27 42.29 77.34 43.19Q78.42 44.08 80.34 44.08Z M100.41 40.5 98.49 37.05 109.82 25.18H115.69ZM95.89 47.4V15.14H100.82V47.4ZM110.99 47.4 102.12 35.93 105.16 32.88 117.08 47.4Z M126.44 47.4Q124.38 47.4 122.95 46.91Q121.52 46.41 120.8 45.03Q120.08 43.64 120.08 40.99V29.35H116.27V25.18H120.08V19.49H125.01V25.18H130.97V29.35H125.01V40.32Q125.01 41.62 125.26 42.23Q125.5 42.83 126.15 43.01Q126.8 43.19 128.06 43.19H130.74V47.4Z"
+            fill="rgba(244, 242, 237, 0.06)"
+          />
+        </svg>
 
         <div class="takt-efoot__signature">
           <p class="takt-efoot__sig-main">Сделано для инженеров SAP</p>
@@ -160,50 +177,65 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
   background-color: var(--takt-footer-bg);
   color: #edf0ee;
   overflow: hidden;
+  font-family: var(--takt-font-sans);
 }
 
 .takt-efoot__top-line {
   width: 100%;
   height: 1px;
-  background-color: transparent;
-}
-
-:global(.dark) .takt-efoot__top-line {
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-.takt-efoot__cta-tier {
-  max-width: 1440px;
+.takt-efoot__cta-tier,
+.takt-efoot__divider-wrap,
+.takt-efoot__sitemap,
+.takt-efoot__floor-inner {
+  max-width: calc(var(--takt-container-max) + 96px);
   margin: 0 auto;
-  padding: 96px 120px 76px;
+  padding-left: 48px;
+  padding-right: 48px;
+}
+
+.takt-efoot__cta-tier {
+  padding-top: 84px;
+  padding-bottom: 68px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   gap: 48px;
 }
 
 .takt-efoot__cta-copy {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  max-width: 640px;
+  gap: 14px;
+  max-width: 620px;
+}
+
+.takt-efoot__eyebrow {
+  font-family: var(--takt-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d6a74a;
 }
 
 .takt-efoot__cta-title {
   margin: 0;
   font-family: var(--takt-font-sans);
-  font-size: 36px;
-  font-weight: 600;
-  line-height: 42px;
-  letter-spacing: -1px;
+  font-size: clamp(30px, 3.4vw, 42px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
   color: #edf0ee;
 }
 
 .takt-efoot__cta-lead {
   margin: 0;
-  max-width: 580px;
-  font-size: 15px;
-  line-height: 25px;
+  max-width: 560px;
+  font-size: 15.5px;
+  line-height: 1.62;
   color: #a6b1af;
 }
 
@@ -211,14 +243,14 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 16px;
+  gap: 14px;
   flex-shrink: 0;
 }
 
 .takt-efoot__cta-btns {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .takt-efoot__primary-btn {
@@ -226,24 +258,29 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
   align-items: center;
   justify-content: center;
   padding: 13px 24px;
-  border-radius: 999px;
-  background-color: #d2a348;
-  color: #0b0e0e;
-  font-size: 13px;
-  font-weight: 500;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ebb23e 0%, #d69c25 100%);
+  color: #0e0e0b;
+  font-size: 14px;
+  font-weight: 660;
   line-height: 18px;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 150ms ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  transition: background 150ms ease, transform 120ms var(--ease-swift);
 }
 
 .takt-efoot__primary-btn:hover {
-  background-color: #dfb560;
+  background: linear-gradient(180deg, #f3be4e 0%, #e0a730 100%);
+}
+
+.takt-efoot__primary-btn:active {
+  transform: scale(0.975);
 }
 
 .takt-efoot__secondary-link {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 13.5px;
+  font-weight: 560;
   line-height: 18px;
   color: #edf0ee;
   text-decoration: none;
@@ -252,20 +289,14 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
 }
 
 .takt-efoot__secondary-link:hover {
-  color: #dfb560;
+  color: #e3b964;
 }
 
 .takt-efoot__cta-meta {
   margin: 0;
-  font-size: 12px;
-  line-height: 17px;
+  font-family: var(--takt-font-mono);
+  font-size: 11.5px;
   color: #737f7d;
-}
-
-.takt-efoot__divider-wrap {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 120px;
 }
 
 .takt-efoot__divider {
@@ -276,9 +307,8 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
 
 /* Tier 2 */
 .takt-efoot__sitemap {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 64px 120px 56px;
+  padding-top: 56px;
+  padding-bottom: 52px;
   display: flex;
   justify-content: space-between;
   gap: 48px;
@@ -289,30 +319,26 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .takt-efoot__brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   text-decoration: none;
 }
 
-.takt-efoot__wordmark {
-  font-family: var(--takt-font-sans);
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 22px;
-  letter-spacing: -0.35px;
-  color: #edf0ee;
+.takt-efoot__logo-img {
+  display: block;
+  width: 83px;
+  height: 39px;
 }
 
 .takt-efoot__brand-desc {
   margin: 0;
   max-width: 340px;
   font-size: 14px;
-  line-height: 21px;
+  line-height: 1.58;
   color: #a6b1af;
 }
 
@@ -321,8 +347,8 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
   align-items: center;
   gap: 8px;
   padding-top: 6px;
-  font-size: 12px;
-  line-height: 17px;
+  font-family: var(--takt-font-mono);
+  font-size: 11.5px;
   color: #737f7d;
 }
 
@@ -336,22 +362,24 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
 
 .takt-efoot__cols {
   display: flex;
-  gap: 72px;
+  gap: 64px;
 }
 
 .takt-efoot__col {
-  width: 192px;
+  width: 186px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
 }
 
 .takt-efoot__col-head {
   margin: 0;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 18px;
-  color: #edf0ee;
+  font-family: var(--takt-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #737f7d;
 }
 
 .takt-efoot__col-links {
@@ -365,7 +393,7 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
 
 .takt-efoot__col-links a {
   font-size: 14px;
-  line-height: 21px;
+  line-height: 20px;
   color: #a6b1af;
   text-decoration: none;
   transition: color 150ms ease;
@@ -378,68 +406,46 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
 /* Tier 3: Monumental Brand Floor */
 .takt-efoot__floor {
   width: 100%;
-  height: 224px;
+  height: 204px;
   overflow: hidden;
 }
 
 .takt-efoot__floor-inner {
   position: relative;
-  max-width: 1440px;
   height: 100%;
-  margin: 0 auto;
-  padding: 0 120px;
 }
 
 .takt-efoot__monument {
   position: absolute;
-  left: 104px;
-  top: 36px;
-  display: flex;
-  align-items: flex-start;
+  left: 44px;
+  bottom: -12px;
+  width: 600px;
+  height: auto;
+  display: block;
   pointer-events: none;
   user-select: none;
-  transform: translate3d(0, calc(max(0, var(--takt-p, 0)) * 28px), 0);
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .takt-efoot__monument {
-    transform: none !important;
-  }
-}
-
-.takt-efoot__monument-text {
-  margin-left: -4px;
-  margin-top: 8px;
-  font-family: var(--takt-font-sans);
-  font-weight: 500;
-  font-size: 236px;
-  line-height: 196px;
-  letter-spacing: -0.05em;
-  color: rgba(245, 242, 237, 0.055);
 }
 
 .takt-efoot__signature {
   position: absolute;
-  right: 120px;
-  top: 140px;
+  right: 48px;
+  bottom: 32px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 8px;
+  gap: 6px;
 }
 
 .takt-efoot__sig-main {
   margin: 0;
   font-size: 14px;
-  line-height: 21px;
   color: #a6b1af;
 }
 
 .takt-efoot__sig-sub {
   margin: 0;
-  font-size: 12px;
-  line-height: 17px;
+  font-family: var(--takt-font-mono);
+  font-size: 11.5px;
   color: #737f7d;
 }
 
@@ -447,155 +453,118 @@ import { TAKT_RELEASES_URL, TAKT_VERSION } from '../releaseMeta'
   display: none;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1279px) {
   .takt-efoot__cta-tier,
   .takt-efoot__divider-wrap,
   .takt-efoot__sitemap,
   .takt-efoot__floor-inner {
-    padding-left: 40px;
-    padding-right: 40px;
+    padding-left: 32px;
+    padding-right: 32px;
   }
-
   .takt-efoot__cols {
     gap: 36px;
   }
-
   .takt-efoot__col {
     width: 156px;
   }
-
   .takt-efoot__monument {
     left: 28px;
+    width: 520px;
   }
-
   .takt-efoot__signature {
-    right: 40px;
+    right: 32px;
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1000px) {
+  .takt-efoot__cta-tier,
+  .takt-efoot__divider-wrap,
+  .takt-efoot__sitemap,
+  .takt-efoot__floor-inner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
   .takt-efoot__cta-tier {
     flex-direction: column;
     align-items: flex-start;
     gap: 28px;
   }
-
   .takt-efoot__cta-actions {
     align-items: flex-start;
   }
-
   .takt-efoot__sitemap {
     flex-direction: column;
-    gap: 40px;
+    gap: 36px;
   }
-
   .takt-efoot__brand-col {
     width: 100%;
   }
-
   .takt-efoot__cols {
     flex-wrap: wrap;
     gap: 32px;
+  }
+  .takt-efoot__signature {
+    right: 20px;
   }
 }
 
 @media (max-width: 768px) {
   .takt-efoot__cta-tier {
-    padding: 44px 20px 36px;
+    padding-top: 48px;
+    padding-bottom: 36px;
     gap: 24px;
   }
-
-  .takt-efoot__cta-title {
-    font-size: 22px;
-    line-height: 26px;
-    letter-spacing: -0.4px;
-  }
-
-  .takt-efoot__cta-lead {
-    font-size: 14px;
-    line-height: 21px;
-  }
-
   .takt-efoot__cta-actions,
   .takt-efoot__cta-btns {
     width: 100%;
   }
-
   .takt-efoot__primary-btn {
     width: 100%;
     height: 44px;
     padding: 0 20px;
   }
-
   .takt-efoot__secondary-link,
   .takt-efoot__cta-meta {
     display: none;
   }
-
-  .takt-efoot__divider-wrap {
-    padding: 0 20px;
-  }
-
   .takt-efoot__sitemap {
-    padding: 32px 20px 28px;
+    padding-top: 32px;
+    padding-bottom: 28px;
   }
-
   .takt-efoot__brand-col {
     display: none;
   }
-
   .takt-efoot__cols {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
     width: 100%;
   }
-
   .takt-efoot__col {
     width: auto;
     gap: 10px;
   }
-
   .takt-efoot__col--resources {
     display: none;
   }
-
   .takt-efoot__floor {
-    height: 118px;
+    height: 108px;
   }
-
-  .takt-efoot__floor-inner {
-    padding: 0 20px;
-  }
-
   .takt-efoot__monument {
-    left: 16px;
-    top: 34px;
+    left: 18px;
+    bottom: -4px;
+    width: 242px;
   }
-
-  .takt-efoot__monument-mark {
-    width: 70px !important;
-    height: 70px !important;
-  }
-
-  .takt-efoot__monument-text {
-    font-size: 92px;
-    line-height: 82px;
-    margin-top: -2px;
-    margin-left: 4px;
-  }
-
   .takt-efoot__signature {
     display: none;
   }
-
   .takt-efoot__mobile-sig {
     display: block;
     position: absolute;
     right: 20px;
-    top: 82px;
-    font-size: 12px;
-    line-height: 17px;
+    bottom: 24px;
+    font-family: var(--takt-font-mono);
+    font-size: 11.5px;
     color: #737f7d;
   }
 }

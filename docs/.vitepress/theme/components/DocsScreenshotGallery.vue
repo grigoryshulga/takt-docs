@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
+import { ArrowUpRight } from 'lucide-vue-next'
+import { useGlidePill } from '../composables/useGlidePill'
 
 interface GalleryView {
   id: string
+  num: string
   label: string
   caption: string
   lightSrc: string
@@ -25,6 +28,7 @@ const { isDark } = useData()
 const views: GalleryView[] = [
   {
     id: 'sap-panel',
+    num: '01',
     label: 'Панель SAP',
     caption: 'Вкладки «Объекты» и «Транспорты», активный профиль треда и быстрая диагностика',
     lightSrc: '/media/docs/docs-sap-panel-light.webp',
@@ -32,15 +36,17 @@ const views: GalleryView[] = [
     alt: 'Правая панель SAP со вкладками Объекты и Транспорты и активным профилем треда',
   },
   {
-    id: 'diff-comment',
-    label: 'Комментарий в Diff',
-    caption: 'Inline-замечание к строке ABAP с отправкой follow-up коммита в тот же SAP PR',
-    lightSrc: '/media/docs/docs-mcp-app-light.webp',
-    darkSrc: '/media/docs/docs-mcp-app-dark.webp',
-    alt: 'Комментарий к строке в Diff ABAP с отправкой агенту на доработку',
+    id: 'review',
+    num: '02',
+    label: 'Код SAP PR',
+    caption: 'Условие в ZCL_ORDER_SERVICE теперь учитывает нулевую сумму',
+    lightSrc: '/media/v150/code-light.webp',
+    darkSrc: '/media/v150/code-dark.webp',
+    alt: 'Изменение условия в SAP PR №42',
   },
   {
     id: 'se16-table',
+    num: '03',
     label: 'Таблицы SE16 / DDIC',
     caption: 'Обновлённый просмотр таблиц, полей и структур DDIC в контуре DEV',
     lightSrc: '/media/docs/docs-se16-table-light.webp',
@@ -49,16 +55,20 @@ const views: GalleryView[] = [
   },
   {
     id: 'st22-dump',
+    num: '04',
     label: 'Дампы ST22',
     caption: 'Журнал ошибок ST22 с кликабельным переходом к строке кода',
-    lightSrc: '/media/docs/docs-pr-post-atc-light.webp',
-    darkSrc: '/media/docs/docs-pr-post-atc-dark.webp',
+    lightSrc: '/media/v150/st22-light.webp',
+    darkSrc: '/media/v150/st22-dark.webp',
     alt: 'Журнал дампов ST22 с переходом к ошибке в коде',
   },
 ]
 
 const activeIndex = ref(Math.min(Math.max(props.initialTab, 0), views.length - 1))
+const tabsRef = ref<HTMLElement>()
 const activeView = computed(() => views[activeIndex.value])
+
+useGlidePill(tabsRef, () => activeIndex.value, '.takt-dgal__tab.is-active')
 
 function getSrc(view: GalleryView) {
   return withBase(isDark.value ? view.darkSrc : view.lightSrc)
@@ -67,7 +77,8 @@ function getSrc(view: GalleryView) {
 
 <template>
   <figure class="takt-dgal">
-    <div class="takt-dgal__tabs" role="tablist" aria-label="Скриншоты интерфейса Takt">
+    <div ref="tabsRef" class="takt-dgal__tabs" role="tablist" aria-label="Скриншоты интерфейса Takt">
+      <span class="takt-dgal__glide" aria-hidden="true" />
       <button
         v-for="(view, idx) in views"
         :key="view.id"
@@ -79,16 +90,20 @@ function getSrc(view: GalleryView) {
         :class="['takt-dgal__tab', { 'is-active': activeIndex === idx }]"
         @click="activeIndex = idx"
       >
+        <span class="takt-dgal__num">{{ view.num }}</span>
         <span>{{ view.label }}</span>
-        <span class="takt-dgal__underline" aria-hidden="true" />
       </button>
     </div>
 
-    <div
+    <a
       class="takt-dgal__frame"
       role="tabpanel"
       :id="`dgal-panel-${activeView.id}`"
       :aria-labelledby="`dgal-tab-${activeView.id}`"
+      :href="getSrc(activeView)"
+      target="_blank"
+      rel="noopener"
+      :aria-label="'Увеличить · ' + activeView.alt"
     >
       <img
         v-for="(view, idx) in views"
@@ -102,15 +117,21 @@ function getSrc(view: GalleryView) {
         decoding="async"
         :class="['takt-dgal__img', { 'is-visible': activeIndex === idx }]"
       />
-    </div>
+      <span class="takt-dgal__zoom" aria-hidden="true">
+        <ArrowUpRight :size="15" />
+      </span>
+    </a>
 
-    <figcaption class="takt-dgal__caption">{{ activeView.caption }}</figcaption>
+    <figcaption class="takt-dgal__caption">
+      <span class="takt-dgal__fig">FIG {{ activeView.num }}</span>
+      <span>{{ activeView.caption }}</span>
+    </figcaption>
   </figure>
 </template>
 
 <style scoped>
 .takt-dgal {
-  margin: 24px 0 28px;
+  margin: 26px 0 32px;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -118,25 +139,57 @@ function getSrc(view: GalleryView) {
 }
 
 .takt-dgal__tabs {
-  display: flex;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 4px;
+  padding: 4px;
+  align-self: flex-start;
+  border-radius: 12px;
+  background: var(--takt-bg-subtle);
+  border: 0;
+}
+
+.takt-dgal__glide {
+  position: absolute;
+  z-index: -1;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: var(--pill-w, 0px);
+  transform: translate3d(var(--pill-x, 0px), 0, 0);
+  border-radius: 8px;
+  background: var(--takt-bg-elevated);
+  box-shadow: 0 2px 6px rgba(15, 14, 10, 0.08);
+  pointer-events: none;
+}
+
+.takt-dgal__tabs[data-glide-ready='true'] .takt-dgal__glide {
+  transition: transform 240ms var(--ease-out), width 240ms var(--ease-out);
 }
 
 .takt-dgal__tab {
   display: inline-flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 2px 0 0;
-  border: none;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 0;
   background: transparent;
   cursor: pointer;
   font-family: var(--takt-font-sans);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 560;
   line-height: 18px;
-  color: var(--takt-text-muted);
+  color: var(--takt-text-secondary);
   transition: color 150ms ease;
+}
+
+.takt-dgal__num {
+  font-family: var(--takt-font-mono);
+  font-size: 10.5px;
+  color: var(--takt-text-muted);
 }
 
 .takt-dgal__tab:hover,
@@ -144,27 +197,21 @@ function getSrc(view: GalleryView) {
   color: var(--takt-text-primary);
 }
 
-.takt-dgal__underline {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background-color: transparent;
-  transition: background-color 180ms ease;
-}
-
-.takt-dgal__tab.is-active .takt-dgal__underline {
-  background-color: var(--takt-accent);
+.takt-dgal__tab.is-active .takt-dgal__num {
+  color: var(--takt-accent-text);
 }
 
 .takt-dgal__frame {
   position: relative;
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
   border-radius: 14px;
-  border: 1px solid var(--takt-border-default);
+  border: 0;
   box-shadow: var(--takt-shadow-docs-shot);
   overflow: hidden;
   background-color: var(--takt-bg-surface);
+  cursor: zoom-in;
 }
 
 .takt-dgal__img {
@@ -172,14 +219,14 @@ function getSrc(view: GalleryView) {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   opacity: 0;
   transform: scale(0.992);
   pointer-events: none;
   transition:
-    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 240ms var(--ease-out),
+    transform 300ms var(--ease-out);
 }
 
 .takt-dgal__img.is-visible {
@@ -188,11 +235,48 @@ function getSrc(view: GalleryView) {
   pointer-events: auto;
 }
 
+.takt-dgal__zoom {
+  position: absolute;
+  right: 11px;
+  bottom: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--takt-glass-dense);
+  backdrop-filter: blur(14px) saturate(1.5);
+  border: 0;
+  box-shadow: var(--takt-glass-shadow);
+  color: var(--takt-text-primary);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.takt-dgal__frame:hover .takt-dgal__zoom {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .takt-dgal__caption {
   margin: 0;
-  font-size: 12px;
-  line-height: 17px;
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: 12.5px;
+  line-height: 18px;
   color: var(--takt-text-muted);
+}
+
+.takt-dgal__fig {
+  flex-shrink: 0;
+  font-family: var(--takt-font-mono);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  color: var(--takt-accent-text);
 }
 
 @media (prefers-reduced-motion: reduce) {
