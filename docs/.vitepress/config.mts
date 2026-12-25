@@ -15,15 +15,6 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
-    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
-    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
-    [
-      'link',
-      {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap',
-      },
-    ],
     ['meta', { name: 'theme-color', content: '#F4F2ED' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'Takt' }],
@@ -57,8 +48,8 @@ export default defineConfig({
     siteTitle: false,
 
     nav: [
-      { text: 'Быстрый старт', link: '/guide/getting-started' },
-      { text: 'Рабочий цикл', link: '/guide/workflow' },
+      { text: 'Документация', link: '/guide/getting-started' },
+      { text: 'Возможности', link: '/guide/features' },
       { text: 'Панель SAP', link: '/guide/sap-panel' },
       { text: 'T3 Code', link: '/t3code/', activeMatch: '/t3code/' },
       { text: 'Обновления', link: '/changelog' },
@@ -69,6 +60,7 @@ export default defineConfig({
         text: 'Руководство',
         items: [
           { text: 'Быстрый старт', link: '/guide/getting-started' },
+          { text: 'Возможности Takt', link: '/guide/features' },
           { text: 'Задача от А до Я', link: '/guide/walkthrough' },
           { text: 'Рабочий цикл и SAP PR', link: '/guide/workflow' },
           { text: 'Панель SAP и просмотрщики', link: '/guide/sap-panel' },

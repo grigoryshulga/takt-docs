@@ -1,66 +1,82 @@
 /* ==========================================================================
-   Takt Docs · Takt Classic Design System
-   Sichtbeton Light & Basalt Dark — 1:1 Figma Token Specification
-   Fonts: Host Grotesk (UI + Display + Prose) & JetBrains Mono (Code + Meta)
+   Takt · Swiss Industrial Editorial Design System
+   Sichtbeton Paper (Light) & Basalt Graphite (Dark)
+   Typography: Manrope Variable (Display / UI / Prose) & JetBrains Mono Variable (Code / Meta)
+   Materials: Tactile Architectural Paper · Anodized Graphite · Ochre · Optical Glass
    ========================================================================== */
 
 :root {
-  /* Takt Classic · Sichtbeton Light */
-  --takt-bg-canvas: #ecebe7;
-  --takt-bg-subtle: #e5e3dc;
-  --takt-bg-surface: #f4f3ef;
-  --takt-bg-elevated: #faf9f6;
-  --takt-bg-chrome: #e2e0d9;
-  --takt-bg-code: #e6e4dd;
-  --takt-bg-code-header: #dddad1;
-  --takt-bg-hover: #e2e0d9;
-  --takt-bg-active: #d9d6cc;
-  --takt-bg-terminal: #161614;
+  /* ---- Sichtbeton Paper · Light ---- */
+  --takt-bg-canvas: #eceae4;
+  --takt-bg-subtle: #e4e1d9;
+  --takt-bg-surface: #f6f4ef;
+  --takt-bg-elevated: #fcfbf8;
+  --takt-bg-chrome: #e1ded6;
+  --takt-bg-code: #e7e4dc;
+  --takt-bg-code-header: #ddd9cf;
+  --takt-bg-hover: #e1ded5;
+  --takt-bg-active: #d7d3c8;
+  --takt-bg-terminal: #151614;
 
-  /* Landing scroll-tint flat stops (Light) */
-  --takt-tint-hero: #f4f2ed;
-  --takt-tint-t3: #eef0f1;
-  --takt-tint-comparison: #f4f2ed;
-  --takt-tint-sap: #f3efe6;
-  --takt-tint-lifecycle: #f4f2ed;
-  --takt-footer-bg: #131311;
+  /* Landing scroll-tint paper stops (Light) */
+  --takt-tint-hero: #f3f1eb;
+  --takt-tint-sap: #f1ede4;
+  --takt-tint-lifecycle: #f3f1eb;
+  --takt-tint-t3: #edeff0;
+  --takt-tint-comparison: #f3f1eb;
+  --takt-footer-bg: #121311;
 
-  /* Borders */
-  --takt-border-subtle: #dcd9d0;
-  --takt-border-default: #c9c6bc;
-  --takt-border-strong: #aba79b;
+  /* Borders & Swiss Hairlines — used sparingly, 1px max */
+  --takt-border-subtle: rgba(20, 20, 18, 0.065);
+  --takt-border-default: rgba(20, 20, 18, 0.11);
+  --takt-border-strong: rgba(20, 20, 18, 0.18);
 
-  /* Typography colors */
+  /* Typography Colors */
   --takt-text-primary: #141412;
-  --takt-text-secondary: #4a4943;
-  --takt-text-muted: #69675f;
-  --takt-text-on-accent: #141412;
+  --takt-text-secondary: #474640;
+  --takt-text-muted: #6c6a61;
+  --takt-text-on-accent: #14130f;
 
-  /* Ochre Accent */
+  /* Takt Ochre & Signal Accent */
   --takt-accent: #ad7600;
-  --takt-accent-hover: #976600;
+  --takt-accent-hover: #946300;
   --takt-accent-text: #805500;
   --takt-accent-surface: #efe5cd;
-  --takt-accent-border: #d3b97e;
+  --takt-accent-border: #d4b97c;
+  --signal: #e9a825;
+
+  /* Optical Frosted & Liquid Glass (Restrained Material) */
+  --takt-glass-nav: rgba(243, 241, 235, 0.72);
+  --takt-glass-nav-scrolled: rgba(246, 244, 239, 0.88);
+  --takt-glass: rgba(252, 251, 248, 0.78);
+  --takt-glass-dense: rgba(252, 251, 248, 0.90);
+  --takt-glass-border: rgba(20, 20, 18, 0.10);
+  --takt-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  --takt-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    0 1px 2px rgba(15, 14, 10, 0.06),
+    0 14px 34px -10px rgba(15, 14, 10, 0.16);
+  --glass: var(--takt-glass);
+  --glass-shadow: var(--takt-glass-shadow);
 
   /* SAP Environment & Status */
-  --takt-sap-dev: #2b536e;
-  --takt-sap-dev-surface: #dde6ec;
-  --takt-sap-dev-border: #b3c7d5;
+  --takt-sap-dev: #25506d;
+  --takt-sap-dev-surface: #dce6ed;
+  --takt-sap-dev-border: #b2c7d6;
   --takt-sap-test: #805500;
   --takt-sap-test-surface: #efe5cd;
-  --takt-sap-test-border: #d3b97e;
+  --takt-sap-test-border: #d4b97c;
   --takt-sap-prd: #9b2e20;
-  --takt-sap-prd-surface: #f0dfdc;
+  --takt-sap-prd-surface: #f1dfdc;
   --takt-sap-prd-border: #d6a8a0;
-  --takt-success: #1c5343;
-  --takt-success-surface: #dce9e4;
-  --takt-success-border: #a8cbbf;
+  --takt-success: #1a5443;
+  --takt-success-surface: #dbe9e3;
+  --takt-success-border: #a6cbbe;
 
   /* Diff & Syntax */
-  --takt-diff-add-bg: #dce9e4;
-  --takt-diff-add-fg: #1c5343;
-  --takt-diff-del-bg: #f0dfdc;
+  --takt-diff-add-bg: #dceae4;
+  --takt-diff-add-fg: #1a5443;
+  --takt-diff-del-bg: #f1dfdc;
   --takt-diff-del-fg: #9b2e20;
   --takt-syntax-keyword: #214a66;
   --takt-syntax-func: #7a4f00;
@@ -68,30 +84,46 @@
   --takt-syntax-type: #185552;
   --takt-syntax-comment: #68665d;
 
-  /* Geometry & Layout */
+  /* Swiss Modular Grid & Geometry */
   --takt-radius-xs: 4px;
   --takt-radius-sm: 6px;
-  --takt-radius-md: 8px;
-  --takt-radius-lg: 12px;
-  --takt-radius-xl: 16px;
+  --takt-radius-md: 9px;
+  --takt-radius-lg: 13px;
+  --takt-radius-xl: 18px;
   --takt-radius-pill: 999px;
   --takt-container-max: 1200px;
-  --takt-prose-max: 736px;
+  --takt-gutter: 48px;
+  --takt-prose-max: 748px;
   --takt-sidebar-w: 256px;
-  --takt-toc-w: 220px;
+  --takt-toc-w: 224px;
 
-  /* Shadows */
-  --takt-shadow-hero: 0 24px 56px -12px rgba(13, 10, 5, 0.11);
-  --takt-shadow-slide: 0 20px 44px -8px rgba(15, 13, 8, 0.08);
+  /* Motion Choreography System */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swift: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.32, 1.25, 0.6, 1);
+  --dur-fast: 150ms;
+  --dur-med: 260ms;
+  --dur-slow: 480ms;
+
+  /* Multi-layered Studio Shadows */
+  --takt-shadow-hero:
+    0 1px 2px rgba(13, 11, 7, 0.05),
+    0 12px 28px -8px rgba(13, 11, 7, 0.09),
+    0 32px 68px -18px rgba(13, 11, 7, 0.14);
+  --takt-shadow-slide:
+    0 1px 2px rgba(15, 13, 8, 0.04),
+    0 22px 48px -14px rgba(15, 13, 8, 0.10);
   --takt-shadow-stage: 0 24px 48px -10px rgba(10, 8, 5, 0.28);
-  --takt-shadow-docs-shot: 0 14px 32px -8px rgba(13, 10, 5, 0.08);
+  --takt-shadow-docs-shot:
+    0 1px 2px rgba(13, 10, 5, 0.04),
+    0 16px 36px -12px rgba(13, 10, 5, 0.10);
 
-  /* Paper grain background texture (applied strictly to canvas backgrounds, never over buttons/media) */
+  /* Paper Grain (Canvas Only) */
   --takt-paper-grain: url('/media/paper-grain-light.png');
 
-  /* Fonts */
-  --takt-font-sans: 'Host Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --takt-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Unified Local Variable Fonts */
+  --takt-font-sans: 'Manrope Variable', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --takt-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* VitePress Theme Mapping */
   --vp-font-family-base: var(--takt-font-sans);
@@ -134,8 +166,8 @@
   --vp-code-copy-code-hover-bg: var(--takt-bg-hover);
   --vp-code-copy-code-active-text: var(--takt-accent-text);
 
-  --vp-nav-height: 68px;
-  --vp-nav-bg-color: var(--takt-bg-canvas);
+  --vp-nav-height: 76px;
+  --vp-nav-bg-color: transparent;
   --vp-sidebar-bg-color: var(--takt-bg-canvas);
   --vp-sidebar-width: 282px;
   --vp-layout-max-width: 1440px;
@@ -162,93 +194,111 @@
 }
 
 .dark {
-  /* Takt Classic · Basalt Dark */
+  /* ---- Basalt Graphite · Dark ---- */
   --takt-bg-canvas: #101313;
-  --takt-bg-subtle: #141919;
-  --takt-bg-surface: #161b1b;
-  --takt-bg-elevated: #1c2222;
-  --takt-bg-chrome: #141818;
+  --takt-bg-subtle: #151a1a;
+  --takt-bg-surface: #171c1c;
+  --takt-bg-elevated: #1e2524;
+  --takt-bg-chrome: #141919;
   --takt-bg-code: #141919;
   --takt-bg-code-header: #1a2121;
-  --takt-bg-hover: #1d2424;
-  --takt-bg-active: #232c2c;
+  --takt-bg-hover: #1e2525;
+  --takt-bg-active: #252f2e;
   --takt-bg-terminal: #0b0e0e;
 
-  /* Landing scroll-tint flat stops (Dark) */
-  --takt-tint-hero: #141413;
-  --takt-tint-t3: #121518;
-  --takt-tint-comparison: #141413;
-  --takt-tint-sap: #181511;
-  --takt-tint-lifecycle: #141413;
-  --takt-footer-bg: #0d0d0c;
+  /* Landing scroll-tint stops (Dark) */
+  --takt-tint-hero: #131514;
+  --takt-tint-sap: #171511;
+  --takt-tint-lifecycle: #131514;
+  --takt-tint-t3: #111518;
+  --takt-tint-comparison: #131514;
+  --takt-footer-bg: #0c0d0c;
 
-  /* Borders */
-  --takt-border-subtle: #1e2726;
-  --takt-border-default: #283231;
-  --takt-border-strong: #374443;
+  /* Borders & Hairlines */
+  --takt-border-subtle: rgba(237, 240, 238, 0.065);
+  --takt-border-default: rgba(237, 240, 238, 0.105);
+  --takt-border-strong: rgba(237, 240, 238, 0.17);
 
-  /* Typography colors */
-  --takt-text-primary: #edf0ee;
-  --takt-text-secondary: #a6b1af;
-  --takt-text-muted: #737f7d;
-  --takt-text-on-accent: #0b0e0e;
+  /* Typography Colors */
+  --takt-text-primary: #eef1ef;
+  --takt-text-secondary: #a5b0ae;
+  --takt-text-muted: #768381;
+  --takt-text-on-accent: #0d0e0c;
 
-  /* Ochre Accent */
-  --takt-accent: #d2a348;
-  --takt-accent-hover: #dfb560;
-  --takt-accent-text: #dfb560;
-  --takt-accent-surface: #262014;
-  --takt-accent-border: #574623;
+  /* Burnished Ochre Accent */
+  --takt-accent: #d6a74a;
+  --takt-accent-hover: #e3b964;
+  --takt-accent-text: #e3b964;
+  --takt-accent-surface: rgba(214, 167, 74, 0.11);
+  --takt-accent-border: rgba(214, 167, 74, 0.30);
+  --signal: #ebb038;
+
+  /* Smoked Obsidian Optical Glass */
+  --takt-glass-nav: rgba(18, 21, 20, 0.72);
+  --takt-glass-nav-scrolled: rgba(16, 19, 19, 0.88);
+  --takt-glass: rgba(24, 30, 29, 0.78);
+  --takt-glass-dense: rgba(22, 28, 27, 0.90);
+  --takt-glass-border: rgba(237, 240, 238, 0.12);
+  --takt-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --takt-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 2px 6px rgba(0, 0, 0, 0.32),
+    0 18px 42px -12px rgba(0, 0, 0, 0.62);
 
   /* SAP Environment & Status */
-  --takt-sap-dev: #55bdb1;
-  --takt-sap-dev-surface: #122624;
-  --takt-sap-dev-border: #234c48;
-  --takt-sap-test: #d2a348;
-  --takt-sap-test-surface: #262014;
-  --takt-sap-test-border: #574623;
-  --takt-sap-prd: #dc6b5c;
-  --takt-sap-prd-surface: #2a1816;
-  --takt-sap-prd-border: #63332d;
-  --takt-success: #4fc3a1;
-  --takt-success-surface: #122822;
-  --takt-success-border: #234f43;
+  --takt-sap-dev: #5ec2b6;
+  --takt-sap-dev-surface: #122725;
+  --takt-sap-dev-border: #234d49;
+  --takt-sap-test: #d6a74a;
+  --takt-sap-test-surface: #272013;
+  --takt-sap-test-border: #594723;
+  --takt-sap-prd: #df7061;
+  --takt-sap-prd-surface: #2b1816;
+  --takt-sap-prd-border: #64332d;
+  --takt-success: #52c6a4;
+  --takt-success-surface: #122923;
+  --takt-success-border: #235044;
 
   /* Diff & Syntax */
-  --takt-diff-add-bg: #122822;
-  --takt-diff-add-fg: #55bdb1;
-  --takt-diff-del-bg: #2a1816;
-  --takt-diff-del-fg: #dc6b5c;
-  --takt-syntax-keyword: #55bdb1;
-  --takt-syntax-func: #e0b45c;
-  --takt-syntax-string: #82c092;
+  --takt-diff-add-bg: #122923;
+  --takt-diff-add-fg: #5ec2b6;
+  --takt-diff-del-bg: #2b1816;
+  --takt-diff-del-fg: #df7061;
+  --takt-syntax-keyword: #5ec2b6;
+  --takt-syntax-func: #e3b964;
+  --takt-syntax-string: #84c395;
   --takt-syntax-type: #7ec0ce;
   --takt-syntax-comment: #768481;
 
-  /* Paper grain background texture (Basalt Dark) */
+  /* Paper Grain (Dark) */
   --takt-paper-grain: url('/media/paper-grain-dark.png');
 
   /* Shadows */
-  --takt-shadow-hero: 0 28px 64px -12px rgba(0, 0, 0, 0.56);
-  --takt-shadow-slide: 0 24px 52px -10px rgba(0, 0, 0, 0.44);
-  --takt-shadow-stage: 0 28px 56px -10px rgba(0, 0, 0, 0.52);
-  --takt-shadow-docs-shot: 0 18px 40px -8px rgba(0, 0, 0, 0.45);
+  --takt-shadow-hero:
+    0 1px 0 rgba(255, 255, 255, 0.06),
+    0 20px 44px -12px rgba(0, 0, 0, 0.50),
+    0 40px 80px -20px rgba(0, 0, 0, 0.68);
+  --takt-shadow-slide: 0 24px 52px -12px rgba(0, 0, 0, 0.50);
+  --takt-shadow-stage: 0 28px 56px -10px rgba(0, 0, 0, 0.56);
+  --takt-shadow-docs-shot: 0 18px 42px -10px rgba(0, 0, 0, 0.48);
 }
 
 /* ==========================================================================
-   Base & Browser Surfaces
+   Base & Tactile Paper Surfaces
    ========================================================================== */
 
 html {
   font-family: var(--takt-font-sans);
   background-color: var(--takt-bg-canvas);
   color: var(--takt-text-primary);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
 }
 
 body {
+  font-family: var(--takt-font-sans);
   background-color: var(--takt-bg-canvas);
   background-image: var(--takt-paper-grain);
   background-repeat: repeat;
@@ -268,7 +318,7 @@ body {
   outline-offset: 2px;
 }
 
-/* Subtle architectural scrollbar */
+/* Subtle Architectural Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -288,25 +338,95 @@ body {
 }
 
 /* ==========================================================================
-   Docs Navbar (68px Borderless Editorial — Figma 1:12215 / 1:12404)
+   Shared Frosted Glass Navigation (Zero-Jump Geometry Across Landing & Docs)
    ========================================================================== */
 
+@media (max-width: 767px) {
+  :root {
+    --vp-nav-height: 54px;
+  }
+}
+
 .VPNav {
-  background-color: var(--takt-bg-canvas) !important;
+  font-family: var(--takt-font-sans);
+  background: transparent !important;
 }
 
-.VPNavBar {
-  height: var(--vp-nav-height) !important;
-  background-color: var(--takt-bg-canvas) !important;
-  background-image: var(--takt-paper-grain) !important;
-  background-repeat: repeat !important;
-  background-size: 200px 200px !important;
-  background-attachment: fixed !important;
-  border-bottom: 1px solid var(--takt-border-subtle) !important;
-}
-
+.VPNavBar,
 .VPNavBar.has-sidebar {
-  background-color: var(--takt-bg-canvas) !important;
+  height: var(--vp-nav-height) !important;
+  background-color: var(--takt-glass-nav) !important;
+  background-image: none !important;
+  backdrop-filter: blur(18px) saturate(1.55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.55);
+  border-bottom: 1px solid var(--takt-border-subtle) !important;
+  box-shadow: var(--takt-glass-specular);
+  transition:
+    background-color 240ms var(--ease-out),
+    border-color 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out);
+}
+
+html[data-takt-scrolled] .VPNavBar,
+html[data-takt-scrolled] .VPNavBar.has-sidebar {
+  background-color: var(--takt-glass-nav-scrolled) !important;
+  border-bottom-color: transparent !important;
+  box-shadow: var(--takt-glass-specular);
+}
+
+.dark[data-takt-scrolled] .VPNavBar,
+.dark[data-takt-scrolled] .VPNavBar.has-sidebar {
+  box-shadow: var(--takt-glass-specular);
+}
+
+/* Progressive Blur Curtain (4 masked optical blur bands fading smoothly into paper) */
+.takt-pblur {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--vp-nav-height);
+  height: 28px;
+  pointer-events: none;
+  z-index: 29;
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out);
+}
+
+html[data-takt-scrolled] .takt-pblur {
+  opacity: 1;
+}
+
+.takt-pblur > span {
+  position: absolute;
+  inset: 0;
+}
+
+.takt-pblur__l1 {
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+}
+
+.takt-pblur__l2 {
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 86%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 86%);
+}
+
+.takt-pblur__l3 {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 24%, transparent 62%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 24%, transparent 62%);
+}
+
+.takt-pblur__l4 {
+  backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(11px);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 42%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 42%);
 }
 
 .VPNavBar .wrapper,
@@ -330,7 +450,7 @@ body {
 
 .VPNavBar .container,
 .VPNavBar.has-sidebar .container {
-  max-width: 1440px !important;
+  max-width: var(--takt-container-max) !important;
   margin: 0 auto !important;
   display: flex !important;
   align-items: center !important;
@@ -367,18 +487,21 @@ body {
 }
 
 .VPNavBarTitle .logo {
-  height: 30px !important;
+  width: 83px;
+  height: 39px !important;
   margin-right: 0 !important;
 }
 
 .VPNavBar .content-body,
 .VPNavBar.has-sidebar .content-body {
+  position: relative;
+  height: var(--vp-nav-height);
   background-color: transparent !important;
-  justify-content: flex-start !important;
+  justify-content: flex-end !important;
   padding: 0 !important;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 768px) {
   .VPNavBar .content-body .VPNavBarMenu {
     order: 1;
     display: flex !important;
@@ -403,35 +526,98 @@ body {
   }
 }
 
-/* Docs / separator next to Takt logo */
-.takt-nav-docs-crumb {
+.takt-nav-download {
+  order: 5;
   display: inline-flex;
+  gap: 7px;
   align-items: center;
-  gap: 8px;
-  margin-left: 8px;
-  font-family: var(--takt-font-sans);
-  user-select: none;
+  justify-content: center;
+  margin-left: 16px;
+  padding: 0 15px;
+  height: 36px;
+  border-radius: var(--takt-radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--takt-bg-elevated);
+  background: var(--takt-text-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.14);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-swift);
 }
 
-.takt-nav-docs-slash {
-  font-size: 12px;
-  color: var(--takt-text-muted);
+.takt-nav-download:hover {
+  background: var(--takt-text-secondary);
 }
 
-.takt-nav-docs-label {
-  font-size: 15px;
-  font-weight: 400;
-  color: var(--takt-text-secondary);
+.takt-nav-download:active {
+  transform: scale(0.97);
+}
+
+.VPNavBar .VPNavBarExtra {
+  display: none;
+}
+
+.VPNavBar .VPNavBarAppearance {
+  display: flex;
+}
+
+@media (max-width: 1120px) {
+  .VPNavBar .DocSearch-Button-Placeholder,
+  .VPNavBar .DocSearch-Button-Keys {
+    display: none;
+  }
+  .VPNavBar .content-body .VPNavBarMenu {
+    gap: 16px !important;
+    margin-left: 22px;
+  }
+  .VPNavBar .takt-nav-version {
+    display: none;
+  }
+}
+
+@media (max-width: 959px) {
+  .takt-nav-download span {
+    display: none;
+  }
+  .takt-nav-download {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin-left: 8px;
+  }
+  .VPNavBar .VPNavBarAppearance {
+    margin-left: 8px !important;
+  }
+  .VPNavBar .DocSearch-Button {
+    padding: 0 !important;
+    width: 36px;
+  }
+}
+
+@media (max-width: 767px) {
+  .VPNavBar .content-body {
+    column-gap: 4px;
+  }
+  .VPNavBar .VPNavBarSearch {
+    padding-left: 0 !important;
+  }
+  .VPNavBar .VPNavBarHamburger {
+    order: 6;
+  }
 }
 
 /* Navbar links */
 .VPNavBarMenuLink {
-  font-size: 13px !important;
+  font-family: var(--takt-font-sans) !important;
+  font-size: 13.5px !important;
   font-weight: 500 !important;
   line-height: 18px !important;
+  letter-spacing: -0.01em !important;
   color: var(--takt-text-secondary) !important;
   padding: 0 !important;
-  transition: color 150ms ease !important;
+  transition: color var(--dur-fast) ease !important;
 }
 
 .VPNavBarMenuLink:hover {
@@ -439,33 +625,38 @@ body {
 }
 
 .VPNavBarMenuLink.active {
-  color: var(--takt-accent-text) !important;
+  color: var(--takt-text-primary) !important;
+  font-weight: 500 !important;
 }
 
-/* Search button — matte subtle surface, borderless, ⌘K */
+/* Search button — restrained optical glass pill, ⌘K */
 .VPNavBarSearch {
   padding-left: 16px !important;
 }
 
 .DocSearch-Button {
-  background-color: var(--takt-bg-subtle) !important;
+  background-color: var(--takt-glass) !important;
   border: none !important;
+  box-shadow: var(--takt-glass-specular) !important;
   border-radius: var(--takt-radius-md) !important;
   height: 34px !important;
-  padding: 0 12px 0 14px !important;
+  padding: 0 11px 0 13px !important;
   color: var(--takt-text-muted) !important;
-  transition: background-color 150ms ease, color 150ms ease !important;
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease !important;
 }
 
 .DocSearch-Button:hover {
-  background-color: var(--takt-bg-hover) !important;
+  background-color: var(--takt-glass-dense) !important;
   border: none !important;
   color: var(--takt-text-primary) !important;
 }
 
 .DocSearch-Button .DocSearch-Button-Placeholder {
+  font-family: var(--takt-font-sans) !important;
   font-size: 12px !important;
-  font-weight: 400 !important;
+  font-weight: 500 !important;
   color: var(--takt-text-muted) !important;
 }
 
@@ -474,7 +665,7 @@ body {
   background: transparent !important;
   gap: 2px !important;
   padding: 0 !important;
-  margin-left: 16px !important;
+  margin-left: 14px !important;
 }
 
 .DocSearch-Button .DocSearch-Button-Key {
@@ -488,21 +679,22 @@ body {
   width: auto !important;
 }
 
-/* Quiet version in navbar (no chip, no border) */
+/* Quiet Monospace Version Tag */
 .takt-nav-version {
   font-family: var(--takt-font-mono);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.03em;
   color: var(--takt-text-muted);
-  margin-left: 16px;
+  margin-left: 14px;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 150ms ease;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur-fast) ease;
 }
 
 .takt-nav-version:hover {
-  color: var(--takt-text-primary);
+  color: var(--takt-accent-text);
 }
 
 .VPNavBarAppearance {
@@ -514,16 +706,17 @@ body {
 }
 
 .VPSwitchAppearance {
-  border: 1px solid var(--takt-border-subtle) !important;
+  border: none !important;
   background-color: var(--takt-bg-subtle) !important;
 }
 
 .VPSwitchAppearance:hover {
-  border-color: var(--takt-border-default) !important;
+  border: none !important;
+  background-color: var(--takt-bg-hover) !important;
 }
 
 /* ==========================================================================
-   Docs Left Sidebar — Borderless Editorial + 2px Ochre Active Bar
+   Docs Left Sidebar — Swiss Engineering Publication Rail
    ========================================================================== */
 
 .VPSidebar {
@@ -532,10 +725,10 @@ body {
   background-repeat: repeat !important;
   background-size: 200px 200px !important;
   background-attachment: fixed !important;
-  border-right: none !important;
-  padding-top: calc(var(--vp-nav-height) + 40px) !important;
+  border-right: 1px solid var(--takt-border-subtle) !important;
+  padding-top: calc(var(--vp-nav-height) + 36px) !important;
   padding-left: 32px !important;
-  padding-right: 20px !important;
+  padding-right: 22px !important;
 }
 
 @media (min-width: 1280px) {
@@ -549,24 +742,25 @@ body {
 }
 
 .VPSidebar .group + .group {
-  border-top: none !important;
-  margin-top: 24px !important;
-  padding-top: 0 !important;
+  border-top: 1px solid var(--takt-border-subtle) !important;
+  margin-top: 22px !important;
+  padding-top: 20px !important;
 }
 
 .VPSidebarItem.level-0 > .item > .text {
-  font-size: 12px !important;
-  font-weight: 400 !important;
-  letter-spacing: 0.04em !important;
+  font-family: var(--takt-font-mono) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
   color: var(--takt-text-muted) !important;
-  padding-bottom: 8px !important;
+  padding-bottom: 10px !important;
 }
 
 .VPSidebarItem.level-1 .item {
   position: relative;
-  padding-left: 12px !important;
-  margin: 1px 0 !important;
+  padding-left: 13px !important;
+  margin: 2px 0 !important;
 }
 
 .VPSidebarItem.level-1 .item::before {
@@ -575,23 +769,24 @@ body {
   left: 0;
   top: 6px;
   bottom: 6px;
-  width: 2px;
-  border-radius: 1px;
+  width: 1px;
   background-color: transparent;
-  transition: background-color 150ms ease;
+  transition: background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+  transform: scaleY(0.5);
 }
 
 .VPSidebarItem.level-1.is-active > .item::before {
   background-color: var(--takt-accent);
+  transform: scaleY(1);
 }
 
 .VPSidebarItem.level-1 > .item > .link > .text {
   font-size: 13.5px !important;
-  font-weight: 400 !important;
+  font-weight: 450 !important;
   line-height: 20px !important;
   color: var(--takt-text-secondary) !important;
   padding: 5px 0 !important;
-  transition: color 150ms ease !important;
+  transition: color var(--dur-fast) ease !important;
 }
 
 .VPSidebarItem.level-1 > .item > .link:hover > .text {
@@ -600,152 +795,183 @@ body {
 
 .VPSidebarItem.level-1.is-active > .item > .link > .text {
   font-size: 13.5px !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   color: var(--takt-text-primary) !important;
 }
 
 /* ==========================================================================
-   Docs Main Column & Editorial Typography
+   Docs Main Column — Professional Engineering Edition Typography
    ========================================================================== */
 
 .VPDoc {
-  padding-top: 44px !important;
-  padding-bottom: 72px !important;
+  padding-top: 48px !important;
+  padding-bottom: 80px !important;
 }
 
 .VPDoc .content-container {
   max-width: var(--takt-prose-max) !important;
 }
 
-/* Breadcrumb above H1 */
+/* Technical Breadcrumb Eyebrow above H1 */
 .takt-doc-breadcrumb {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 12px;
-  line-height: 17px;
+  font-family: var(--takt-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 16px;
   color: var(--takt-text-muted);
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .takt-doc-breadcrumb-sep {
-  opacity: 0.65;
+  color: var(--takt-accent);
+  opacity: 0.75;
 }
 
 .vp-doc {
   font-family: var(--takt-font-sans);
-  font-size: 15px;
-  line-height: 25px;
+  font-size: 15.5px;
+  line-height: 1.72;
   color: var(--takt-text-secondary);
 }
 
 .vp-doc h1 {
   font-family: var(--takt-font-sans) !important;
-  font-size: 36px !important;
-  font-weight: 600 !important;
-  line-height: 42px !important;
-  letter-spacing: -1px !important;
+  font-size: clamp(30px, 3.2vw, 40px) !important;
+  font-weight: 700 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.042em !important;
   color: var(--takt-text-primary) !important;
   margin-top: 0 !important;
-  margin-bottom: 16px !important;
+  margin-bottom: 18px !important;
 }
 
 .vp-doc h1 + p {
   font-size: 18px;
-  line-height: 28px;
-  letter-spacing: -0.1px;
+  line-height: 1.62;
+  letter-spacing: -0.015em;
   color: var(--takt-text-secondary);
-  margin-bottom: 32px;
+  margin-bottom: 34px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--takt-border-subtle);
 }
 
 .vp-doc h2 {
   font-family: var(--takt-font-sans) !important;
-  font-size: 28px !important;
-  font-weight: 600 !important;
-  line-height: 34px !important;
-  letter-spacing: -0.7px !important;
+  font-size: 25px !important;
+  font-weight: 680 !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.032em !important;
   color: var(--takt-text-primary) !important;
-  border-top: none !important;
-  margin-top: 44px !important;
+  border-top: 1px solid var(--takt-border-subtle) !important;
+  margin-top: 52px !important;
   margin-bottom: 16px !important;
-  padding-top: 0 !important;
+  padding-top: 28px !important;
 }
 
 .vp-doc h3 {
   font-family: var(--takt-font-sans) !important;
-  font-size: 20px !important;
-  font-weight: 600 !important;
-  line-height: 26px !important;
-  letter-spacing: -0.3px !important;
+  font-size: 18.5px !important;
+  font-weight: 650 !important;
+  line-height: 1.32 !important;
+  letter-spacing: -0.02em !important;
   color: var(--takt-text-primary) !important;
-  margin-top: 32px !important;
+  margin-top: 34px !important;
   margin-bottom: 12px !important;
 }
 
 .vp-doc p {
   color: var(--takt-text-secondary);
-  line-height: 25px;
+  line-height: 1.72;
 }
 
 .vp-doc strong {
   color: var(--takt-text-primary);
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .vp-doc a {
   color: var(--takt-accent-text);
-  font-weight: 500;
-  text-decoration: none;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: rgba(173, 118, 0, 0.30);
   text-underline-offset: 3px;
+  transition: color var(--dur-fast) ease, text-decoration-color var(--dur-fast) ease;
+}
+
+.dark .vp-doc a {
+  text-decoration-color: rgba(214, 167, 74, 0.34);
 }
 
 .vp-doc a:hover {
   color: var(--takt-accent);
-  text-decoration: underline;
+  text-decoration-color: currentColor;
 }
 
 .vp-doc ul li::marker,
 .vp-doc ol li::marker {
-  color: var(--takt-text-muted);
+  color: var(--takt-accent);
+  font-family: var(--takt-font-mono);
+  font-size: 0.88em;
 }
 
-/* Inline code — proportional to surrounding text (headings, lead, prose) */
+.vp-doc blockquote {
+  border-left: 1px solid var(--takt-accent);
+  background: var(--takt-bg-surface);
+  border-radius: 0 var(--takt-radius-md) var(--takt-radius-md) 0;
+  padding: 12px 18px;
+  color: var(--takt-text-secondary);
+}
+
+/* Inline code — borderless proportional technical tags */
 .vp-doc :not(pre) > code {
   font-family: var(--takt-font-mono);
-  font-size: 0.86em;
-  font-weight: 450;
+  font-size: 0.84em;
+  font-weight: 480;
   background-color: var(--takt-bg-subtle);
+  border: none;
   color: var(--takt-text-primary);
   border-radius: 5px;
-  padding: 0.12em 0.38em;
+  padding: 0.10em 0.38em;
 }
 
 .vp-doc :is(h1, h2, h3, h4) > code {
-  font-size: 0.84em;
-  font-weight: 500;
+  font-size: 0.82em;
+  font-weight: 520;
   letter-spacing: -0.02em;
-  padding: 0.04em 0.28em;
+  padding: 0.04em 0.30em;
   border-radius: 6px;
   vertical-align: baseline;
 }
 
-/* Matte Borderless Code Blocks (Figma 1:12278) */
+/* Borderless Matte Architectural Code Blocks */
 .vp-doc div[class*='language-'] {
   background-color: var(--takt-bg-code) !important;
-  border-radius: 14px !important;
+  border-radius: var(--takt-radius-lg) !important;
   border: none !important;
-  margin: 20px 0 !important;
+  box-shadow: none;
+  margin: 22px 0 !important;
   overflow: hidden;
+}
+
+.dark .vp-doc div[class*='language-'] {
+  background-color: var(--takt-bg-code) !important;
+  box-shadow: none;
 }
 
 .vp-doc div[class*='language-'] > span.lang {
   font-family: var(--takt-font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
+  font-weight: 550;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.07em;
   color: var(--takt-text-muted);
-  top: 10px;
+  top: 11px;
   right: 16px;
 }
 
@@ -753,8 +979,9 @@ body {
   border: none !important;
   border-radius: var(--takt-radius-sm) !important;
   background-color: transparent !important;
-  top: 6px;
+  top: 8px;
   right: 10px;
+  transition: background-color var(--dur-fast) ease, opacity var(--dur-fast) ease !important;
 }
 
 .vp-doc div[class*='language-'] > button.copy:hover {
@@ -762,16 +989,15 @@ body {
 }
 
 .vp-doc div[class*='language-'] pre {
-  padding: 20px 52px 20px 22px !important;
+  padding: 20px 54px 20px 22px !important;
 }
 
 .vp-doc div[class*='language-'] code {
   font-family: var(--takt-font-mono) !important;
-  font-size: 12.5px !important;
-  line-height: 21px !important;
+  font-size: 12.8px !important;
+  line-height: 1.72 !important;
 }
 
-/* Text / prompt blocks: wrap naturally, NEVER show horizontal scrollbar or collide with copy button */
 .vp-doc div[class*='language-text'] > span.lang,
 .vp-doc div[class*='language-txt'] > span.lang {
   display: none !important;
@@ -798,36 +1024,42 @@ body {
   overflow-wrap: break-word !important;
 }
 
-/* Callout blocks — clean matte tint + 1px full border (strictly no thick left bar) */
+/* Editorial Callout Blocks — Pure Borderless Tonal Wash */
 .vp-doc .custom-block {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--takt-accent-border) !important;
-  border-radius: 10px !important;
-  padding: 16px 20px !important;
-  margin: 24px 0 !important;
+  border: none !important;
+  border-radius: var(--takt-radius-lg) !important;
+  padding: 17px 21px !important;
+  margin: 26px 0 !important;
   background-color: var(--takt-accent-surface) !important;
   color: var(--takt-text-secondary) !important;
 }
 
 .vp-doc .custom-block .custom-block-title {
-  font-family: var(--takt-font-sans);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 22px;
-  color: var(--takt-text-primary);
+  font-family: var(--takt-font-mono);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 18px;
+  color: var(--takt-accent-text);
   margin-bottom: 6px;
 }
 
 .vp-doc .custom-block p {
-  font-size: 14px;
-  line-height: 21px;
+  font-size: 14.5px;
+  line-height: 1.62;
   color: var(--takt-text-secondary);
 }
 
 .vp-doc .custom-block.info {
-  background-color: var(--takt-bg-subtle) !important;
-  border-color: var(--takt-border-subtle) !important;
+  background-color: var(--takt-bg-surface) !important;
+  border-color: var(--takt-border-default) !important;
+}
+
+.vp-doc .custom-block.info .custom-block-title {
+  color: var(--takt-text-primary);
 }
 
 .vp-doc .custom-block.danger {
@@ -835,12 +1067,17 @@ body {
   border-color: var(--takt-sap-prd-border) !important;
 }
 
-/* Borderless Editorial Tables in Docs */
+.vp-doc .custom-block.danger .custom-block-title {
+  color: var(--takt-sap-prd);
+}
+
+/* Swiss Ruled Engineering Tables */
 .vp-doc table {
   display: table;
   width: 100%;
   border-collapse: collapse;
-  margin: 24px 0;
+  margin: 28px 0;
+  border-top: 1px solid var(--takt-border-default);
 }
 
 @media (max-width: 768px) {
@@ -855,32 +1092,43 @@ body {
   background-color: transparent !important;
   border-top: none !important;
   border-bottom: 1px solid var(--takt-border-subtle) !important;
+  transition: background-color var(--dur-fast) ease;
+}
+
+.vp-doc tbody tr:hover {
+  background-color: rgba(20, 20, 18, 0.025) !important;
+}
+
+.dark .vp-doc tbody tr:hover {
+  background-color: rgba(237, 240, 238, 0.028) !important;
 }
 
 .vp-doc th {
   background-color: transparent !important;
   border: none !important;
-  font-size: 12px;
-  font-weight: 500;
+  border-bottom: 1px solid var(--takt-border-default) !important;
+  font-family: var(--takt-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.07em;
   color: var(--takt-text-muted);
-  padding: 10px 14px 10px 0;
+  padding: 12px 16px 11px 6px;
   text-align: left;
 }
 
 .vp-doc td {
   border: none !important;
   font-size: 14px;
-  line-height: 21px;
+  line-height: 1.58;
   color: var(--takt-text-secondary);
-  padding: 14px 14px 14px 0;
+  padding: 14px 16px 14px 6px;
   vertical-align: top;
 }
 
 .vp-doc td:first-child {
   color: var(--takt-text-primary);
-  font-weight: 500;
+  font-weight: 560;
   padding-right: 24px;
 }
 
@@ -889,12 +1137,12 @@ body {
 }
 
 /* ==========================================================================
-   Docs Right ToC (Figma 1:12368)
+   Docs Right ToC — Architectural Index Rail
    ========================================================================== */
 
 .VPDocAsideOutline .content {
   border-left: 1px solid var(--takt-border-subtle) !important;
-  padding-left: 12px !important;
+  padding-left: 14px !important;
 }
 
 .VPDocAsideOutline .outline-marker {
@@ -904,66 +1152,80 @@ body {
 }
 
 .VPDocAsideOutline .outline-title {
-  font-size: 12px !important;
-  font-weight: 400 !important;
+  font-family: var(--takt-font-mono) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
   text-transform: uppercase !important;
-  letter-spacing: 0.04em !important;
+  letter-spacing: 0.08em !important;
   color: var(--takt-text-muted) !important;
-  margin-bottom: 10px !important;
+  margin-bottom: 12px !important;
 }
 
 .VPDocAsideOutline .outline-link {
-  font-size: 12px !important;
-  line-height: 22px !important;
+  font-size: 12.5px !important;
+  line-height: 24px !important;
   color: var(--takt-text-secondary) !important;
+  transition: color var(--dur-fast) ease !important;
 }
 
 .VPDocAsideOutline .outline-link:hover,
 .VPDocAsideOutline .outline-link.active {
   color: var(--takt-accent-text) !important;
+  font-weight: 560 !important;
 }
 
 /* ==========================================================================
-   Docs Prev / Next Pager — Borderless Hairline (Figma 1:12359)
+   Docs Prev / Next Pager — Tactile Editorial Cards
    ========================================================================== */
 
 .VPDocFooter {
-  margin-top: 56px !important;
+  margin-top: 60px !important;
 }
 
 .VPDocFooter .prev-next {
   border-top: 1px solid var(--takt-border-subtle) !important;
-  padding-top: 24px !important;
+  padding-top: 26px !important;
+  gap: 14px !important;
 }
 
 .VPDocFooter .pager-link {
   border: none !important;
-  background: transparent !important;
-  padding: 4px 0 !important;
-  border-radius: 0 !important;
+  background: var(--takt-bg-surface) !important;
+  padding: 14px 18px !important;
+  border-radius: var(--takt-radius-lg) !important;
+  transition:
+    background-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out) !important;
 }
 
 .VPDocFooter .pager-link:hover {
   border: none !important;
+  background: var(--takt-bg-elevated) !important;
+  transform: translateY(-1px);
 }
 
 .VPDocFooter .pager-link .desc {
-  font-size: 12px !important;
+  font-family: var(--takt-font-mono) !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
   color: var(--takt-text-muted) !important;
+  margin-bottom: 4px !important;
 }
 
 .VPDocFooter .pager-link .title {
-  font-size: 13px !important;
-  font-weight: 500 !important;
-  color: var(--takt-accent-text) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--takt-text-primary) !important;
+  transition: color var(--dur-fast) ease !important;
 }
 
 .VPDocFooter .pager-link:hover .title {
-  color: var(--takt-accent) !important;
+  color: var(--takt-accent-text) !important;
 }
 
 /* ==========================================================================
-   Docs Compact Editorial Footer (Figma 1:12392 / 1:12744)
+   Docs Compact Editorial Footer
    ========================================================================== */
 
 .takt-docs-footer {
@@ -998,7 +1260,8 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 12px;
+  font-family: var(--takt-font-mono);
+  font-size: 11.5px;
   line-height: 17px;
   color: var(--takt-text-muted);
 }
@@ -1011,11 +1274,12 @@ body {
 }
 
 .takt-docs-footer-right a {
-  font-size: 12px;
+  font-size: 12.5px;
+  font-weight: 500;
   line-height: 17px;
   color: var(--takt-text-muted);
   text-decoration: none;
-  transition: color 150ms ease;
+  transition: color var(--dur-fast) ease;
 }
 
 .takt-docs-footer-right a:hover {
@@ -1023,7 +1287,7 @@ body {
 }
 
 /* ==========================================================================
-   SAP Contour Chips (Role 01 of Chip Governance — r=6px, JetBrains Mono)
+   SAP Contour Chips (JetBrains Mono Variable)
    ========================================================================== */
 
 .takt-chip,
@@ -1035,9 +1299,9 @@ body {
   border-radius: var(--takt-radius-sm);
   font-family: var(--takt-font-mono);
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 550;
   line-height: 14px;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.03em;
   border: 1px solid transparent;
 }
 
@@ -1070,13 +1334,26 @@ body {
 }
 
 /* ==========================================================================
-   Full-bleed Page Override for Landing Page (navbar: false)
+   Full-bleed Pages & Reduced Motion Safety
    ========================================================================== */
 
 .VPPage {
   padding: 0 !important;
 }
 
-.VPContent:has(.takt-landing) {
-  padding-top: 0 !important;
+/* Hide VitePress mobile local-nav ("Вернуться наверх") bar on custom landing page */
+body:has(.takt-landing) .VPLocalNav {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .VPNavBar,
+  .VPNavBar.has-sidebar,
+  .VPDocFooter .pager-link,
+  .takt-nav-download {
+    transition: none !important;
+  }
 }
